@@ -45,7 +45,8 @@ export const services: Service[] = [
       "Photo inventory of every item",
       "Signed handoff confirmation",
     ],
-    price: 24900,
+    price: 34900,
+    note: "Covers a typical car-load of belongings within our local service area. Furniture, large loads or longer distances? We'll quote it first.",
   },
   {
     slug: "move-out-coordination",
