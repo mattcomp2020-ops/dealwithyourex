@@ -62,7 +62,7 @@ export const services: Service[] = [
       "Neutral coordinator on site on move day",
       "Room-by-room inventory and walkthrough",
     ],
-    price: 89900,
+    price: 99900,
     popular: true,
     note: "Moving-company fees are separate and quoted up front. For move-outs both people have agreed to. If someone won't leave, we'll connect you with an attorney about the lawful options where you live. We never remove anyone ourselves.",
   },
