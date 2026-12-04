@@ -97,7 +97,7 @@ export const services: Service[] = [
       "Password and device security checkup",
       "Change-of-address checklist",
     ],
-    price: 29900,
+    price: 39900,
   },
   {
     slug: "communication-buffer",
