@@ -62,9 +62,9 @@ export const services: Service[] = [
       "Neutral coordinator on site on move day",
       "Room-by-room inventory and walkthrough",
     ],
-    price: 59900,
+    price: 89900,
     popular: true,
-    note: "For move-outs both people have agreed to. If someone won't leave, we'll connect you with an attorney about the lawful options where you live. We never remove anyone ourselves.",
+    note: "Moving-company fees are separate and quoted up front. For move-outs both people have agreed to. If someone won't leave, we'll connect you with an attorney about the lawful options where you live. We never remove anyone ourselves.",
   },
   {
     slug: "legal-connect",
