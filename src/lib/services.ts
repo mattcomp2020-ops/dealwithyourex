@@ -29,7 +29,7 @@ export const services: Service[] = [
       "Housing, finances & shared-asset checklist",
       "7 days of follow-up questions by email",
     ],
-    price: 14900,
+    price: 19999,
   },
   {
     slug: "belongings-exchange",
