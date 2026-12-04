@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf6f0;
+  --color-sand: #f1e9dd;
+  --color-ink: #1f1a17;
+  --color-muted: #6b6159;
+  --color-line: #e4dacb;
+  --color-ember: #d9472b;
+  --color-ember-dark: #b6371f;
+  --color-sage: #4f6b57;
+  --color-sage-light: #e3ebe2;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+@utility btn-primary {
+    @apply btn bg-ember text-white hover:bg-ember-dark;
+  }
+
+@utility btn-dark {
+    @apply btn bg-ink text-cream hover:bg-ink/85;
+  }
+
+@utility btn-outline {
+    @apply btn border border-ink/20 bg-white/60 text-ink hover:border-ink/40 hover:bg-white;
+  }
+
+@utility card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+@utility input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-2.5 text-ink placeholder:text-muted/70 focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20;
+  }
+
+@utility label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+@utility eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-ember;
+  }
+
+@utility container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }

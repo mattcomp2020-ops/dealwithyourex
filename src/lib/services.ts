@@ -1,0 +1,114 @@
+export type Service = {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  includes: string[];
+  /** Price in cents (USD). */
+  price: number;
+  note?: string;
+  popular?: boolean;
+};
+
+// Prices are placeholders: change them here and the whole site (and Stripe Checkout) updates.
+export const services: Service[] = [
+  {
+    slug: "breakup-game-plan",
+    name: "Breakup Game Plan",
+    tagline: "Know exactly what to do next.",
+    description:
+      "A 60-minute private session with a breakup coordinator. We map out housing, money, shared accounts, pets and next steps so you leave with a clear, written plan.",
+    includes: [
+      "60-minute video or phone session",
+      "Personalized written action plan",
+      "Housing, finances & shared-asset checklist",
+      "7 days of follow-up questions by email",
+    ],
+    price: 14900,
+  },
+  {
+    slug: "belongings-exchange",
+    name: "Belongings Exchange",
+    tagline: "Get your stuff back without the awkward reunion.",
+    description:
+      "We collect your belongings from your ex (or deliver theirs) so the two of you never have to meet. Everything is inventoried and photographed at handoff.",
+    includes: [
+      "Scheduling with your ex handled for you",
+      "Pickup and drop-off within the local service area",
+      "Photo inventory of every item",
+      "Signed handoff confirmation",
+    ],
+    price: 24900,
+  },
+  {
+    slug: "move-out-coordination",
+    name: "Move-Out Coordination",
+    tagline: "One of you is moving out. We make it smooth.",
+    description:
+      "End-to-end planning for an agreed move-out: movers, timing, utilities and a neutral coordinator on site on move day so it stays calm and on schedule.",
+    includes: [
+      "Moving plan and timeline",
+      "Mover booking and scheduling",
+      "Neutral coordinator on site on move day",
+      "Room-by-room inventory and walkthrough",
+    ],
+    price: 59900,
+    popular: true,
+    note: "For move-outs both people have agreed to. If someone won't leave, we'll connect you with an attorney about the lawful options where you live. We never remove anyone ourselves.",
+  },
+  {
+    slug: "legal-connect",
+    name: "Legal Connect",
+    tagline: "The right lawyer, prepared and ready.",
+    description:
+      "We match you with a vetted, independent attorney for your situation (lease, property, custody, separation) and organize your documents and timeline before your first meeting.",
+    includes: [
+      "Matching with a vetted independent attorney",
+      "Document and timeline preparation",
+      "Questions-to-ask checklist for your consult",
+      "Follow-up coordination after the meeting",
+    ],
+    price: 19900,
+    note: "Deal With Your Ex is not a law firm and does not give legal advice. Attorney fees are separate and paid directly to the attorney.",
+  },
+  {
+    slug: "clean-break-admin",
+    name: "Clean Break Admin",
+    tagline: "Untangle every shared account and bill.",
+    description:
+      "We work through everything you shared: subscriptions, utilities, phone plans, streaming, joint bills and passwords, and get you separated and secure.",
+    includes: [
+      "Shared account and subscription audit",
+      "Utility, lease and service transfer requests",
+      "Password and device security checkup",
+      "Change-of-address checklist",
+    ],
+    price: 29900,
+  },
+  {
+    slug: "communication-buffer",
+    name: "Communication Buffer",
+    tagline: "We talk to them so you don't have to.",
+    description:
+      "For 30 days we handle logistics messages with your ex (scheduling, belongings, bills) on your behalf. Every exchange stays civil, factual and documented.",
+    includes: [
+      "30 days of logistics messaging on your behalf",
+      "Civil, factual tone, always",
+      "Full written log of every exchange",
+      "Weekly summary for you",
+    ],
+    price: 39900,
+  },
+];
+
+export function getService(slug: string) {
+  return services.find((s) => s.slug === slug);
+}
+
+export function formatPrice(cents: number, currency = "usd") {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: currency.toUpperCase(),
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+  }).format(cents / 100);
+}
