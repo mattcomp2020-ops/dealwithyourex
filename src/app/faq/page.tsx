@@ -42,13 +42,13 @@ const faqs = [
 export default function FaqPage() {
   return (
     <>
-      <PageHeader eyebrow="FAQ" title="Questions people usually ask" />
+      <PageHeader eyebrow="🤔 FAQ" title="Questions you're probably wondering about." />
       <section className="container-x max-w-3xl space-y-3">
         {faqs.map((f) => (
           <details key={f.q} className="card group p-5 open:pb-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
               {f.q}
-              <span className="text-xl text-ember transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              <span className="text-xl text-pink-dark transition-transform group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
             <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
           </details>

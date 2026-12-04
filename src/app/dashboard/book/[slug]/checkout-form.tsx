@@ -22,7 +22,7 @@ export function CheckoutForm({ slug, priceLabel }: { slug: string; priceLabel: s
         />
         <p className="mt-1.5 text-xs text-muted">Only your coordinator sees this.</p>
       </div>
-      {state.error && <p className="rounded-xl bg-ember/10 px-4 py-3 text-sm font-medium text-ember-dark" role="alert">{state.error}</p>}
+      {state.error && <p className="rounded-xl bg-pink/10 px-4 py-3 text-sm font-medium text-pink-dark" role="alert">{state.error}</p>}
       <button type="submit" className="btn-primary w-full py-3 text-base" disabled={pending}>
         {pending ? "Opening secure checkout…" : `Continue to payment · ${priceLabel}`}
       </button>

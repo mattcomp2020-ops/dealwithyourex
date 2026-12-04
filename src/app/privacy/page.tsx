@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Privacy Policy" />
+      <PageHeader eyebrow="📜 Legal" title="Privacy Policy" />
       <section className="container-x max-w-3xl space-y-4 leading-relaxed text-muted">
         <p className="rounded-xl bg-sand p-4 text-sm">
           Placeholder. Have a lawyer draft your Privacy Policy before launch. It should describe what

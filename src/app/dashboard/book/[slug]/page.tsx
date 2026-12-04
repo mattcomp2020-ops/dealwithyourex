@@ -26,13 +26,13 @@ export default async function BookPage({
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
         <section>
           <p className="eyebrow">Book a service</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight">{service.name}</h1>
-          <p className="mt-2 font-medium text-sage">{service.tagline}</p>
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight">{service.name}</h1>
+          <p className="mt-2 font-medium text-teal-dark">{service.tagline}</p>
           <p className="mt-5 leading-relaxed text-muted">{service.description}</p>
           <ul className="mt-6 space-y-2.5 text-sm">
             {service.includes.map((item) => (
               <li key={item} className="flex gap-2.5">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pink" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -45,9 +45,9 @@ export default async function BookPage({
               Checkout was cancelled and you haven&apos;t been charged. You can try again whenever you&apos;re ready.
             </p>
           )}
-          <div className="flex items-baseline justify-between border-b border-line pb-5">
+          <div className="flex items-baseline justify-between border-b-2 border-ink/10 pb-5">
             <span className="font-semibold">Total</span>
-            <span className="font-display text-3xl font-semibold">{formatPrice(service.price)}</span>
+            <span className="font-display text-3xl font-extrabold">{formatPrice(service.price)}</span>
           </div>
           <div className="mt-6">
             <CheckoutForm slug={service.slug} priceLabel={formatPrice(service.price)} />

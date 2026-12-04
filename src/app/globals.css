@@ -1,18 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #faf6f0;
-  --color-sand: #f1e9dd;
-  --color-ink: #1f1a17;
-  --color-muted: #6b6159;
-  --color-line: #e4dacb;
-  --color-ember: #d9472b;
-  --color-ember-dark: #b6371f;
-  --color-sage: #4f6b57;
-  --color-sage-light: #e3ebe2;
+  --color-cream: #fff7ee;
+  --color-sand: #ffe9da;
+  --color-ink: #1d1022;
+  --color-muted: #5b4960;
+  --color-line: #eadbd0;
+  --color-pink: #ff5c93;
+  --color-pink-dark: #c8185a;
+  --color-pink-light: #ffd6e5;
+  --color-teal: #2cc5b4;
+  --color-teal-dark: #0a7268;
+  --color-teal-light: #ccf3ed;
+  --color-plum: #44195a;
+  --color-plum-light: #eadcf3;
+  --color-sun: #ffd34e;
+  --color-sun-light: #fff1c4;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+  }
 }
 
 body {
@@ -20,38 +38,34 @@ body {
   color: var(--color-ink);
 }
 
+::selection {
+  background: var(--color-sun);
+}
+
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember disabled:cursor-not-allowed disabled:opacity-60;
-  }
-
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 text-sm font-bold shadow-[3px_3px_0_0_var(--color-ink)] transition-all focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-pink motion-safe:hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--color-ink)] active:translate-y-0 active:shadow-none disabled:pointer-events-none disabled:opacity-60;
+}
 @utility btn-primary {
-    @apply btn bg-ember text-white hover:bg-ember-dark;
-  }
-
+  @apply btn bg-pink text-ink;
+}
 @utility btn-dark {
-    @apply btn bg-ink text-cream hover:bg-ink/85;
-  }
-
+  @apply btn bg-ink text-cream shadow-[3px_3px_0_0_var(--color-pink)] hover:shadow-[5px_5px_0_0_var(--color-pink)];
+}
 @utility btn-outline {
-    @apply btn border border-ink/20 bg-white/60 text-ink hover:border-ink/40 hover:bg-white;
-  }
-
+  @apply btn bg-white text-ink;
+}
 @utility card {
-    @apply rounded-2xl border border-line bg-white;
-  }
-
+  @apply rounded-3xl border-2 border-ink bg-white shadow-[5px_5px_0_0_var(--color-ink)];
+}
 @utility input {
-    @apply w-full rounded-xl border border-line bg-white px-4 py-2.5 text-ink placeholder:text-muted/70 focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20;
-  }
-
+  @apply w-full rounded-xl border-2 border-ink bg-white px-4 py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:ring-4 focus:ring-pink/35;
+}
 @utility label {
-    @apply mb-1.5 block text-sm font-medium text-ink;
-  }
-
+  @apply mb-1.5 block text-sm font-bold text-ink;
+}
 @utility eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-ember;
-  }
-
+  @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink;
+}
 @utility container-x {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
-  }
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
+}

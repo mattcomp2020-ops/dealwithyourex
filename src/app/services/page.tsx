@@ -14,8 +14,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Services & pricing"
-        title="Pick what you need. Skip what you don't."
+        eyebrow="🧰 Services & pricing"
+        title="Pick your problem. We'll take it from here."
         intro="Book any service on its own or combine a few. Prices are upfront. Need something that isn't listed? We'll put together a custom plan."
       />
       <section className="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">

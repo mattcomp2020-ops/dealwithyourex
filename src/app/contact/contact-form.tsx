@@ -9,7 +9,7 @@ export function ContactForm() {
   if (state.ok) {
     return (
       <div className="card p-8 text-center">
-        <h2 className="font-display text-2xl font-semibold">Thanks, we&apos;ve got it.</h2>
+        <h2 className="font-display text-2xl font-extrabold">Thanks, we&apos;ve got it.</h2>
         <p className="mt-2 text-muted">A coordinator will reply within one business day.</p>
       </div>
     );
@@ -47,7 +47,7 @@ export function ContactForm() {
         <label className="label" htmlFor="message">Tell us what&apos;s going on</label>
         <textarea className="input min-h-36" id="message" name="message" required />
       </div>
-      {state.error && <p className="text-sm font-medium text-ember-dark" role="alert">{state.error}</p>}
+      {state.error && <p className="text-sm font-medium text-pink-dark" role="alert">{state.error}</p>}
       <button type="submit" className="btn-primary w-full sm:w-auto" disabled={pending}>
         {pending ? "Sending…" : "Send message"}
       </button>

@@ -31,26 +31,26 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHeader
-        eyebrow="How it works"
-        title="A calm, step-by-step process for a messy situation"
-        intro="We built our process around one idea: you shouldn't have to deal with the stressful parts on your own."
+        eyebrow="🪄 How it works"
+        title="A calm process for a very messy situation."
+        intro="One idea runs through everything we do: you shouldn't have to handle the stressful parts alone."
       />
       <section className="container-x">
-        <ol className="relative max-w-3xl space-y-10 border-l-2 border-line pl-8 sm:pl-10">
+        <ol className="relative max-w-3xl space-y-10 border-l-2 border-dashed border-ink pl-8 sm:pl-10">
           {steps.map((step, i) => (
             <li key={step.title} className="relative">
-              <span className="absolute -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full bg-ember font-display font-semibold text-white sm:-left-[3.55rem]">
+              <span className="absolute -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-pink font-display font-extrabold text-ink sm:-left-[3.55rem]">
                 {i + 1}
               </span>
-              <h2 className="font-display text-2xl font-semibold">{step.title}</h2>
+              <h2 className="font-display text-2xl font-extrabold">{step.title}</h2>
               <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
             </li>
           ))}
         </ol>
       </section>
       <section className="container-x mt-16">
-        <div className="card max-w-3xl border-sage/30 bg-sage-light/50 p-6">
-          <h2 className="font-semibold text-sage">What we don&apos;t do</h2>
+        <div className="card max-w-3xl bg-teal-light p-6">
+          <h2 className="font-semibold text-teal-dark">What we don&apos;t do</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
             <li>We don&apos;t give legal advice. We connect you with independent licensed attorneys who do.</li>
             <li>We don&apos;t remove anyone from a home. Contested move-outs go through the proper legal process.</li>

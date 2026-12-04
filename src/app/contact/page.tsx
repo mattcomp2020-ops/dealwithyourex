@@ -8,8 +8,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
-        title="Tell us what's going on"
+        eyebrow="💌 Contact"
+        title="Spill it. We're listening."
         intro="Not sure which service you need? Send us a note. It's free, confidential and there's no obligation."
       />
       <section className="container-x grid gap-10 lg:grid-cols-[1.6fr_1fr]">

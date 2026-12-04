@@ -44,7 +44,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
 
   return (
     <div className="card p-7 sm:p-9">
-      <h1 className="font-display text-3xl font-semibold">{isSignup ? "Create your account" : "Welcome back"}</h1>
+      <h1 className="font-display text-3xl font-extrabold">{isSignup ? "Create your account" : "Welcome back"}</h1>
       <p className="mt-2 text-sm text-muted">
         {isSignup
           ? "Free, private and takes less than a minute."
@@ -75,7 +75,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
           />
           {isSignup && <p className="mt-1.5 text-xs text-muted">At least 8 characters.</p>}
         </div>
-        {error && <p className="text-sm font-medium text-ember-dark" role="alert">{error}</p>}
+        {error && <p className="text-sm font-medium text-pink-dark" role="alert">{error}</p>}
         <button type="submit" className="btn-primary w-full py-3" disabled={pending || !ready}>
           {pending ? "Please wait…" : isSignup ? "Create account" : "Log in"}
         </button>
@@ -83,7 +83,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
 
       <p className="mt-6 text-center text-sm text-muted">
         {isSignup ? "Already have an account? " : "New here? "}
-        <Link href={otherHref} className="font-semibold text-ember hover:text-ember-dark">
+        <Link href={otherHref} className="font-semibold text-pink-dark hover:text-ink">
           {isSignup ? "Log in" : "Create an account"}
         </Link>
       </p>

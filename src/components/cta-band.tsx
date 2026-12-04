@@ -3,22 +3,22 @@ import Link from "next/link";
 export function CtaBand() {
   return (
     <section className="container-x mt-24">
-      <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-14 text-cream sm:px-12">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-ember/30 blur-3xl" aria-hidden="true" />
+      <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-pink px-6 py-14 shadow-[8px_8px_0_0_var(--color-ink)] sm:px-14 sm:py-16">
+        <div className="pointer-events-none absolute -right-10 -top-10 hidden h-56 w-56 rounded-full border-2 border-ink bg-sun sm:block" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-16 right-32 hidden h-40 w-40 rounded-full border-2 border-ink bg-teal sm:block" aria-hidden="true" />
         <div className="relative max-w-2xl">
-          <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
-            You focus on moving on. We&apos;ll handle the rest.
+          <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+            Ready to make it our problem?
           </h2>
-          <p className="mt-4 text-cream/75">
-            Create a free account to book a service, or tell us what&apos;s going on and we&apos;ll
-            suggest the right plan.
+          <p className="mt-5 max-w-lg text-lg font-medium">
+            Free account. Two minutes. Zero awkward phone calls with your ex.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/signup" className="btn-primary">
-              Create free account
+            <Link href="/signup" className="btn-dark px-7 py-3.5 text-base">
+              Get started
             </Link>
-            <Link href="/contact" className="btn border border-cream/25 text-cream hover:bg-cream/10">
-              Talk to us first
+            <Link href="/contact" className="btn-outline px-7 py-3.5 text-base">
+              Talk to a human first
             </Link>
           </div>
         </div>

@@ -8,14 +8,19 @@ export type Service = {
   price: number;
   note?: string;
   popular?: boolean;
+  emoji: string;
+  /** Tailwind classes for the card's accent color (kept as literals so Tailwind sees them). */
+  tone: { bg: string; soft: string };
 };
 
 // Prices are placeholders: change them here and the whole site (and Stripe Checkout) updates.
 export const services: Service[] = [
   {
     slug: "breakup-game-plan",
+    emoji: "🗺️",
+    tone: { bg: "bg-sun", soft: "bg-sun-light" },
     name: "Breakup Game Plan",
-    tagline: "Know exactly what to do next.",
+    tagline: "Cry first. Then plan. We help with the plan part.",
     description:
       "A 60-minute private session with a breakup coordinator. We map out housing, money, shared accounts, pets and next steps so you leave with a clear, written plan.",
     includes: [
@@ -28,8 +33,10 @@ export const services: Service[] = [
   },
   {
     slug: "belongings-exchange",
-    name: "Belongings Exchange",
-    tagline: "Get your stuff back without the awkward reunion.",
+    emoji: "📦",
+    tone: { bg: "bg-teal", soft: "bg-teal-light" },
+    name: "The Stuff Swap",
+    tagline: "Get your hoodie back. Skip the eye contact.",
     description:
       "We collect your belongings from your ex (or deliver theirs) so the two of you never have to meet. Everything is inventoried and photographed at handoff.",
     includes: [
@@ -42,8 +49,10 @@ export const services: Service[] = [
   },
   {
     slug: "move-out-coordination",
-    name: "Move-Out Coordination",
-    tagline: "One of you is moving out. We make it smooth.",
+    emoji: "🚚",
+    tone: { bg: "bg-pink", soft: "bg-pink-light" },
+    name: "The Clean Getaway",
+    tagline: "One of you has to go. We make it graceful.",
     description:
       "End-to-end planning for an agreed move-out: movers, timing, utilities and a neutral coordinator on site on move day so it stays calm and on schedule.",
     includes: [
@@ -58,8 +67,10 @@ export const services: Service[] = [
   },
   {
     slug: "legal-connect",
-    name: "Legal Connect",
-    tagline: "The right lawyer, prepared and ready.",
+    emoji: "⚖️",
+    tone: { bg: "bg-plum-light", soft: "bg-plum-light" },
+    name: "Lawyer Up",
+    tagline: "The right attorney, minus the drama.",
     description:
       "We match you with a vetted, independent attorney for your situation (lease, property, custody, separation) and organize your documents and timeline before your first meeting.",
     includes: [
@@ -73,8 +84,10 @@ export const services: Service[] = [
   },
   {
     slug: "clean-break-admin",
-    name: "Clean Break Admin",
-    tagline: "Untangle every shared account and bill.",
+    emoji: "✂️",
+    tone: { bg: "bg-teal", soft: "bg-teal-light" },
+    name: "Unsubscribe From Your Ex",
+    tagline: "Netflix, Spotify, the phone plan. Untangled.",
     description:
       "We work through everything you shared: subscriptions, utilities, phone plans, streaming, joint bills and passwords, and get you separated and secure.",
     includes: [
@@ -87,8 +100,10 @@ export const services: Service[] = [
   },
   {
     slug: "communication-buffer",
-    name: "Communication Buffer",
-    tagline: "We talk to them so you don't have to.",
+    emoji: "💬",
+    tone: { bg: "bg-sun", soft: "bg-sun-light" },
+    name: "The Go-Between",
+    tagline: "New phone, who dis? (It's us. We'll handle it.)",
     description:
       "For 30 days we handle logistics messages with your ex (scheduling, belongings, bills) on your behalf. Every exchange stays civil, factual and documented.",
     includes: [

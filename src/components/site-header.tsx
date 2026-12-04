@@ -13,12 +13,19 @@ const navLinks = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/90 backdrop-blur">
-      <div className="container-x flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40">
+      <div className="bg-ink px-4 py-2 text-center text-xs font-semibold text-sun sm:text-sm">
+        💌 Discreet, judgment-free help with every messy part of a breakup.{" "}
+        <Link href="/services" className="underline decoration-2 underline-offset-2 hover:text-cream">
+          See services
+        </Link>
+      </div>
+      <div className="border-b-2 border-ink bg-cream/95 backdrop-blur">
+      <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
         <Logo />
-        <nav className="hidden items-center gap-7 text-sm font-medium text-muted md:flex">
+        <nav className="hidden items-center gap-7 text-sm font-bold md:flex">
           {navLinks.map((l) => (
-            <Link key={l.href} href={l.href} className="transition-colors hover:text-ink">
+            <Link key={l.href} href={l.href} className="underline-offset-4 decoration-pink decoration-[3px] hover:underline">
               {l.label}
             </Link>
           ))}
@@ -27,6 +34,7 @@ export function SiteHeader() {
         <Suspense fallback={<HeaderActionsView signedIn={false} />}>
           <HeaderActions />
         </Suspense>
+      </div>
       </div>
     </header>
   );
@@ -42,15 +50,15 @@ function HeaderActionsView({ signedIn }: { signedIn: boolean }) {
     <>
       <div className="hidden items-center gap-3 md:flex">
         {signedIn ? (
-          <Link href="/dashboard" className="btn-dark">
+          <Link href="/dashboard" className="btn-dark py-2.5">
             My dashboard
           </Link>
         ) : (
           <>
-            <Link href="/login" className="text-sm font-semibold text-ink hover:text-ember">
+            <Link href="/login" className="text-sm font-bold underline-offset-4 decoration-pink decoration-[3px] hover:underline">
               Log in
             </Link>
-            <Link href="/signup" className="btn-primary">
+            <Link href="/signup" className="btn-primary py-2.5">
               Get started
             </Link>
           </>

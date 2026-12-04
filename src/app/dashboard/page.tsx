@@ -12,7 +12,7 @@ import { getStripe, stripeConfigured } from "@/lib/stripe";
 export const metadata: Metadata = { title: "Dashboard" };
 
 const statusStyles: Record<OrderStatus, { label: string; className: string }> = {
-  paid: { label: "Paid · In progress", className: "bg-sage-light text-sage" },
+  paid: { label: "Paid · In progress", className: "bg-teal-light text-teal-dark" },
   pending: { label: "Awaiting payment", className: "bg-sand text-muted" },
   cancelled: { label: "Cancelled", className: "bg-line/60 text-muted" },
   refunded: { label: "Refunded", className: "bg-line/60 text-muted" },
@@ -44,21 +44,21 @@ export default async function DashboardPage({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="eyebrow">Your dashboard</p>
-          <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">Hi, {firstName}.</h1>
+          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">Hi, {firstName}.</h1>
           <p className="mt-2 text-muted">Signed in as {user.email}</p>
         </div>
         <SignOutButton />
       </div>
 
       {checkout === "success" && (
-        <div className="mt-8 rounded-2xl border border-sage/30 bg-sage-light px-5 py-4 text-sm">
-          <p className="font-semibold text-sage">Payment received. Thank you!</p>
+        <div className="mt-8 rounded-2xl border border-teal/30 bg-teal-light px-5 py-4 text-sm">
+          <p className="font-semibold text-teal-dark">Payment received. Thank you!</p>
           <p className="mt-1 text-muted">Your coordinator will reach out within one business day to get started.</p>
         </div>
       )}
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl font-semibold">Your orders</h2>
+        <h2 className="font-display text-2xl font-extrabold">Your orders</h2>
         {orders.length === 0 ? (
           <div className="card mt-4 p-8 text-center">
             <p className="font-semibold">No orders yet</p>
@@ -89,19 +89,19 @@ export default async function DashboardPage({
       </section>
 
       <section className="mt-12">
-        <h2 className="font-display text-2xl font-semibold">Book a service</h2>
+        <h2 className="font-display text-2xl font-extrabold">Book a service</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <Link
               key={s.slug}
               href={`/dashboard/book/${s.slug}`}
-              className="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-ember/50"
+              className="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-pink/50"
             >
               <div>
-                <p className="font-semibold group-hover:text-ember">{s.name}</p>
+                <p className="font-semibold group-hover:text-pink-dark">{s.name}</p>
                 <p className="mt-0.5 text-sm text-muted">{formatPrice(s.price)}</p>
               </div>
-              <span className="text-ember" aria-hidden="true">→</span>
+              <span className="text-pink-dark" aria-hidden="true">→</span>
             </Link>
           ))}
         </div>
