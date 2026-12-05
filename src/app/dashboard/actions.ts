@@ -3,7 +3,7 @@
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import * as z from "zod";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { order, user } from "@/db/schema";
 import { requireSession } from "@/lib/auth";
 import { getService } from "@/lib/services";
@@ -32,7 +32,7 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
   let checkoutUrl: string;
   try {
     const stripe = getStripe();
-    const [dbUser] = await db.select().from(user).where(eq(user.id, sessionUser.id));
+    const [dbUser] = await getDb().select().from(user).where(eq(user.id, sessionUser.id));
 
     let customerId = dbUser?.stripeCustomerId;
     if (!customerId) {
@@ -42,7 +42,7 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
         metadata: { userId: sessionUser.id },
       });
       customerId = customer.id;
-      await db.update(user).set({ stripeCustomerId: customerId }).where(eq(user.id, sessionUser.id));
+      await getDb().update(user).set({ stripeCustomerId: customerId }).where(eq(user.id, sessionUser.id));
     }
 
     const orderId = crypto.randomUUID();
@@ -67,7 +67,7 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
       cancel_url: `${base}/dashboard/book/${service.slug}?checkout=cancelled`,
     });
 
-    await db.insert(order).values({
+    await getDb().insert(order).values({
       id: orderId,
       userId: sessionUser.id,
       serviceSlug: service.slug,

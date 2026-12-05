@@ -1,7 +1,7 @@
 "use server";
 
 import * as z from "zod";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { contactMessage } from "@/db/schema";
 
 const ContactSchema = z.object({
@@ -18,6 +18,6 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
   const parsed = ContactSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
 
-  await db.insert(contactMessage).values({ id: crypto.randomUUID(), ...parsed.data });
+  await getDb().insert(contactMessage).values({ id: crypto.randomUUID(), ...parsed.data });
   return { ok: true };
 }

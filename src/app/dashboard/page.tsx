@@ -1,7 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { order, type OrderStatus } from "@/db/schema";
 import { SignOutButton } from "@/components/sign-out-button";
 import { requireSession } from "@/lib/auth";
@@ -36,7 +36,7 @@ export default async function DashboardPage({
     }
   }
 
-  const orders = await db.select().from(order).where(eq(order.userId, user.id)).orderBy(desc(order.createdAt));
+  const orders = await getDb().select().from(order).where(eq(order.userId, user.id)).orderBy(desc(order.createdAt));
   const firstName = user.name.split(" ")[0] || "there";
 
   return (

@@ -1,11 +1,9 @@
 import { defineConfig } from "drizzle-kit";
 
+// Only used to generate migrations (`npm run db:generate`). Wrangler applies them to D1:
+// `npm run db:migrate` (local) and `npm run db:migrate:remote` (production).
 export default defineConfig({
   schema: "./src/db/schema.ts",
   out: "./drizzle",
-  dialect: "turso",
-  dbCredentials: {
-    url: process.env.DATABASE_URL ?? process.env.TURSO_DATABASE_URL ?? "file:local.db",
-    authToken: process.env.DATABASE_AUTH_TOKEN ?? process.env.TURSO_AUTH_TOKEN,
-  },
+  dialect: "sqlite",
 });

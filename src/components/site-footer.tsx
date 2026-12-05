@@ -74,7 +74,6 @@ function FooterCol({ title, links }: { title: string; links: { href: string; lab
   );
 }
 
-async function CopyrightYear() {
-  "use cache";
+function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }

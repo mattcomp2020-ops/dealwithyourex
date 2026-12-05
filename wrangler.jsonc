@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dealwithyourex",
+  // Built by `opennextjs-cloudflare build`. Don't change.
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "dealwithyourex"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  // Keep the *.workers.dev address working alongside the custom domain.
+  "workers_dev": true,
+  // The site's own domain (DNS on Cloudflare). www redirects to the bare domain (next.config.ts).
+  "routes": [
+    { "pattern": "dealwithyourex.com", "custom_domain": true },
+    { "pattern": "www.dealwithyourex.com", "custom_domain": true }
+  ],
+  // Public settings. BETTER_AUTH_URL is the site's public address (used for log-ins and Stripe return links).
+  // Secrets (BETTER_AUTH_SECRET, STRIPE_*) are set with `wrangler secret put` or in the dashboard.
+  "vars": {
+    "BETTER_AUTH_URL": "https://dealwithyourex.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dealwithyourex",
+      "database_id": "a110af8e-fc98-4b37-b943-2c39b09b0a36",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

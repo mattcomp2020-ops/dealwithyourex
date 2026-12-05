@@ -1,0 +1,16 @@
+# Copy this file to .dev.vars and fill in the values.
+# Used by `npm run dev` and `npm run preview`. On Cloudflare, set these as secrets instead
+# (`npx wrangler secret put NAME` or the dashboard); BETTER_AUTH_URL lives in wrangler.jsonc.
+
+# Loads development settings in the local Workers runtime
+NEXTJS_ENV=development
+
+# Public URL of the site
+BETTER_AUTH_URL=http://localhost:3000
+# Long random string. Generate one with: openssl rand -base64 32
+BETTER_AUTH_SECRET=
+
+# Stripe (use test keys while developing: https://dashboard.stripe.com/test/apikeys)
+STRIPE_SECRET_KEY=
+# From `stripe listen` locally, or the webhook endpoint in the Stripe dashboard
+STRIPE_WEBHOOK_SECRET=
