@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getSession } from "@/lib/auth";
+import { getSession, isAdmin, isStaff } from "@/lib/auth";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 
@@ -42,17 +42,30 @@ export function SiteHeader() {
 
 async function HeaderActions() {
   const session = await getSession();
-  return <HeaderActionsView signedIn={Boolean(session)} />;
+  return <HeaderActionsView signedIn={Boolean(session)} admin={isAdmin(session)} staff={isStaff(session)} />;
 }
 
-function HeaderActionsView({ signedIn }: { signedIn: boolean }) {
+function HeaderActionsView({ signedIn, admin = false, staff = false }: { signedIn: boolean; admin?: boolean; staff?: boolean }) {
   return (
     <>
       <div className="hidden items-center gap-3 md:flex">
         {signedIn ? (
-          <Link href="/dashboard" className="btn-dark py-2.5">
-            My dashboard
-          </Link>
+          <>
+            {admin ? (
+              <Link href="/admin" className="text-sm font-bold underline-offset-4 decoration-pink decoration-[3px] hover:underline">
+                Owner view
+              </Link>
+            ) : (
+              staff && (
+                <Link href="/staff/playbook" className="text-sm font-bold underline-offset-4 decoration-pink decoration-[3px] hover:underline">
+                  Staff area
+                </Link>
+              )
+            )}
+            <Link href="/dashboard" className="btn-dark py-2.5">
+              My dashboard
+            </Link>
+          </>
         ) : (
           <>
             <Link href="/login" className="text-sm font-bold underline-offset-4 decoration-pink decoration-[3px] hover:underline">

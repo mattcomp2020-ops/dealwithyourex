@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" data-mode="body">
+<head>
+<meta charset="utf-8" />
+<title>Deal With Your Ex: Operations Playbook v0.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=block" rel="stylesheet" />
+<style>
+  /* Brand tokens: same values as src/app/globals.css */
+  :root {
+    --cream: #fff7ee; --sand: #ffe9da; --ink: #1d1022; --muted: #5b4960; --line: #eadbd0;
+    --pink: #ff5c93; --pink-dark: #c8185a; --pink-light: #ffd6e5;
+    --teal: #2cc5b4; --teal-dark: #0a7268; --teal-light: #ccf3ed;
+    --plum: #44195a; --plum-light: #eadcf3; --sun: #ffd34e; --sun-light: #fff1c4;
+    --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --sans: "DM Sans", "Segoe UI", sans-serif;
+    --emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font: 400 9.6pt/1.5 var(--sans), var(--emoji); color: var(--ink); }
+  html[data-mode="cover"] .doc { display: none; }
+  html[data-mode="body"] .cover { display: none; }
+
+  /* ---------- Cover ---------- */
+  .cover { width: 8.5in; height: 11in; background: var(--sun); position: relative; overflow: hidden; }
+  .cover .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(29,16,34,.09) 1.6px, transparent 2px); background-size: 22px 22px; }
+  .cover .inner { position: absolute; inset: 0.8in 0.8in 0 0.8in; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 800 17pt/1 var(--display); letter-spacing: -0.02em; }
+  .brand b { color: var(--pink-dark); }
+  .brand svg { width: 46px; height: 46px; }
+  .cover .kicker { margin-top: 1.25in; display: inline-block; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 7px 16px; font: 700 9pt/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .cover h1 { font: 800 58pt/0.92 var(--display); letter-spacing: -0.045em; margin: 18px 0 0; }
+  .cover h1 u { text-decoration: none; background: linear-gradient(transparent 60%, var(--pink) 60%, var(--pink) 88%, transparent 88%); }
+  .cover .sub { font: 600 15pt/1.35 var(--sans); max-width: 5.6in; margin-top: 20px; }
+  .cover .meta { position: absolute; left: 0.8in; right: 0.8in; bottom: 1.55in; background: #fff; border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 7px 7px 0 var(--ink); padding: 18px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 18px; }
+  .cover .meta div { font: 600 9pt/1.35 var(--sans); }
+  .cover .meta small { display: block; font: 700 7pt/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .cover .band { position: absolute; left: 0; right: 0; bottom: 0; height: 0.95in; background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: space-between; padding: 0 0.8in; font: 600 9pt/1.3 var(--sans); }
+  .cover .band b { color: var(--sun); font-family: var(--display); font-size: 11pt; }
+
+  /* ---------- Body ---------- */
+  .doc { padding: 0; }
+  section.chap { break-before: page; }
+  section.chap:first-of-type { break-before: auto; }
+  .chap-head { display: flex; align-items: flex-end; gap: 14px; border-bottom: 3px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px; }
+  .num { flex: none; width: 46px; height: 46px; border: 2.5px solid var(--ink); border-radius: 14px; display: grid; place-items: center; font: 800 20pt/1 var(--display); box-shadow: 3px 3px 0 var(--ink); }
+  h1 { font: 800 25pt/1 var(--display); letter-spacing: -0.035em; margin: 0; }
+  .chap-head p { margin: 4px 0 0; color: var(--muted); font-weight: 500; }
+  h2 { font: 800 14.5pt/1.15 var(--display); letter-spacing: -0.02em; margin: 20px 0 6px; break-after: avoid; }
+  h3 { font: 700 10.5pt/1.2 var(--display); margin: 14px 0 4px; break-after: avoid; }
+  p { margin: 0 0 7px; }
+  ul, ol { margin: 0 0 8px; padding-left: 18px; }
+  li { margin: 0 0 3px; }
+  li::marker { color: var(--pink-dark); font-weight: 700; }
+  a { color: var(--pink-dark); text-decoration: none; font-weight: 600; }
+  b, strong { font-weight: 700; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.4pt; }
+  code { font: 600 8.4pt var(--sans); background: var(--sand); border-radius: 5px; padding: 1px 5px; }
+
+  .c-sun { background: var(--sun); } .c-teal { background: var(--teal); } .c-pink { background: var(--pink); } .c-plum { background: var(--plum-light); }
+  .c-sunl { background: var(--sun-light); } .c-teall { background: var(--teal-light); } .c-pinkl { background: var(--pink-light); } .c-cream { background: var(--cream); }
+
+  /* Callouts: brand card style (ink border + offset shadow) */
+  .box { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 11px 14px; margin: 10px 0 14px; break-inside: avoid; }
+  .box > :last-child { margin-bottom: 0; }
+  .box .tag { display: inline-block; font: 800 7.6pt/1 var(--display); letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 4px 9px; margin-bottom: 7px; }
+  .stop { background: var(--pink-light); }
+  .stop .tag { background: var(--pink-dark); }
+  .note { background: var(--sun-light); }
+  .ok { background: var(--teal-light); }
+  .ok .tag { background: var(--teal-dark); }
+  .plain { background: var(--cream); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 8px 0 12px; font-size: 8.4pt; line-height: 1.36; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; break-inside: auto; }
+  thead th { background: var(--ink); color: var(--cream); text-align: left; font: 700 8pt/1.2 var(--display); letter-spacing: .02em; padding: 7px 9px; }
+  td { padding: 5px 8px; vertical-align: top; border-top: 1px solid var(--line); }
+  tbody tr:nth-child(even) td { background: var(--cream); }
+  tr { break-inside: avoid; }
+  td:first-child { font-weight: 700; }
+  td.n, th.n { white-space: nowrap; }
+
+  /* Pills */
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; font: 700 7.6pt/1.4 var(--sans); border: 1.5px solid var(--ink); white-space: nowrap; }
+  .p0 { background: var(--pink); color: #fff; } .p1 { background: var(--pink-light); } .p2 { background: var(--sun-light); } .p3 { background: var(--teal-light); }
+  .live { background: var(--teal-light); } .todo { background: var(--sun-light); } .gap { background: var(--pink-light); } .done { background: var(--teal); }
+
+  /* Rule list (numbered big) */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 8px 0 12px; }
+  .rule { border: 2px solid var(--ink); border-radius: 12px; padding: 8px 11px 8px 40px; position: relative; background: #fff; break-inside: avoid; }
+  .rule .k { position: absolute; left: 9px; top: 8px; width: 22px; height: 22px; border-radius: 7px; background: var(--sun); border: 1.5px solid var(--ink); display: grid; place-items: center; font: 800 9pt/1 var(--display); }
+  .rule b { display: block; font: 700 9.6pt/1.25 var(--display); margin-bottom: 2px; }
+  .rule span { font-size: 8.5pt; color: var(--muted); line-height: 1.4; display: block; }
+
+  /* Flow chips */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; margin: 8px 0 14px; }
+  .flow span { border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 10px; font: 700 8.2pt/1.2 var(--display); background: #fff; }
+  .flow i { font-style: normal; color: var(--pink-dark); font-weight: 800; }
+  .flow .hold { background: var(--pink-light); } .flow .end { background: var(--teal-light); }
+
+  /* Service cards */
+  .svc { border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; margin: 6px 0 18px; break-inside: avoid; }
+  .svc + .svc { break-before: page; }
+  .svc-top { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-bottom: 2.5px solid var(--ink); }
+  .svc-top .e { font: 26pt/1 var(--emoji); width: 50px; height: 50px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; display: grid; place-items: center; flex: none; }
+  .svc-top h2 { margin: 0; font-size: 17pt; }
+  .svc-top .tl { font: 600 9.4pt/1.3 var(--sans); margin-top: 3px; }
+  .svc-top .price { margin-left: auto; text-align: right; font: 800 18pt/1 var(--display); }
+  .svc-top .price small { display: block; font: 700 7pt/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); opacity: .75; margin-top: 3px; }
+  .svc-body { padding: 12px 16px 6px; background: #fff; }
+  .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+  .svc h3 { margin-top: 8px; font-size: 9.8pt; text-transform: uppercase; letter-spacing: .06em; color: var(--pink-dark); }
+  .svc .script { background: var(--cream); border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; padding: 8px 12px; font-style: italic; margin: 4px 0 10px; break-inside: avoid; }
+  .svc .script b { font-style: normal; display: block; font: 700 7.6pt/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 2px; }
+
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .check li { list-style: none; position: relative; padding-left: 4px; }
+  .check { padding-left: 16px; }
+  .check li::before { content: "☐"; position: absolute; left: -15px; font-family: var(--emoji); }
+  .check li.y::before { content: "✅"; }
+  .fill { border-bottom: 1.5px solid var(--ink); display: inline-block; min-width: 2.6in; height: 1em; vertical-align: bottom; }
+  .toc { columns: 2; column-gap: 24px; padding-left: 0; list-style: none; }
+  .toc li { display: flex; gap: 8px; align-items: baseline; break-inside: avoid; margin-bottom: 6px; font: 600 10pt/1.3 var(--sans); }
+  .toc li b { font: 800 10pt/1 var(--display); background: var(--sun); border: 1.5px solid var(--ink); border-radius: 6px; padding: 3px 6px; flex: none; }
+  .quote { font: 600 10.5pt/1.45 var(--sans); }
+  .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 14px; }
+  .kpi div { border: 2px solid var(--ink); border-radius: 12px; padding: 8px 11px; background: #fff; break-inside: avoid; }
+  .kpi b { display: block; font: 800 15pt/1.1 var(--display); }
+  .kpi span { font-size: 8.2pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+  <div class="dots"></div>
+  <div class="inner">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#fff7ee" stroke="#1d1022" stroke-width="3"/><path d="M20 31.5s-10.5-6.3-10.5-13.4a5.6 5.6 0 0 1 10.5-2.8 5.6 5.6 0 0 1 10.5 2.8c0 7.1-10.5 13.4-10.5 13.4z" fill="#ff5c93" stroke="#1d1022" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 15.3l-2.2 4.4 3.4 3-2.4 4.2 1.2 4.6" stroke="#1d1022" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Deal With Your <b>Ex</b></span>
+    </div>
+    <span class="kicker">Internal · Operations</span>
+    <h1>The Operations<br/><u>Playbook.</u></h1>
+    <p class="sub">How we run every case: calmly, legally, and without ever making things worse. Your ex. Our problem. Done right.</p>
+  </div>
+  <div class="meta">
+    <div><small>Version</small>Draft v0.3</div>
+    <div><small>Revised</small>December 4, 2026</div>
+    <div><small>Owner</small>Founder / Operations Lead</div>
+    <div><small>Status</small>For founder review</div>
+  </div>
+  <div class="band"><b>dealwithyourex.com</b><span>Internal and confidential. Not for customers or the public.</span></div>
+</div>
+
+<!-- ======================= BODY ======================= -->
+<div class="doc">
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-sun">0</div><div><h1>Start here</h1><p>What this playbook is, what changed, and the one page to remember.</p></div></div>
+
+  <p>This playbook is how Deal With Your Ex delivers its services: who does what, how a case moves from "help" to "done", and the lines we never cross. Customers buy our services to make a hard moment <b>calmer</b>. Every rule here exists to keep that promise, for our client, for the other person, and for us.</p>
+
+  <div class="box note"><span class="tag">What changed in v0.2 and v0.3</span>
+    <ul>
+      <li><b>Grounded in what we actually sell.</b> v0.1 couldn't see the live site and proposed seven speculative modules. v0.2 has one procedure for each of the <b>six live services</b> at dealwithyourex.com, with their real prices and inclusions (chapter 5).</li>
+      <li><b>Promises → rules.</b> A new table ties every public promise ("reply within one business day", "we never contact your ex without your go-ahead", the refund policy) to the rule that keeps it (chapter 1).</li>
+      <li><b>New in v0.3: the client case file</b> (documents with AI scan, shared expenses, timeline export, parenting schedule), with the v0.2 guardrails built in (chapter 6).</li>
+      <li><b>New safety rules specific to our services:</b> in-person field safety, protective-order direction checks, and safe handling of suspected stalkerware.</li>
+      <li><b>Name and brand:</b> the company is <b>Deal With Your Ex</b> (dealwithyourex.com), not "Deal With My Ex".</li>
+      <li><b>Launch gaps called out:</b> things the website or marketing say that operations can't back yet (Appendix A).</li>
+    </ul>
+  </div>
+
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><b>0</b>Start here &amp; the one-page version</li>
+    <li><b>1</b>Who we are &amp; what we promise</li>
+    <li><b>2</b>Roles &amp; who can approve what</li>
+    <li><b>3</b>Every case, start to finish</li>
+    <li><b>4</b>Safety, privacy &amp; misuse</li>
+    <li><b>5</b>Service playbooks (the six live services)</li>
+    <li><b>6</b>The client case file</li>
+    <li><b>7</b>Support, billing &amp; refunds</li>
+    <li><b>8</b>Quality &amp; the weekly scorecard</li>
+    <li><b>9</b>Launch checklist, templates &amp; scripts</li>
+    <li><b>A</b>Appendix: marketing &amp; website alignment</li>
+    <li><b>B</b>Appendix: revision record</li>
+  </ul>
+
+  <h2 style="break-before: page; margin-top: 0">The one-page version</h2>
+  <p class="muted">If you remember nothing else, remember these eight rules. Everything else in this playbook is how to keep them.</p>
+  <div class="rules">
+    <div class="rule"><span class="k">1</span><b>Nothing goes to the ex without approval.</b><span>The client approves the exact words, recipient, channel and timing. A changed word or new recipient needs new approval.</span></div>
+    <div class="rule"><span class="k">2</span><b>Safety stops everything.</b><span>Threats, stalking, a protective order or fear for safety: pause all outbound contact and escalate (SOP-002). Never investigate or mediate an unsafe relationship.</span></div>
+    <div class="rule"><span class="k">3</span><b>We coordinate. We don't compel.</b><span>The other person can say no. We never pressure, repossess, remove anyone, enter without consent, or repeat contact after a refusal.</span></div>
+    <div class="rule"><span class="k">4</span><b>Not lawyers. Not therapists. Not collectors.</b><span>No legal advice, custody findings, debt collection or financial transactions. Refer to qualified professionals (Lawyer Up for attorneys).</span></div>
+    <div class="rule"><span class="k">5</span><b>Never touch the ex's accounts.</b><span>No passwords, codes, logins, tracking, locating or address-finding. Only the client's own accounts, by the client or with their permission.</span></div>
+    <div class="rule"><span class="k">6</span><b>Minimum information, minimum sharing.</b><span>Collect only what the service needs. Share only what was approved. No case details in email subjects, previews or texts.</span></div>
+    <div class="rule"><span class="k">7</span><b>Facts, not labels.</b><span>Record what happened and who said it. "Client reports…" for claims. Never adopt insults or call something abuse, theft or fraud.</span></div>
+    <div class="rule"><span class="k">8</span><b>Every case has an owner and a next step.</b><span>No active case without a named coordinator, a next action and a due date. Done means verified, not assumed.</span></div>
+  </div>
+
+  <div class="twocol">
+    <div class="box stop"><span class="tag">Emergency</span>
+      <p><b>Immediate danger:</b> tell the client to call <b>911</b> when it's safe to. Pause all outbound work.</p>
+      <p><b>Support 24/7:</b> National Domestic Violence Hotline <b>1-800-799-7233</b>, or text <b>START</b> to <b>88788</b>. (Same numbers as our website.)</p>
+      <p class="small">We are a logistics service, not a crisis service. We work alongside advocates; we never replace them.</p>
+    </div>
+    <div class="box plain"><span class="tag">Priorities at a glance</span>
+      <p><span class="pill p0">P0</span> Immediate danger or security breach: stop and escalate now.</p>
+      <p><span class="pill p1">P1</span> Safety, privacy or account issue, or a deadline within 48h: same staffed day.</p>
+      <p><span class="pill p2">P2</span> A normal active case: reply within <b>1 business day</b> (our public promise).</p>
+      <p><span class="pill p3">P3</span> General questions: within 2 business days.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-teal">1</div><div><h1>Who we are &amp; what we promise</h1><p>Our mandate, the clients we serve, and what each public promise commits us to.</p></div></div>
+
+  <h2>Our mandate</h2>
+  <p>We handle the practical leftovers of a relationship so our clients don't have to: getting belongings back, moving out, untangling shared accounts, finding the right attorney, and keeping necessary communication civil. We organize, coordinate, communicate (only with permission) and document, then bring each matter to a clear, written conclusion.</p>
+  <p>We serve anyone ending a relationship: married or not, dating, living together, sharing a lease, a pet or an account, and, where relevant, raising children. <b>Co-parenting is one situation we help with, not the whole business.</b> Never require information about children for a service that doesn't involve them.</p>
+
+  <div class="box stop"><span class="tag">The boundary</span>
+    <p>The existence of an ex is <b>never</b> permission to contact, investigate, locate, expose, pressure or act on behalf of that person. We act only on our client's own matters, within what the other person is free to accept or decline.</p>
+  </div>
+
+  <h2>Our public promises, and what each one requires</h2>
+  <p>These are things we already say on dealwithyourex.com. Customers rely on them, so operations must back every one.</p>
+  <table>
+    <thead><tr><th style="width:30%">What the website says</th><th style="width:16%">Where</th><th>The operational rule that backs it</th></tr></thead>
+    <tbody>
+      <tr><td>"We never contact your ex without your go-ahead."</td><td>Contact page</td><td>Version-specific approval before any outbound message (SOP-001 step 6). No approval, no send.</td></tr>
+      <tr><td>"We'll always agree with you first on exactly what gets said."</td><td>FAQ</td><td>Show the client the full final text, recipient and channel; store the approved version; send that version only.</td></tr>
+      <tr><td>"A coordinator will reply within one business day."</td><td>Home, Contact, How it works, Dashboard</td><td>P2 acknowledgement target = 1 business day. Publish our business hours and time zone (open item, Appendix A).</td></tr>
+      <tr><td>"Totally confidential" · "100% discreet" · "What you tell us stays with your coordinator."</td><td>Home, FAQ</td><td>Least-privilege access, case details only to the assigned coordinator and approved reviewers, no details in notifications (SOP-003).</td></tr>
+      <tr><td>"Not a law firm and does not give legal advice."</td><td>Lawyer Up, FAQ, footer</td><td>Staff never interpret law or predict outcomes; scope-boundary script (chapter 9).</td></tr>
+      <tr><td>"We never remove anyone ourselves." Move-outs both people agreed to.</td><td>The Clean Getaway</td><td>Confirm the other person's agreement in writing before booking movers. No agreement, no move day.</td></tr>
+      <tr><td>"You pay through Stripe. We never see or store your card details."</td><td>FAQ, How it works</td><td>Never take card numbers by phone, chat or email. Payments only through Checkout.</td></tr>
+      <tr><td>"Not started: full refund. Underway: we refund any portion we can't deliver."</td><td>FAQ</td><td>Refund rules in SOP-006 follow this exactly.</td></tr>
+      <tr><td>"Call 911… National DV Hotline 1-800-799-7233 or text START to 88788."</td><td>Contact, FAQ</td><td>Same resources in every safety script (SOP-002).</td></tr>
+      <tr><td>"You get updates, photos and a written record… and a final summary."</td><td>How it works</td><td>Case log for every action; neutral closure summary for every case (SOP-001 step 10).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Standards that never bend</h2>
+  <table>
+    <thead><tr><th style="width:22%">Standard</th><th>What it means in practice</th></tr></thead>
+    <tbody>
+      <tr><td>Neutral</td><td>Separate the client's account from verified facts and the other person's stated position. Write "client reports" for claims. Never repeat insults as findings.</td></tr>
+      <tr><td>Client-led</td><td>The client makes the decisions. Other people may decline. No impersonation and no unauthorized representation.</td></tr>
+      <tr><td>De-escalating</td><td>Clear, bounded, practical requests. Never revenge, punishment, leverage or "winning".</td></tr>
+      <tr><td>Safe</td><td>Stop outbound work on any sign of threats, stalking, coercion, a protective order or an unsafe channel. Refer to trained professionals.</td></tr>
+      <tr><td>Accurate</td><td>Keep source documents and dates. Label anything unverified. Never claim a legal finding, a certified record or a guaranteed outcome.</td></tr>
+      <tr><td>Private</td><td>Minimum necessary data, restricted access, secure upload and explicit, scoped sharing.</td></tr>
+      <tr><td>In our lane</td><td>Administrative and logistics help only. Legal interpretation, debt collection, credit repair, insurance decisions, counseling and moving money go to qualified providers, after counsel review.</td></tr>
+      <tr><td>Clear on price</td><td>Before purchase the client sees price, inclusions, exclusions, third-party costs (movers, attorneys) and the refund policy. We never guarantee the other person's cooperation.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-pink">2</div><div><h1>Roles &amp; who can approve what</h1><p>In launch phase one person may wear several hats. The approval rules still apply.</p></div></div>
+
+  <p>To clients, the person running their case is always <b>"your coordinator"</b>. That's the name on the website and in our marketing. Internally, the coordinator is the <b>case owner</b>.</p>
+  <p class="small"><b>Launch reality:</b> while the team is small, the founder may cover several roles. <b>Name a second reviewer</b> for safety holds and irreversible actions before taking cases; if neither is available, the action waits. Staffing, targets and automations here are plans, not customer promises.</p>
+  <table>
+    <thead><tr><th style="width:20%">Role</th><th style="width:44%">Responsible for</th><th>Limits</th></tr></thead>
+    <tbody>
+      <tr><td>Operations lead</td><td>Service catalog, SOPs, staffing, vendors (movers, attorney network), quality, policy questions.</td><td>Cannot waive safety, privacy or licensing boundaries.</td></tr>
+      <tr><td>Intake specialist</td><td>Identity and authority checks (proportionate to risk), the client's goal, safe-contact preferences, safety flags, missing information.</td><td>Doesn't promise outcomes or take outside action.</td></tr>
+      <tr><td>Coordinator (case owner)</td><td>One case record, the plan, approved outreach, follow-ups, on-site work, the client log and the closure summary.</td><td>Can't widen what the client approved, change disputed obligations or send unapproved sensitive information.</td></tr>
+      <tr><td>Safety &amp; privacy lead</td><td>High-risk flags, suspicious requests, data access, incidents. May pause any service.</td><td>Makes no clinical or legal findings.</td></tr>
+      <tr><td>Quality reviewer</td><td>Accuracy, recipients, permissions, scope and closure. Second approval for sensitive or irreversible steps.</td><td>Independent of the case owner on the same case.</td></tr>
+      <tr><td>Engineering owner</td><td>The website, accounts, the owner view (/admin), payments, access control, audit trail, notifications, incident response.</td><td>Never uses real client records for testing.</td></tr>
+      <tr><td>Outside professionals</td><td>Attorneys (via Lawyer Up), moving companies, advocates: work within their own licence or competence.</td><td>Separate engagement and consent. No automatic record sharing.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Who approves what</h2>
+  <table>
+    <thead><tr><th style="width:42%">Action</th><th>Approval needed</th></tr></thead>
+    <tbody>
+      <tr><td>Any message to the ex or a third party</td><td>Client approves the exact version, recipient and channel.</td></tr>
+      <tr><td>A first-ever contact with the ex on a case</td><td>Client approval + safety screen complete (no restrictions, safe channel confirmed).</td></tr>
+      <tr><td>Sharing a document, address, photo or account detail</td><td>Client approval for that item and that recipient.</td></tr>
+      <tr><td>Booking movers, a pickup or an on-site visit</td><td>Client approval + the other person's written agreement to time and place.</td></tr>
+      <tr><td>Resuming work after a safety hold</td><td>Safety &amp; privacy lead (or the named backup). Never the case owner alone.</td></tr>
+      <tr><td>Refund outside the standard policy</td><td>Operations lead, with the reason recorded.</td></tr>
+      <tr><td>Anything irreversible (disposal of items, closing an account)</td><td>Client approval + second reviewer.</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-sun">3</div><div><h1>Every case, start to finish</h1><p>SOP-001: the lifecycle every service follows, from booking to final summary.</p></div></div>
+
+  <div class="flow">
+    <span>Booked or contact form</span><i>→</i><span>Intake</span><i>→</i><span class="hold">Safety screen</span><i>→</i><span>Plan</span><i>→</i><span>Client approves</span><i>→</i><span>Do the work</span><i>→</i><span>Log it</span><i>→</i><span>Follow up</span><i>→</i><span class="end">Final summary</span>
+  </div>
+
+  <h2>Where cases come from today</h2>
+  <p>Right now the website gives us two entry points, both visible in the <b>owner view at dealwithyourex.com/admin</b>:</p>
+  <ul>
+    <li><b>Paid orders.</b> A client books a service and pays through Stripe. The order shows as <span class="pill p2">Awaiting payment</span> until paid, then <span class="pill live">Paid · in progress</span>. Expired checkouts show as Cancelled and refunds as Refunded, both automatically.</li>
+    <li><b>Contact-form messages</b> land under Messages as "Needs a reply". Mark them handled once answered.</li>
+  </ul>
+  <div class="box note"><span class="tag">Gap to close</span>
+    <p>The owner view tracks <b>orders and messages</b>, not <b>cases</b>. Until case tracking is built into the platform, keep one case record per paid order in a shared, access-controlled case log with the fields below, keyed by the order reference shown in /admin. Don't keep case notes in personal email or phone notes.</p>
+  </div>
+
+  <h2>The ten steps</h2>
+  <ol>
+    <li><b>Confirm the fit.</b> Is this one of our six services, is the request inside it, and does the client qualify (for example, in the local service area for in-person work)? If not, say so plainly. Don't improvise a custom promise.</li>
+    <li><b>Collect only what's needed.</b> Use the intake checklist for that service. Confirm the client's authority. Holding a document or account number is not proof of authority to act.</li>
+    <li><b>Screen for safety, privately.</b> Ask about safe contact methods, protective or no-contact orders, fear of retaliation and immediate danger. Explain we're not an emergency service (SOP-002).</li>
+    <li><b>Set the priority</b> (P0–P3, below). Don't send standard notifications on P0/P1 cases until the safe channel is confirmed.</li>
+    <li><b>Write the plan.</b> Name the coordinator. Write down the exact action, the minimum information to share, the permitted recipient and channel, the target date and the limits. Ask for anything missing once, with a specific checklist.</li>
+    <li><b>Get version-specific approval.</b> The client approves the exact action, wording, recipient, information, channel and timing. Store that version. Any change means new approval.</li>
+    <li><b>Do only the approved work.</b> When contacting others, identify Deal With Your Ex accurately and explain our limited role. Never pose as a lawyer, landlord, creditor, insurer, court or agency.</li>
+    <li><b>Log every action:</b> time, who acted, the approval reference, the version sent, the delivery result and the next due date. Sent ≠ delivered ≠ read ≠ agreed ≠ done. Record only what you can show.</li>
+    <li><b>Follow up within limits.</b> Watch for replies, refusals, opt-outs and new facts. Stop when declined, prohibited, unsafe or out of scope. Never get around a block with another channel or identity.</li>
+    <li><b>Close with a final summary:</b> what we did, what's verified, what's still open, and any agreed follow-up. Send it through the client's safe channel and apply the retention rules.</li>
+  </ol>
+
+  <h2>What every case record holds</h2>
+  <p class="small">Case ID and order reference · client · service and version · request date · the goal in one sentence · jurisdiction if relevant · other people involved (only as needed) · the client's relationship to each item, account or obligation · safe contact method and window · do-not-contact restrictions · planned action · source documents · priority · coordinator · approval status and version · deadline and its source · next action and due date · status · evidence of outcome.</p>
+
+  <h2>Case statuses</h2>
+  <table>
+    <thead><tr><th style="width:24%">Status</th><th style="width:38%">Enter when…</th><th>Leave when…</th></tr></thead>
+    <tbody>
+      <tr><td>New</td><td>Order paid or request received</td><td>Coordinator assigned</td></tr>
+      <tr><td>Intake pending</td><td>Facts or documents missing</td><td>Complete, or cancelled</td></tr>
+      <tr><td>Safety hold</td><td>Any safety, no-contact or privacy flag</td><td>Cleared by the safety lead, or referred/closed</td></tr>
+      <tr><td>Planning</td><td>Intake complete and eligible</td><td>Written plan ready for the client</td></tr>
+      <tr><td>Awaiting approval</td><td>Plan sent to the client</td><td>Version approved or rejected</td></tr>
+      <tr><td>In progress</td><td>Approved action and owner</td><td>Result recorded</td></tr>
+      <tr><td>Waiting on client</td><td>A specific reply is needed</td><td>Reply, deadline, or approved cancellation</td></tr>
+      <tr><td>Waiting on other party</td><td>Approved request sent</td><td>Reply, refusal, expiry or safe follow-up</td></tr>
+      <tr><td>Escalated</td><td>Scope, safety, accuracy or deadline issue</td><td>Reviewer decision recorded</td></tr>
+      <tr><td>Resolved</td><td>Goal verified</td><td>Final summary sent, retention applied</td></tr>
+      <tr><td>Closed, unresolved</td><td>Refused, unverifiable, unsafe or scope used up</td><td>Reason and alternatives recorded</td></tr>
+      <tr><td>Cancelled</td><td>Client cancels or we decline</td><td>Open work and refund handled (SOP-006)</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Keep the status history; don't overwrite it. A reopened case references the original case ID and gets fresh approval where needed.</p>
+
+  <h2>Priorities and response targets</h2>
+  <table>
+    <thead><tr><th style="width:9%">Priority</th><th style="width:30%">What it is</th><th style="width:24%">First response</th><th>Then</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill p0">P0</span></td><td>Immediate danger, security or data breach</td><td>Safety guidance immediately; human review as staffed</td><td>Stop outside actions, route to the safety lead, emergency referral</td></tr>
+      <tr><td><span class="pill p1">P1</span></td><td>Safety or privacy concern, account issue, deadline within 48h</td><td>Within 2 staffed business hours</td><td>Review same staffed day; confirm safe channel</td></tr>
+      <tr><td><span class="pill p2">P2</span></td><td>Normal active case</td><td><b>Within 1 business day</b> (public promise)</td><td>Plan within 2 business days of having all inputs</td></tr>
+      <tr><td><span class="pill p3">P3</span></td><td>General question or suggestion</td><td>Within 2 business days</td><td>Guidance or a scheduled follow-up</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Never imply 24/7 human or emergency monitoring. Pause the clock only for clearly documented waits on the client or a third party, and never reset dates silently.</p>
+
+  <h2>Outreach cadence to the other person</h2>
+  <div class="flow"><span>1 approved request</span><i>→</i><span>optional reminder after 3–5 business days</span><i>→</i><span class="end">review or close after 10 business days without reply</span></div>
+  <p class="small">No reminders at all after a refusal, an opt-out, a known restriction, a threat or a safety escalation. Faster cadences need reviewer approval.</p>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-pink">4</div><div><h1>Safety, privacy &amp; misuse</h1><p>SOP-002, SOP-003 and SOP-004. These override every other instruction in this playbook.</p></div></div>
+
+  <h2>SOP-002 · Safety triage and stop-work</h2>
+  <p><b>Triggers:</b> the client reports abuse, stalking, coercion or threats; a protective or no-contact order exists (in either direction); a child-safety concern; alarming message content; or an unexpected disclosure by a third party.</p>
+  <div class="box stop"><span class="tag">Do this immediately</span>
+    <ol>
+      <li><b>Pause</b> every pending outbound message, invitation, pickup, move day and shared meeting on the case.</li>
+      <li><b>Ask privately</b> whether the current channel is safe to use. Send no detailed emails or texts until safe-contact preferences are set.</li>
+      <li><b>Record the client's own words.</b> Don't diagnose, don't label it abuse, and don't ask for more detail than you need.</li>
+      <li><b>Don't tell the other person</b> about the flag.</li>
+      <li><b>Escalate</b> to the safety &amp; privacy lead, who decides whether private admin work can continue, whether contact stays off, or whether we refer and close.</li>
+      <li>Immediate danger → <b>911</b> when safe. Ongoing support → <b>National DV Hotline 1-800-799-7233</b> (text START to 88788).</li>
+    </ol>
+  </div>
+  <div class="twocol">
+    <div class="box plain"><span class="tag">Protective orders: check the direction</span>
+      <p>If the <b>client</b> is protected, no contact with the other person through us unless the order and an advocate or attorney clearly allow it.</p>
+      <p>If the <b>client</b> is the <b>restrained</b> party, we <b>must not</b> carry messages or arrange exchanges with the protected person. Using us could violate the order. Decline the contact work and suggest an attorney through Lawyer Up.</p>
+    </div>
+    <div class="box plain"><span class="tag">In-person field safety</span>
+      <p>Stuff Swap pickups and Clean Getaway move days put staff on site. <b>Never</b> enter a home without the occupant's consent. Prefer neutral or curbside handoffs. Share the visit plan and expected finish time with a backup.</p>
+      <p>If anyone becomes hostile, <b>leave</b>; don't argue, and don't stay to finish. Call 911 if anyone is in danger. No welfare checks or "drop-bys", ever.</p>
+    </div>
+  </div>
+  <p class="small">Never require both people to take part in anything. We don't mediate unsafe relationships, and we never ask a child to carry a message.</p>
+
+  <h2>SOP-003 · Privacy and records</h2>
+  <ul>
+    <li><b>Private by default.</b> Notes and documents are visible only to the coordinator and approved reviewers. Sharing is previewed, specific to one recipient, and approved.</li>
+    <li><b>Sensitive fields</b> (children, addresses, finances, account numbers, court papers) get restricted visibility and are never pasted into email bodies, subjects, texts, push previews, URLs, logs or analytics.</li>
+    <li><b>Secure upload, not email,</b> for documents. Card details never: payments only through Stripe Checkout.</li>
+    <li><b>Staff access:</b> owner-view access is role-based (an <code>admin</code> role set in the database, never through sign-up). Use multi-factor sign-in on every staff tool (Cloudflare, Stripe, ElevenLabs, email). Remove access the day someone leaves.</li>
+    <li><b>Retention:</b> set by data type with counsel. Don't promise permanent storage or instant deletion where we must keep records.</li>
+    <li><b>Account recovery</b> never exposes one person's data to another.</li>
+  </ul>
+  <div class="box note"><span class="tag">If there's a suspected data incident</span>
+    <p>Stop the exposure · preserve logs securely · revoke affected access · tell the incident lead · work out who and what was affected · get legal advice on notification duties · notify only as required, through safe channels · fix the root cause and write it up. Reference: FTC, <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business">Protecting Personal Information</a>.</p>
+  </div>
+
+  <h2>SOP-004 · Requests we always decline</h2>
+  <div class="twocol">
+    <ul>
+      <li>Locating or tracking an ex, or finding a hidden address</li>
+      <li>Logging into, reading or changing the ex's accounts</li>
+      <li>Impersonating anyone, or contacting from a "new" identity</li>
+      <li>Publishing, exposing or forwarding private material</li>
+      <li>Messages meant to harass, threaten, guilt or provoke</li>
+    </ul>
+    <ul>
+      <li>Getting around a block, no-contact request or order</li>
+      <li>Creating, back-dating or altering records</li>
+      <li>Involving children as messengers or leverage</li>
+      <li>Collecting money through pressure or threats</li>
+      <li>Keeping belongings as leverage ("hostage")</li>
+    </ul>
+  </div>
+  <p>When a request looks like misuse: keep minimal evidence, hold outbound work, route to the reviewer and send a neutral refusal (script in chapter 9). If the goal is legitimate but the method is unsafe, offer a safe alternative or a referral. Context: <a href="https://www.thehotline.org/resources/technology-facilitated-abuse/">technology-facilitated abuse</a> · <a href="https://www.thehotline.org/plan-for-safety/internet-safety/">internet safety</a>.</p>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-teal">5</div><div><h1>Service playbooks</h1><p>One playbook for each live service, using the names, prices and inclusions on dealwithyourex.com today.</p></div></div>
+  <p>Each card starts with what the customer was promised. Everything below it is how we deliver that, and where we stop. If the website changes, update the card the same day.</p>
+
+  <!-- 1. Breakup Game Plan -->
+  <div class="svc">
+    <div class="svc-top c-sun"><span class="e">🗺️</span><div><h2>Breakup Game Plan</h2><div class="tl">"Cry first. Then plan. We help with the plan part."</div></div><div class="price">$199.99<small>one session</small></div></div>
+    <div class="svc-body">
+      <p><b>Promise:</b> a 60-minute private video or phone session with a coordinator, a personalized written action plan, a housing, finances and shared-asset checklist, and 7 days of follow-up questions by email.</p>
+      <div class="svc-grid">
+        <div>
+          <h3>Intake</h3>
+          <ul><li>Situation in the client's words; what feels most urgent</li><li>Housing, shared bills and accounts, pets, belongings, kids (only if relevant)</li><li>Known deadlines (lease end, moves)</li><li>Safety screen before the call</li></ul>
+          <h3>Workflow</h3>
+          <ol><li>Book the session within the reply target; confirm time zone and a safe channel.</li><li>Run the session from the checklist; listen first, then sort into "this week / this month / later".</li><li>Send the written plan within 2 business days: concrete steps, owners, dates.</li><li>Map steps to our services only where they genuinely fit; never upsell under pressure.</li><li>Answer follow-up emails for 7 days from the plan date.</li></ol>
+        </div>
+        <div>
+          <h3>Stop &amp; refer</h3>
+          <ul><li>Legal questions (rights, custody, property split) → attorney via Lawyer Up.</li><li>Money decisions → a financial professional. We organize; we don't advise.</li><li>Emotional crisis → crisis or counseling resources; we're not therapists.</li><li>Safety concern → SOP-002.</li></ul>
+          <h3>Done when</h3>
+          <p>The session is held, the written plan is delivered, and the 7-day window has closed with all questions answered.</p>
+          <h3>Quality check</h3>
+          <p>The plan has dated, specific steps; no legal or financial advice; referrals named; delivered on time.</p>
+        </div>
+      </div>
+      <div class="script"><b>Script · booking</b>"Thanks for trusting us with this. Your Game Plan session is booked for [day, time, time zone] by [video/phone]. Bring whatever's on your mind; there's no wrong place to start. Afterward you'll get a written plan and a week of email follow-ups."</div>
+    </div>
+  </div>
+
+  <!-- 2. The Stuff Swap -->
+  <div class="svc">
+    <div class="svc-top c-teal"><span class="e">📦</span><div><h2>The Stuff Swap</h2><div class="tl">"Get your hoodie back. Skip the eye contact."</div></div><div class="price">$349<small>typical car-load</small></div></div>
+    <div class="svc-body">
+      <p><b>Promise:</b> we collect the client's belongings from their ex (or deliver theirs) so they never meet: scheduling with the ex handled, pickup and drop-off within the local service area, a photo inventory of every item, and a signed handoff confirmation. Furniture, large loads or longer distances are quoted first.</p>
+      <div class="svc-grid">
+        <div>
+          <h3>Intake</h3>
+          <ul><li>Item list with descriptions and photos where possible; which items are disputed</li><li>Both pickup and drop-off locations (kept private; shared only as needed)</li><li>Availability windows; access notes</li><li>Size check: does it fit "a typical car-load"? If not, quote first</li><li>Safety screen and the protective-order direction check</li></ul>
+          <h3>Workflow</h3>
+          <ol><li>Client approves the first message to the ex (Go-Between tone).</li><li>Agree a time and place with the ex in writing; offer curbside or neutral handoff.</li><li>Track each item: listed → agreed → collected → delivered (or disputed / missing).</li><li>On site: photograph each item, note condition, get a signature (name, date, time) from whoever hands over and whoever receives.</li><li>Deliver; send the photo inventory and signed confirmation; close any open items in the summary.</li></ol>
+        </div>
+        <div>
+          <h3>Stop &amp; refer</h3>
+          <ul><li>Ex declines or doesn't reply after the cadence → close as unresolved; no pressure.</li><li>Ownership disputed → leave the item, record both positions, suggest an attorney.</li><li>Hostility on site → leave (field safety rule).</li><li>Hazardous or illegal items → don't transport.</li><li>Missing item → "reported missing", never "stolen".</li></ul>
+          <h3>Done when</h3>
+          <p>Every item has a signed handoff or an explicit unresolved status, and the client has the inventory.</p>
+          <h3>Quality check</h3>
+          <p>Photo for every item · both signatures · no addresses leaked to the wrong person · disputed items untouched.</p>
+        </div>
+      </div>
+      <div class="script"><b>Script · first message to the ex (after client approval)</b>"Hi [name], this is [coordinator] from Deal With Your Ex. [Client] has asked us to help return belongings so neither of you has to coordinate directly. Would [option A] or [option B] work for a short, curbside pickup? If you'd rather not use us, just say so and we won't follow up."</div>
+    </div>
+  </div>
+
+  <!-- 3. The Clean Getaway -->
+  <div class="svc">
+    <div class="svc-top c-pink"><span class="e">🚚</span><div><h2>The Clean Getaway</h2><div class="tl">"One of you has to go. We make it graceful."</div></div><div class="price">$999<small>+ movers, quoted</small></div></div>
+    <div class="svc-body">
+      <p><b>Promise:</b> end-to-end planning for an <b>agreed</b> move-out: a moving plan and timeline, mover booking and scheduling, a neutral coordinator on site on move day, and a room-by-room inventory and walkthrough. Moving-company fees are separate and quoted up front. <b>We never remove anyone ourselves.</b></p>
+      <div class="svc-grid">
+        <div>
+          <h3>Intake</h3>
+          <ul><li>Written confirmation that both people agree to the move-out (required before booking)</li><li>Lease or ownership situation (for timing only; no legal interpretation)</li><li>What's going, what's staying, what's disputed</li><li>Building rules: elevator, parking, move windows</li><li>Utilities and change-of-address needs; safety screen</li></ul>
+          <h3>Workflow</h3>
+          <ol><li>Get the other person's agreement to the date and window in writing, via approved messages.</li><li>Get mover quotes from vetted, insured vendors; client approves the price before booking.</li><li>Do the room-by-room inventory with photos; tag disputed items "do not move".</li><li>Move day: arrive first, brief the movers, keep to the agreed list, stay neutral, and do the final walkthrough with photos.</li><li>Send the summary: what moved, what stayed, what's disputed, utilities and address checklist.</li></ol>
+        </div>
+        <div>
+          <h3>Stop &amp; refer</h3>
+          <ul><li>No written agreement → no move day. If someone won't leave, refer to an attorney (Lawyer Up). We never pressure, lock out or remove.</li><li>Argument or hostility on move day → pause; leave if it continues; 911 if anyone's in danger.</li><li>Disputed items → stay put, both positions recorded.</li></ul>
+          <h3>Done when</h3>
+          <p>The move is completed per the agreed list, the walkthrough photos are taken, and the summary is delivered, with anything unresolved listed.</p>
+          <h3>Quality check</h3>
+          <p>Written agreement on file · mover quote approved · inventory complete · nothing disputed moved.</p>
+        </div>
+      </div>
+      <div class="script"><b>Script · scheduling (to both, separately)</b>"We're coordinating the move-out on [date] between [time] and [time]. Movers from [company] will handle only the items on the agreed list. Our coordinator will be there the whole time to keep things on schedule. If anything on the list doesn't look right, tell us before [date]."</div>
+    </div>
+  </div>
+
+  <!-- 4. Lawyer Up -->
+  <div class="svc">
+    <div class="svc-top c-plum"><span class="e">⚖️</span><div><h2>Lawyer Up</h2><div class="tl">"The right attorney, minus the drama."</div></div><div class="price">$199<small>attorney fees separate</small></div></div>
+    <div class="svc-body">
+      <p><b>Promise:</b> matching with a vetted, independent attorney for the situation (lease, property, custody, separation), document and timeline preparation, a questions-to-ask checklist for the consult, and follow-up coordination after the meeting. <b>We're not a law firm and don't give legal advice.</b> Attorney fees are paid directly to the attorney.</p>
+      <div class="svc-grid">
+        <div>
+          <h3>Intake</h3>
+          <ul><li>Issue type and state or county (jurisdiction drives matching)</li><li>Budget and fee preferences; language; timing</li><li>Documents the client lawfully has (leases, agreements, messages)</li><li>Safety screen: protective-order situations go to safety-experienced attorneys or advocates</li></ul>
+          <h3>Workflow</h3>
+          <ol><li>Shortlist from the vetted network: licence in good standing (check the state bar), relevant practice area, malpractice insurance, conflict check by the attorney.</li><li>Client chooses; we introduce with only the information they approve.</li><li>Prepare a neutral document index and timeline (facts and sources, not conclusions).</li><li>Give the client the questions-to-ask checklist.</li><li>Check in after the consult: was it a fit? Re-match once if not.</li></ol>
+        </div>
+        <div>
+          <h3>Stop &amp; refer</h3>
+          <ul><li>Client asks "what should I do?" or "will I win?" → use the scope-boundary script; that's for the attorney.</li><li>Emergency legal deadlines (court date tomorrow) → flag P1 and point to local court self-help or legal aid alongside matching.</li></ul>
+          <div class="box note" style="margin-top:6px"><span class="tag">Counsel must review</span><p class="small">How matching is paid for. Lawyers generally can't pay for referrals, and some states regulate lawyer referral services. Confirm our model with counsel before scaling the network.</p></div>
+          <h3>Done when</h3>
+          <p>The match is introduced, the documents and timeline are delivered, and the post-consult check-in is complete.</p>
+        </div>
+      </div>
+      <div class="script"><b>Script · scope boundary</b>"That's exactly the right question for your attorney. We can't give legal advice, but we can make sure they have your timeline and documents ready, so your consult time goes to answers."</div>
+    </div>
+  </div>
+
+  <!-- 5. Unsubscribe From Your Ex -->
+  <div class="svc">
+    <div class="svc-top c-teal"><span class="e">✂️</span><div><h2>Unsubscribe From Your Ex</h2><div class="tl">"Netflix, Spotify, the phone plan. Untangled."</div></div><div class="price">$399<small>one-time</small></div></div>
+    <div class="svc-body">
+      <p><b>Promise:</b> a shared account and subscription audit, utility, lease and service transfer requests, a password and device security checkup, and a change-of-address checklist, to get the client separated and secure.</p>
+      <div class="svc-grid">
+        <div>
+          <h3>Intake</h3>
+          <ul><li>List of shared things: streaming, music, phone plan, utilities, internet, lease, cloud storage, delivery apps, smart-home devices, joint bills</li><li>For each: whose name it's in, the client's role (owner / member / authorized user), the masked identifier</li><li>Never collect the ex's passwords or codes</li></ul>
+          <h3>Workflow</h3>
+          <ol><li>Build the account map: joint / client's / ex's / unknown.</li><li>For each, find the provider's own process and who must act; the client (or the provider) makes the change.</li><li>Prepare transfer and removal request letters for the client's role only; the client approves.</li><li>Security checkup <b>on the client's own accounts</b>: new passwords, sign out all devices, 2-step verification, recovery email and phone.</li><li>Change-of-address checklist; follow up on the next statement to confirm.</li></ol>
+        </div>
+        <div>
+          <h3>Stop &amp; refer</h3>
+          <ul><li>Accounts in the ex's name → the client can request removal of themselves; we never close or change the ex's account.</li><li>Joint loans and credit → refer: a separation agreement may not release a borrower (<a href="https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-contact-me-about-a-debt-after-a-divorce-en-1413/">CFPB</a>).</li></ul>
+          <div class="box stop" style="margin-top:6px"><span class="tag">Stalkerware caution</span><p class="small">If the client suspects tracking apps or location sharing, <b>don't remove anything yet</b>. Removal can alert the other person and escalate risk. Treat as a safety flag (SOP-002) and point to the DV Hotline for safety planning first.</p></div>
+          <h3>Done when</h3>
+          <p>Every account has a confirmed change or an explicit "still open" status, and the client's own accounts are secured.</p>
+        </div>
+      </div>
+      <div class="script"><b>Script · kickoff</b>"Let's make a list of everything you two shared, from Netflix to the Wi-Fi. You stay in control of your own logins; we'll walk you through each change and handle the paperwork with providers."</div>
+    </div>
+  </div>
+
+  <!-- 6. The Go-Between -->
+  <div class="svc">
+    <div class="svc-top c-sun"><span class="e">💬</span><div><h2>The Go-Between</h2><div class="tl">"New phone, who dis? (It's us. We'll handle it.)"</div></div><div class="price">$399<small>30 days</small></div></div>
+    <div class="svc-body">
+      <p><b>Promise:</b> for 30 days we handle logistics messages with the ex (scheduling, belongings, bills) on the client's behalf, in a civil, factual tone, always, with a full written log of every exchange and a weekly summary.</p>
+      <div class="svc-grid">
+        <div>
+          <h3>Intake</h3>
+          <ul><li>Topics in scope: scheduling, belongings, bills, kids' logistics if relevant</li><li>The ex's contact channel the client already uses (we don't look anyone up)</li><li>Standing instructions: what we may confirm without asking, and what always needs approval</li><li>Safety screen and the protective-order direction check (critical here)</li></ul>
+          <h3>Workflow</h3>
+          <ol><li>First message introduces us and our limited role, and offers an easy opt-out.</li><li>Draft replies as one clear request with options; drop insults, history and blame.</li><li>Client approves each outbound message (or the agreed standing categories).</li><li>Log every inbound and outbound message, word for word, with time and channel.</li><li>Weekly summary: agreed, pending, declined. Day 30: final summary and renewal option.</li></ol>
+        </div>
+        <div>
+          <h3>Stop &amp; refer</h3>
+          <ul><li>Threats or alarming content → SOP-002; don't reply.</li><li>Ex asks us to stop → stop, and tell the client.</li><li>Client wants something sent that's insulting, threatening or manipulative → rewrite it neutrally or decline.</li><li>Kids: never pass messages through a child; scheduling changes are "proposed" until both agree.</li></ul>
+          <h3>Done when</h3>
+          <p>30 days are complete, the log and summaries are delivered, and open items are listed.</p>
+          <h3>Quality check</h3>
+          <p>Every outbound message matches an approved version · neutral tone · log complete · stop rules honored.</p>
+        </div>
+      </div>
+      <div class="script"><b>Script · first message to the ex</b>"Hi [name], this is [coordinator] at Deal With Your Ex. [Client] has asked us to handle practical logistics (scheduling, belongings and bills) for the next few weeks, so things stay simple for both of you. You can reply here anytime. If you'd prefer not to communicate through us, just let us know."</div>
+    </div>
+  </div>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-plum">6</div><div><h1>The client case file</h1><p>Four tools every signed-in client has at dealwithyourex.com/dashboard/case, and how coordinators use them. Added Dec 5, 2026.</p></div></div>
+  <div class="box note"><span class="tag">How they fit</span><p>The case file is included with every account. It supports the live services; it isn't sold on its own and isn't a new service promise. Coordinators see each client's file in the owner view (Clients → click the name).</p></div>
+
+  <table>
+    <thead><tr><th style="width:15%">Tool</th><th style="width:25%">What the client can do</th><th style="width:17%">Supports</th><th>Guardrails, and how the website enforces them</th></tr></thead>
+    <tbody>
+      <tr><td>🔎 Documents &amp; AI scan</td><td>Upload PDFs and photos (up to 10 MB), then "Scan with AI" to list the useful details for review, each linked to its file.</td><td>Lawyer Up (document prep); Unsubscribe (account map)</td><td>Scanned text is untrusted data, never instructions: the scan is told to ignore it and flags documents that try. Policy numbers, VINs and account numbers keep only the last 4 characters; SSNs and card numbers are never copied. Both rules are also enforced in code, on scan results and on corrections. Every field starts "unchecked"; low-confidence ones say "please check". The client marks each one "Looks right", fixes it or removes it, and the label reads "Confirmed by you", never "verified". Insurance cards always carry "a card on its own doesn't prove the policy is active". Test only with synthetic documents.</td></tr>
+      <tr><td>🧾 Shared expenses</td><td>Record who paid, the split, a receipt, and whether each expense is claimed, agreed, paid or disputed.</td><td>The Go-Between (bills messages)</td><td>Administrative records only: no collection, no legal entitlements, no moving money (the page says so). Disputed amounts are shown apart and never as "owed". Amount changes are new adjustment entries; status changes are new events with who recorded them. Nothing is edited or deleted.</td></tr>
+      <tr><td>🗂️ Timeline &amp; export</td><td>A dated record of what happened, with documents attached, exportable as one file with a document manifest (SHA-256 fingerprint per file).</td><td>Lawyer Up (timeline prep)</td><td>Every entry is tagged: client statement, document, platform event (added automatically) or third-party confirmation (coordinators only). Entries can't be edited; corrections are new entries that point to the original. "Recorded" times come from the server, and future dates are refused, so nothing can be back-dated. The export says it isn't proof and that subpoenas go to a lawyer.</td></tr>
+      <tr><td>📅 Parenting schedule</td><td>Propose swaps, exchange times and places, and holidays; record the answer.</td><td>The Go-Between (30 days)</td><td>Optional and low-key: never the brand's identity. A change stays "proposed" until the other parent agrees, and can only be decided once. The page says agreements here don't change a court order. Minimal child data: no child fields, and the page asks for first names at most. Child-safety concerns go straight to us (SOP-002), with 911 and the hotline shown first.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Coordinator procedure</h2>
+  <ul>
+    <li><b>Record only what you confirmed.</b> "Other parent agreed", "Mark agreed" and third-party confirmations mean the person said so to you. Write how in the note ("replied by text", "called the store"). What a client tells you is a client statement.</li>
+    <li><b>Never interpret.</b> Don't tell a client what they're owed, whether coverage is active, or what a court order means. Refer to Lawyer Up for legal questions.</li>
+    <li><b>Safety first.</b> A child-safety or personal-safety concern in any note or entry triggers SOP-002: stop and escalate.</li>
+    <li><b>Legal requests.</b> A subpoena or records request from anyone goes to the founder and counsel, never answered from the dashboard.</li>
+    <li><b>Deleting.</b> Clients can delete a document; the timeline keeps a note that it existed. Requests to delete other records go to the founder (privacy, SOP-003).</li>
+  </ul>
+  <div class="box stop"><span class="tag">Before turning on the AI scan</span><p>The scan switches on once the <b>ANTHROPIC_API_KEY</b> secret is added in Cloudflare. Until then the button is hidden and documents are just stored. Check the vendor's data terms for client documents with counsel first.</p></div>
+  <p class="small muted">The co-parenting TikTok series ("Every Other Weekend") points viewers to The Go-Between, a 30-day service. If co-parents become a large audience, an ongoing co-parenting service is the natural next product; build it on the parenting-schedule guardrails above.</p>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-sun">7</div><div><h1>Support, billing &amp; refunds</h1><p>SOP-005 and SOP-006.</p></div></div>
+
+  <h2>SOP-005 · Support requests and complaints</h2>
+  <ol>
+    <li>Create a ticket and link only the case IDs it needs. Categorize it: service question, account access, technical, billing, safety/privacy, or complaint.</li>
+    <li>Verify the requester proportionately. <b>Never ask for passwords.</b></li>
+    <li>Send a short, neutral acknowledgement with the time of the next update.</li>
+    <li>Safety and privacy issues go straight to the safety &amp; privacy lead.</li>
+    <li>Technical issues: reproduce with test data, not the client's real records. Note the steps, expected and actual results, and the date.</li>
+    <li>Complaints: an independent reviewer compares what we did with what was approved, keeps the records, and offers remedies only per policy.</li>
+    <li>Close with the resolution or referral, and confirm with the client that it's resolved. Support never depends on leaving a review or opting into marketing.</li>
+  </ol>
+
+  <h2>SOP-006 · Billing, refunds and cancellations</h2>
+  <div class="kpi">
+    <div><b>Stripe Checkout</b><span>All payments. We never see or store card numbers.</span></div>
+    <div><b>Not started</b><span>Full refund (our published policy).</span></div>
+    <div><b>Underway</b><span>Refund any portion we can't deliver.</span></div>
+  </div>
+  <ul>
+    <li><b>Prices</b> come only from the website's service list. Third-party costs (movers, attorneys, large-load quotes) are quoted and approved separately, before they're incurred.</li>
+    <li><b>Issuing a refund:</b> in the Stripe dashboard, refund the payment (fully or partially) and record the reason and approver. The order switches to <span class="pill gap">Refunded</span> in /admin automatically once Stripe confirms. A partial refund leaves it as Paid, so note it in the case record.</li>
+    <li><b>"Underway" means</b> intake is complete and a coordinator has started work (session booked, first message sent, or vendors contacted). Record when it started.</li>
+    <li><b>On cancellation:</b> stop new work and outreach, tell the client what's already in motion (e.g. a booked mover), and explain access to their records.</li>
+    <li><b>Disputes and chargebacks:</b> respond through Stripe's dispute process with counsel-approved evidence only. No case details in billing emails.</li>
+  </ul>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-teal">8</div><div><h1>Quality &amp; the weekly scorecard</h1><p>Three gates on every case, and a weekly look at the numbers.</p></div></div>
+
+  <div class="twocol">
+    <div class="box ok"><span class="tag">Gate 1 · Intake</span><p>Eligible service · requester and authority verified · safe channel set · clear goal · no unresolved safety flag or restriction.</p></div>
+    <div class="box ok"><span class="tag">Gate 2 · Action</span><p>Details correct · recipients and fields previewed · approval captured · executed version = approved version.</p></div>
+  </div>
+  <div class="box ok"><span class="tag">Gate 3 · Closure</span><p>Actions and outcomes distinguished · non-replies labeled · nothing pending · client notified safely · retention applied.</p></div>
+
+  <h2>Weekly review</h2>
+  <p>Review <b>every</b> safety hold and approval exception, and sample 10 routine cases (or all of them if fewer). For each issue, record severity, owner, fix and due date. If a control fails critically, pause that workflow until it's fixed and retested.</p>
+
+  <table>
+    <thead><tr><th style="width:26%">Metric</th><th style="width:46%">Definition</th><th>Starting target</th></tr></thead>
+    <tbody>
+      <tr><td>Approval compliance</td><td>Outbound messages with a matching approved version ÷ all outbound messages</td><td class="n"><b>100%</b></td></tr>
+      <tr><td>Unauthorized disclosures</td><td>Confirmed cases of sharing what wasn't approved</td><td class="n"><b>0</b></td></tr>
+      <tr><td>Reply-time promise</td><td>New requests acknowledged within 1 business day ÷ all new requests</td><td class="n">≥ 95%</td></tr>
+      <tr><td>Intake completeness</td><td>Cases with every required field ÷ reviewed cases</td><td class="n">≥ 95%</td></tr>
+      <tr><td>Overdue cases</td><td>Active cases past their next-action date ÷ active cases</td><td class="n">&lt; 10%</td></tr>
+      <tr><td>Field-visit incidents</td><td>Stuff Swap / Clean Getaway visits with a safety incident or complaint</td><td class="n">Track; review each</td></tr>
+      <tr><td>Resolution rate</td><td>Cases resolved ÷ eligible closed cases, by service</td><td class="n">Measure; no universal promise</td></tr>
+      <tr><td>Reopened cases</td><td>Reopened for incomplete or incorrect handling ÷ closed cases</td><td class="n">Investigate trends</td></tr>
+      <tr><td>Refunds &amp; complaints</td><td>By service and root cause</td><td class="n">Monitor monthly</td></tr>
+    </tbody>
+  </table>
+  <div class="box note"><span class="tag">Incentives</span><p>Don't reward staff on closure rate alone. It encourages calling things "resolved" too early and pushing the other party. Appropriate safety escalations are a success, not a failure.</p></div>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-pink">9</div><div><h1>Launch checklist, templates &amp; scripts</h1><p>What's done, what's left, and the words to use.</p></div></div>
+
+  <h2>Launch readiness</h2>
+  <div class="twocol">
+    <div>
+      <p class="small muted"><b>Done</b></p>
+      <ul class="check">
+        <li class="y">Live site at dealwithyourex.com (Cloudflare) with accounts and a client dashboard</li>
+        <li class="y">Six services with published prices and inclusions</li>
+        <li class="y">Stripe checkout wired and tested (switches on when live keys are added)</li>
+        <li class="y">Owner view (/admin) for orders, messages and clients, admin-role only</li>
+        <li class="y">Safety resources (911, DV Hotline) on the Contact and FAQ pages</li>
+        <li class="y">Staff area at /staff/playbook with a staff role (granted in /admin/clients)</li>
+      </ul>
+    </div>
+    <div>
+      <p class="small muted"><b>Still to do</b></p>
+      <ul class="check">
+        <li>Lawyer-drafted Terms of Service and Privacy Policy (site pages are placeholders)</li>
+        <li>Counsel review: scope, referral model, licensing, retention, insurance</li>
+        <li>Business hours and time zone published (backs "1 business day")</li>
+        <li>Define the local service area for in-person services</li>
+        <li>Vet movers and attorneys; general liability (and bonding) insurance</li>
+        <li>Case log set up; signed-handoff form; secure upload method</li>
+        <li>Name the safety lead and a second reviewer; train on SOP-002</li>
+        <li>Pilot with limited capacity: review daily for 2 weeks, then weekly</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Case intake template</h2>
+  <table>
+    <tbody>
+      <tr><td style="width:36%">Case ID · order ref · date · service</td><td><span class="fill"></span></td></tr>
+      <tr><td>Goal in one sentence</td><td><span class="fill"></span></td></tr>
+      <tr><td>Documents · verified facts · reported claims</td><td><span class="fill"></span></td></tr>
+      <tr><td>Authority / identity check used</td><td><span class="fill"></span></td></tr>
+      <tr><td>Safe contact method &amp; times · restrictions</td><td><span class="fill"></span></td></tr>
+      <tr><td>Protective order? (direction)</td><td><span class="fill"></span></td></tr>
+      <tr><td>Deadline &amp; source · priority (P0–P3)</td><td><span class="fill"></span></td></tr>
+      <tr><td>Coordinator · reviewer · next action due</td><td><span class="fill"></span></td></tr>
+      <tr><td>Planned action · recipient · channel · shared fields</td><td><span class="fill"></span></td></tr>
+      <tr><td>Approval reference &amp; version</td><td><span class="fill"></span></td></tr>
+      <tr><td>Result &amp; evidence · open items · summary sent</td><td><span class="fill"></span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Customer scripts</h2>
+  <p class="muted small">Our voice: warm, plain, discreet, and calm. A light touch is fine; jokes are for marketing, not for someone's hard day.</p>
+  <table>
+    <thead><tr><th style="width:20%">Moment</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td>Acknowledgement</td><td>"Got it, and thank you for trusting us with this. Your coordinator will be in touch by [day] through the contact method you chose. Nothing goes to anyone else until you've approved it."</td></tr>
+      <tr><td>Missing info</td><td>"To take the next step, we just need [specific item]. You can upload it securely here: [link]. If that's hard to get, tell us and we'll find another way."</td></tr>
+      <tr><td>Approval request</td><td>"Here's exactly what we'd send, who it goes to, and how. Nothing is sent until you approve this version. Want any changes?"</td></tr>
+      <tr><td>Safety check</td><td>"Before we contact anyone: is it safe for us to reach you here? Is there anything (an order, a worry about how they'll react) we should know? If you're ever in immediate danger, please call 911."</td></tr>
+      <tr><td>Neutral refusal</td><td>"We're not able to help with that part. It's outside what we do safely and legally. Here's what we can do instead: [alternative]."</td></tr>
+      <tr><td>Scope boundary</td><td>"We can organize and document this, but we can't give legal advice or make anyone cooperate. An attorney is the right person for that question, and Lawyer Up can connect you."</td></tr>
+      <tr><td>Unresolved close</td><td>"We [did X] on [date]. [Ex] hasn't replied, so we've closed this part for now, with no more reminders. Everything's in your summary, and you can pick it back up anytime."</td></tr>
+      <tr><td>Final summary</td><td>"Done! Here's your summary: what happened, what was exchanged, and anything still open, so nothing comes back to bite you."</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-plum">A</div><div><h1>Marketing &amp; website alignment</h1><p>Things we say publicly that operations needs to back, or that should be reworded before launch.</p></div></div>
+  <table>
+    <thead><tr><th style="width:30%">What we say</th><th style="width:12%">Status</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>FAQ referred to "Legal Connect"</td><td><span class="pill done">Fixed</span></td><td>Renamed to <b>Lawyer Up</b> in both FAQ answers.</td></tr>
+      <tr><td>"100% discreet" (home page)</td><td><span class="pill done">Fixed</span></td><td>Now reads "Confidential", backed by SOP-003.</td></tr>
+      <tr><td>"Reply within 1 business day"</td><td><span class="pill todo">Define</span></td><td>Publish business days, hours and time zone; staff to meet them.</td></tr>
+      <tr><td>"Within the local service area" (Stuff Swap)</td><td><span class="pill todo">Define</span></td><td>List the cities or ZIP codes covered; FAQ says in-person "depends on your location".</td></tr>
+      <tr><td>"Signed handoff confirmation"</td><td><span class="pill todo">Build</span></td><td>Create the form (paper or e-sign) and store it with the case.</td></tr>
+      <tr><td>Terms &amp; Privacy pages</td><td><span class="pill gap">Required</span></td><td>Placeholders today. Counsel drafts before taking real payments.</td></tr>
+      <tr><td>TikTok X3: movers booked "while Tyler's at the gym (confirmed)"</td><td><span class="pill done">Fixed</span></td><td>Now "the time you both agreed" (voice line and on-screen checklist).</td></tr>
+      <tr><td>TikTok X1 / X4: coordinator messages the ex directly</td><td><span class="pill live">OK</span></td><td>Matches The Go-Between and the Stuff Swap. Real first messages must introduce us and offer an opt-out (chapter 5 scripts).</td></tr>
+      <tr><td>TikTok X2: "Every shared account is separated"</td><td><span class="pill done">Fixed</span></td><td>Now "your Netflix is yours again, the phone plan transfer is requested, and your passwords are changed": only what we can actually do.</td></tr>
+      <tr><td>TikTok X5 / Lawyer Up</td><td><span class="pill live">OK</span></td><td>"Not a law firm" is on screen and in the caption. Keep it in every legal-themed post.</td></tr>
+      <tr><td>Co-parenting series (Ep 1–4)</td><td><span class="pill todo">Watch</span></td><td>Points to The Go-Between (30 days). Ongoing co-parenting help isn't a product yet (chapter 6).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><div class="num c-sun">B</div><div><h1>Revision record</h1><p>What changed, and when.</p></div></div>
+  <table>
+    <thead><tr><th style="width:14%">Version</th><th style="width:20%">Date</th><th>Summary</th></tr></thead>
+    <tbody>
+      <tr><td>v0.1</td><td>Dec 4, 2026</td><td>Company-wide foundation and seven candidate modules, prepared without access to the live site. Safety, privacy and authorization rules established.</td></tr>
+      <tr><td>v0.2</td><td>Dec 4, 2026</td><td>Rebranded to Deal With Your Ex. Rebuilt around the six live services with real prices and inclusions. Added the promises-to-rules table, the one-page summary, protective-order direction checks, field safety and stalkerware caution. Moved non-offered modules to a roadmap. Updated billing to the published refund policy and Stripe/owner-view workflow. Added the marketing alignment appendix and brand-voice scripts. All v0.1 safety and privacy rules kept. Fixed four alignment items (FAQ name, "100% discreet", TikTok X2 and X3) and published the playbook in the staff area.</td></tr>
+      <tr><td>v0.3</td><td>Dec 5, 2026</td><td>The four roadmap modules were built as the client case file: documents with AI scan, shared expenses, timeline and records export, parenting schedule. Chapter 6 rewritten from &quot;not offered yet&quot; to how each tool enforces its guardrails, plus a coordinator procedure.</td></tr>
+      <tr><td>Next</td><td>—</td><td>Founder review; counsel review; fill in business hours, service area, named roles and vendor list; then approve as v1.0.</td></tr>
+    </tbody>
+  </table>
+  <div class="box plain"><span class="tag">Status</span><p>Draft for founder review. Targets, staffing and roadmap items are plans, not customer commitments. Nothing here is legal advice; have counsel review before launch.</p></div>
+</section>
+
+</div>
+</body>
+</html>

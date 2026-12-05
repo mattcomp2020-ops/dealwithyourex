@@ -28,8 +28,22 @@
   // Public settings. BETTER_AUTH_URL is the site's public address (used for log-ins and Stripe return links).
   // Secrets (BETTER_AUTH_SECRET, STRIPE_*) are set with `wrangler secret put` or in the dashboard.
   "vars": {
-    "BETTER_AUTH_URL": "https://dealwithyourex.com"
+    "BETTER_AUTH_URL": "https://dealwithyourex.com",
+    // TEMPORARY: "true" lets anyone with the link read /staff/playbook. Set to "false" to make it staff-only again.
+    "PLAYBOOK_PUBLIC": "true"
   },
+  // Private files for staff (the operations playbook). Only served after a staff/admin check; see src/app/staff.
+  "kv_namespaces": [
+    {
+      "binding": "PLAYBOOK",
+      "id": "534f177c91b2406e82b1ebc41761201a"
+    },
+    {
+      // Clients' uploaded documents (receipts, insurance cards, bills). Private: only served after an access check.
+      "binding": "CASE_FILES",
+      "id": "138abfa234fb4a118f7ed34cc91af0bf"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

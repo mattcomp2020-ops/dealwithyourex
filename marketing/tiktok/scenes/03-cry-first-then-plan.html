@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cry first. Then plan.</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .a { background: var(--ink); color: var(--cream); }
+  .b { background: var(--sun); }
+  .c { background: var(--cream); }
+  .d { background: var(--teal-light); }
+  .plan { margin-top: 34px; display: flex; flex-direction: column; gap: 0; padding: 30px 40px; }
+  .plan h3 { font: 800 54px/1.05 var(--display); letter-spacing: -0.03em; }
+  .plan .sub { font: 600 36px/1.3 var(--sans); color: var(--muted); margin-top: 8px; }
+  .plan ul { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .plan li { display: flex; align-items: center; gap: 22px; font: 700 50px/1.1 var(--sans), var(--emoji); border-top: 4px dashed rgba(29, 16, 34, 0.12); padding-top: 14px; }
+  .plan li .emoji { font-size: 58px; }
+  .extra { align-self: flex-start; margin-top: 34px; background: var(--pink); color: #fff; border: 5px solid var(--ink); border-radius: 999px; padding: 18px 34px; font: 800 46px/1 var(--display), var(--emoji); box-shadow: 8px 8px 0 0 var(--ink); }
+</style>
+</head>
+<body data-duration="16.5">
+<script src="engine.js"></script>
+
+<section class="scene a" data-in="0" data-fx="none" data-out="2" data-outfx="up">
+  <div class="safe center" style="gap: 30px">
+    <h1 class="display xl" data-in="0.05" data-fx="up">Cry first.</h1>
+    <p class="emoji" style="font-size: 190px" data-in="0.6" data-fx="pop" data-float="10">😭</p>
+  </div>
+</section>
+
+<section class="scene b" data-in="2" data-fx="fade" data-dur="0.2" data-out="4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 30px">
+    <h1 class="display xl" data-in="2.1" data-fx="up">Then plan.</h1>
+    <p class="emoji" style="font-size: 190px" data-in="2.55" data-fx="pop" data-rot="-6" data-float="10">🗺️</p>
+  </div>
+</section>
+
+<section class="scene c" data-in="4" data-fx="fade" data-dur="0.2" data-out="6" data-outfx="left">
+  <div class="dots"></div>
+  <div class="safe center">
+    <h1 class="display lg" data-in="4.1" data-fx="up">We help with<br/>the <u>plan part.</u></h1>
+  </div>
+</section>
+
+<section class="scene d" data-in="6" data-fx="fade" data-dur="0.25" data-out="13" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe">
+    <span class="tag" data-in="6.15" data-fx="pop">🗺️ Breakup Game Plan</span>
+    <div class="card plan" data-in="6.5" data-fx="up">
+      <h3>60 minutes with your coordinator</h3>
+      <p class="sub">Private. Video or phone.</p>
+      <ul>
+        <li data-in="7.3" data-fx="left"><span class="emoji">🏠</span>Where you'll live</li>
+        <li data-in="8.0" data-fx="left"><span class="emoji">💸</span>Money &amp; shared bills</li>
+        <li data-in="8.7" data-fx="left"><span class="emoji">🔐</span>Shared accounts</li>
+        <li data-in="9.4" data-fx="left"><span class="emoji">🐶</span>Pets</li>
+        <li data-in="10.1" data-fx="left"><span class="emoji">✅</span>Your next steps</li>
+      </ul>
+    </div>
+    <div class="extra" data-in="11.1" data-fx="pop" data-rot="-3" data-float="5">+ a written plan you keep 📄</div>
+  </div>
+</section>
+
+<script>endCard(13)</script>
+</body>
+</html>

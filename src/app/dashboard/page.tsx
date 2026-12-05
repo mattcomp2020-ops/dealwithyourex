@@ -18,6 +18,13 @@ const statusStyles: Record<OrderStatus, { label: string; className: string }> = 
   refunded: { label: "Refunded", className: "bg-line/60 text-muted" },
 };
 
+const caseLinks = [
+  { href: "/dashboard/case/documents", icon: "🔎", title: "Documents", text: "Upload bills, receipts and cards. AI pulls out the details for you to check." },
+  { href: "/dashboard/case/expenses", icon: "🧾", title: "Shared expenses", text: "Who paid what, and whether it's agreed, paid or disputed." },
+  { href: "/dashboard/case/timeline", icon: "🗂️", title: "Timeline", text: "A dated record of what happened, ready to export for your lawyer." },
+  { href: "/dashboard/case/parenting", icon: "📅", title: "Parenting schedule", text: "Propose swaps and exchanges. Nothing changes until you both agree." },
+];
+
 export default async function DashboardPage({
   searchParams,
 }: {
@@ -47,7 +54,19 @@ export default async function DashboardPage({
           <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">Hi, {firstName}.</h1>
           <p className="mt-2 text-muted">Signed in as {user.email}</p>
         </div>
-        <SignOutButton />
+        <div className="flex items-center gap-3">
+          {user.role === "admin" && (
+            <Link href="/admin" className="btn-dark">
+              Owner view
+            </Link>
+          )}
+          {user.role === "staff" && (
+            <Link href="/staff/playbook" className="btn-dark">
+              Staff area
+            </Link>
+          )}
+          <SignOutButton />
+        </div>
       </div>
 
       {checkout === "success" && (
@@ -86,6 +105,24 @@ export default async function DashboardPage({
             })}
           </ul>
         )}
+      </section>
+
+      <section className="mt-12">
+        <h2 className="font-display text-2xl font-extrabold">Your case file</h2>
+        <p className="mt-1 text-sm text-muted">Private records you and your coordinator keep together. Your ex never sees them.</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {caseLinks.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="card group flex flex-col gap-1 p-5 transition-colors hover:border-pink/50"
+            >
+              <span className="text-2xl" aria-hidden="true">{c.icon}</span>
+              <span className="font-semibold group-hover:text-pink-dark">{c.title}</span>
+              <span className="text-sm text-muted">{c.text}</span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="mt-12">

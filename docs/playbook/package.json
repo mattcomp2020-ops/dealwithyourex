@@ -1,0 +1,14 @@
+{
+  "name": "dealwithyourex-playbook",
+  "private": true,
+  "type": "module",
+  "description": "Builds the branded Operations Playbook PDF from playbook.html (cover + body, merged).",
+  "scripts": {
+    "build": "node build.mjs",
+    "publish": "node publish.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "puppeteer-core": "26.0.0"
+  }
+}

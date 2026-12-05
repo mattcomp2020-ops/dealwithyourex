@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Every Other Weekend, Ep 1: pickup time, take five</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .main { background: var(--cream); }
+  .car { background: var(--teal-light); }
+  .fixed { background: var(--sun-light); }
+  .suitcase { position: absolute; left: 600px; top: 1290px; width: 300px; height: 190px; background: #d7955a; border: 6px solid var(--ink); border-radius: 26px; }
+  .suitcase::before { content: ""; position: absolute; left: 100px; top: -40px; width: 90px; height: 40px; border: 6px solid var(--ink); border-bottom: none; border-radius: 20px 20px 0 0; }
+</style>
+</head>
+<body data-duration="21">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+
+<!-- Title card -->
+<section class="scene title-card" data-in="0" data-fx="none" data-out="2.4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Every Other Weekend · <b>Ep 1</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">When your ex changes pickup time for the 5th time</h1>
+  </div>
+</section>
+
+<!-- The texts -->
+<section class="scene main" data-in="2.4" data-fx="fade" data-dur="0.2" data-out="10.8" data-outfx="left">
+  <div class="dots"></div>
+  <div class="floor"></div>
+  <div class="suitcase"></div>
+  <div class="actor" id="milo" style="left: 590px; top: 900px; width: 320px" data-in="2.5" data-fx="up"></div>
+  <div class="actor" id="jess" style="left: 60px; top: 830px; width: 430px" data-in="2.45" data-fx="up"></div>
+
+  <div class="chat">
+    <p class="who" data-in="2.7" data-fx="fade" data-out="6.0">Marcus</p>
+    <div class="bubble them" data-in="2.7" data-fx="pop" data-out="6.0">can we do 5:30 instead of 5?</div>
+    <div class="bubble me" data-in="3.7" data-fx="pop" data-out="7.2">sure 👍</div>
+    <div class="bubble them" data-in="4.8" data-fx="pop" data-out="8.6">actually 6?</div>
+    <div class="bubble them" data-in="6.0" data-fx="pop">6:15. traffic 😬</div>
+    <div class="bubble them" data-in="7.2" data-fx="pop">wait… is it even my weekend??</div>
+    <div class="bubble them" data-in="8.6" data-fx="pop">ok what if… tomorrow</div>
+    <div class="bubble me" data-in="9.8" data-fx="pop" style="font-size: 64px">😐</div>
+  </div>
+  <div class="counter" style="top: 760px; left: 640px; right: auto" data-in="4.85" data-fx="pop" data-rot="4"><small>pickup changes</small><span id="changes">2</span></div>
+</section>
+
+<!-- Sympathy beat: Marcus is losing it too -->
+<section class="scene car" data-in="10.8" data-fx="fade" data-dur="0.2" data-out="13.6" data-outfx="left">
+  <div class="dots"></div>
+  <p class="aside" style="top: 250px" data-in="10.9" data-fx="up">Meanwhile, Marcus:</p>
+  <div class="bubble me" style="position: absolute; top: 400px; left: 84px; right: 150px; align-self: auto" data-in="11.3" data-fx="pop">boss kept me late, I'm stuck on the highway, I'm SO sorry 😩</div>
+  <div class="actor" id="marcus" style="left: 160px; top: 820px; width: 430px" data-in="10.9" data-fx="up"></div>
+  <p class="emoji" style="position: absolute; left: 84px; top: 620px; font-size: 104px; letter-spacing: 6px" data-in="11.1" data-fx="right" data-float="4">🚗🚙🚕🚌🚗</p>
+  <p class="body muted" style="position: absolute; left: 90px; top: 750px" data-in="11.6" data-fx="fade">🚦 (not moving)</p>
+</section>
+
+<!-- The fix -->
+<section class="scene fixed" data-in="13.6" data-fx="fade" data-dur="0.2" data-out="16.8" data-outfx="up">
+  <div class="dots"></div>
+  <div class="pitch">
+    <p class="who" data-in="13.75" data-fx="fade">Your coordinator 💬</p>
+    <div class="bubble coord" data-in="13.75" data-fx="pop">Pickup confirmed: Saturday, 5:00 PM. Both parents notified ✅</div>
+    <p class="display sm" data-in="14.7" data-fx="up">💬 The Go-Between handles <u>the scheduling.</u></p>
+  </div>
+  <div class="actor" id="jess2" style="left: 40px; top: 980px; width: 330px" data-in="13.9" data-fx="up"></div>
+  <div class="actor" id="milo2" style="left: 360px; top: 1100px; width: 250px" data-in="14.0" data-fx="up"></div>
+  <div class="actor" id="marcus2" style="left: 600px; top: 980px; width: 330px" data-in="14.1" data-fx="up"></div>
+</section>
+
+<script>
+  cast("jess", { who: "jess", phone: true, faces: [[0, "neutral"], [5.0, "annoyed"], [7.4, "twitch"], [8.8, "dead"]] });
+  cast("milo", { who: "milo", faces: [[0, "happy"], [5.6, "neutral"], [7.0, "sleep"]] });
+  cast("marcus", { who: "marcus", phone: true, faces: [[0, "worried"]], talk: [[11.4, 12.8]] });
+  cast("jess2", { who: "jess", faces: [[0, "happy"]] });
+  cast("milo2", { who: "milo", faces: [[0, "happy"]] });
+  cast("marcus2", { who: "marcus", faces: [[0, "happy"]] });
+  steps("changes", [[0, "2"], [6.0, "3"], [7.2, "4"], [8.6, "5"]]);
+  endCard(16.8, "var(--cream)", { line: "You broke up.<br/>The responsibilities <u>didn't.</u>", size: 118 });
+</script>
+</body>
+</html>

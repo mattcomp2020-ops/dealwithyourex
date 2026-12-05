@@ -47,3 +47,12 @@ next-env.d.ts
 .wrangler
 .dev.vars*
 !.dev.vars.example
+
+# marketing videos (rendered output and the renderer's own packages)
+/marketing/tiktok/out/
+/marketing/tiktok/node_modules/
+/marketing/tiktok/voices/edit/
+/docs/playbook/node_modules/
+
+# Built from playbook.html by `npm run build`; the live copy is in the PLAYBOOK KV store
+/docs/playbook/*.pdf

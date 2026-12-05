@@ -12,5 +12,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  // /staff isn't listed: its pages check access themselves, because the playbook can be switched to public (PLAYBOOK_PUBLIC).
+  matcher: ["/dashboard/:path*", "/admin/:path*"],
 };

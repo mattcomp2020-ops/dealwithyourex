@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Things your breakup coordinator handles</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .hook { background: var(--sun); }
+  .list-scene { background: var(--cream); }
+  .items { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; }
+  .item { display: flex; align-items: center; gap: 24px; padding: 20px 30px; border-radius: 34px; box-shadow: 8px 8px 0 0 var(--ink); }
+  .item .emoji { font-size: 60px; }
+  .item p { font: 700 46px/1.1 var(--sans), var(--emoji); flex: 1; }
+  .punch { background: var(--pink-light); }
+</style>
+</head>
+<body data-duration="19">
+<script src="engine.js"></script>
+
+<!-- Hook -->
+<section class="scene hook" data-in="0" data-fx="none" data-out="2.6" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 40px">
+    <h1 class="display lg" data-in="0.05" data-fx="up">Things your<br/>breakup<br/>coordinator<br/>handles</h1>
+    <p class="display md" data-in="0.7" data-fx="pop" data-rot="-3">so you don't have to 💅</p>
+  </div>
+</section>
+
+<!-- The list -->
+<section class="scene list-scene" data-in="2.6" data-fx="fade" data-dur="0.25" data-out="12.4" data-outfx="left">
+  <div class="dots"></div>
+  <div class="safe">
+    <span class="tag" data-in="2.75" data-fx="pop">📋 On it</span>
+    <div class="items">
+      <div class="card item" data-in="3.2" data-fx="right"><span class="emoji">📦</span><p>Getting your stuff back</p><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1d1022" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="card item" data-in="4.6" data-fx="right"><span class="emoji">🧾</span><p>Splitting the lease &amp; the bills</p><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1d1022" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="card item" data-in="6.0" data-fx="right"><span class="emoji">📺</span><p>Getting you off their Netflix</p><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1d1022" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="card item" data-in="7.4" data-fx="right"><span class="emoji">🚚</span><p>Moving you out (gracefully)</p><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1d1022" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="card item" data-in="8.8" data-fx="right"><span class="emoji">⚖️</span><p>Finding the right lawyer</p><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1d1022" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="card item" data-in="10.2" data-fx="right"><span class="emoji">💬</span><p>Texting them so you don't have to</p><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1d1022" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Punchline -->
+<section class="scene punch" data-in="12.4" data-fx="fade" data-dur="0.25" data-out="15.4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 30px">
+    <p class="display md muted" data-in="12.6" data-fx="up">Meanwhile, you:</p>
+    <p class="display xl" data-in="13.2" data-fx="pop" data-float="8">🛋️ healing.</p>
+    <p class="body muted" data-in="14.0" data-fx="fade">(snacks optional, but encouraged)</p>
+  </div>
+</section>
+
+<script>endCard(15.4)</script>
+</body>
+</html>

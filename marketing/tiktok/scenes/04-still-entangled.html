@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Signs you're still entangled with your ex</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .a { background: var(--pink); }
+  .b { background: var(--cream); }
+  .c { background: var(--teal); }
+  .rows { display: flex; flex-direction: column; gap: 30px; margin-top: 40px; }
+  .r { display: flex; flex-direction: column; gap: 10px; }
+  .r .line { align-self: flex-start; font: 800 64px/1.05 var(--display), var(--emoji); letter-spacing: -0.03em; }
+  .fix { align-self: flex-start; background: var(--teal-light); color: var(--teal-dark); border: 4px solid var(--teal-dark); border-radius: 999px; padding: 8px 22px; font: 700 34px/1 var(--sans), var(--emoji); }
+</style>
+</head>
+<body data-duration="18.5">
+<script src="engine.js"></script>
+
+<section class="scene a" data-in="0" data-fx="none" data-out="2.8" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 34px">
+    <h1 class="display lg" data-in="0.05" data-fx="up">Signs you're still entangled with your ex</h1>
+    <p class="emoji" style="font-size: 160px" data-in="0.8" data-fx="pop" data-float="8">👀</p>
+  </div>
+</section>
+
+<section class="scene b" data-in="2.8" data-fx="fade" data-dur="0.25" data-out="13.3" data-outfx="left">
+  <div class="dots"></div>
+  <div class="safe">
+    <div class="rows">
+      <div class="r" data-in="3.0" data-fx="up"><span class="line strike" data-strike="4.0">You still share a lease 🏠</span><span class="fix" data-in="4.25" data-fx="pop">✂️ we split it fairly</span></div>
+      <div class="r" data-in="4.9" data-fx="up"><span class="line strike" data-strike="5.9">They're on your Netflix 📺</span><span class="fix" data-in="6.15" data-fx="pop">✂️ unsubscribed</span></div>
+      <div class="r" data-in="6.8" data-fx="up"><span class="line strike" data-strike="7.8">Same phone plan 📱</span><span class="fix" data-in="8.05" data-fx="pop">✂️ separated</span></div>
+      <div class="r" data-in="8.7" data-fx="up"><span class="line strike" data-strike="9.7">Their stuff is in your closet 🧥</span><span class="fix" data-in="9.95" data-fx="pop">✂️ returned to sender</span></div>
+      <div class="r" data-in="10.6" data-fx="up"><span class="line strike" data-strike="11.6">Texting "about the dog" 🐶</span><span class="fix" data-in="11.85" data-fx="pop">✂️ we'll handle the messages</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene c" data-in="13.3" data-fx="fade" data-dur="0.25" data-out="15.2" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 24px">
+    <h1 class="display xl" data-in="13.4" data-fx="zoom">Untangled.</h1>
+    <p class="emoji" style="font-size: 150px" data-in="13.9" data-fx="pop" data-rot="-10" data-float="8">✂️</p>
+  </div>
+</section>
+
+<script>endCard(15.2)</script>
+</body>
+</html>

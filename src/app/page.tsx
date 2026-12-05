@@ -27,7 +27,7 @@ const promises = [
 
 const stickers = [
   { text: "🙈 Zero awkward run-ins", className: "left-0 top-6 bg-white [--r:-6deg]" },
-  { text: "🔒 100% discreet", className: "right-0 top-24 bg-sun [--r:5deg]" },
+  { text: "🔒 Confidential", className: "right-0 top-24 bg-sun [--r:5deg]" },
   { text: "✅ Hoodie: recovered", className: "bottom-4 left-6 bg-teal [--r:4deg]" },
 ];
 

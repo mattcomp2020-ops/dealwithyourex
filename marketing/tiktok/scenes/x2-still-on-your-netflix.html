@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Exes, Handled: your ex is still on your Netflix</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .tv { background: #14081b; color: #fff7ee; }
+  .tv .floor { background: #241030; border-top-color: #000; }
+  .screen { position: absolute; top: 250px; left: 84px; right: 150px; height: 560px; border: 8px solid #000; border-radius: 30px; background: #1d0f26; box-shadow: 0 0 0 6px #3d1c50; padding: 34px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .screen h2 { font: 800 50px/1 var(--display); }
+  .profiles { display: flex; gap: 40px; }
+  .pf { display: flex; flex-direction: column; align-items: center; gap: 14px; font: 700 34px/1 var(--sans), var(--emoji); }
+  .pf .sq { width: 170px; height: 170px; border-radius: 22px; display: grid; place-items: center; font-size: 96px; border: 5px solid transparent; }
+  .pf.babe .sq { border-color: var(--pink); box-shadow: 0 0 40px rgba(255, 92, 147, 0.6); }
+  .cw { align-self: stretch; background: #2c1838; border-radius: 18px; padding: 16px 22px; font: 600 32px/1.3 var(--sans), var(--emoji); }
+  .cw b { color: var(--pink); }
+  .list { position: absolute; top: 250px; left: 84px; right: 150px; display: flex; flex-direction: column; gap: 20px; }
+  .acct { display: flex; align-items: center; gap: 22px; padding: 20px 28px; font: 700 42px/1.15 var(--sans), var(--emoji); }
+  .acct .emoji { font-size: 58px; }
+  .acct p { flex: 1; }
+  .acct .cut { font: 800 30px/1 var(--display); color: var(--teal-dark); background: var(--teal-light); border: 4px solid var(--teal-dark); border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+  .shared { background: #fff7ee; color: var(--ink); }
+  .fixed { background: var(--teal-light); }
+</style>
+</head>
+<body data-duration="@last.end+1.4">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script type="application/json" id="voice">
+[
+  {"id":"hook","who":"narrator","text":"You broke up three months ago. [beat] They're still on your Netflix."},
+  {"id":"babe","gap":0.9,"who":"sam","text":"[gasps] They renamed the profile... BABE?"},
+  {"id":"twoam","gap":0.5,"who":"sam","text":"[outraged] Two in the morning. Love Island. On MY account."},
+  {"id":"never","gap":0.7,"who":"narrator","text":"And it's never just Netflix."},
+  {"id":"list","gap":0.3,"who":"narrator","text":"Spotify. The phone plan. Amazon. [pause] The wifi password is still your anniversary."},
+  {"id":"groan","gap":0.4,"who":"sam","text":"[groans] Why is my whole life a joint account?"},
+  {"id":"coord","gap":0.8,"who":"coordinator","text":"Done. Your Netflix is yours again, the phone plan transfer is requested, and your passwords are changed."},
+  {"id":"show","gap":0.4,"who":"tyler","text":"[confused] Wait. Where's my show?"},
+  {"id":"pitch","gap":0.5,"who":"narrator","text":"Unsubscribe From Your Ex. Untangled."},
+  {"id":"out","gap":0.6,"who":"narrator","text":"Your ex. Our problem."}
+]
+</script>
+
+<section class="scene title-card" data-in="0" data-fx="none" data-out="@hook.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Exes, <b>handled</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">When your ex is <u>still</u> on your Netflix</h1>
+    <p class="emoji" style="font-size: 150px" data-in="@hook+1.6" data-fx="pop" data-float="8">📺</p>
+  </div>
+</section>
+
+<section class="scene tv" data-in="@hook.end+0.3" data-fx="fade" data-dur="0.2" data-out="@never-0.1" data-outfx="left">
+  <div class="floor"></div>
+  <div class="screen" data-in="@hook.end+0.35" data-fx="pop">
+    <h2>Who's watching?</h2>
+    <div class="profiles">
+      <div class="pf"><div class="sq" style="background: var(--sun)">😎</div>Sam</div>
+      <div class="pf babe" data-in="@babe+0.3" data-fx="stamp"><div class="sq" style="background: var(--pink-light)">💕</div>Babe</div>
+      <div class="pf"><div class="sq" style="background: var(--teal)">🧒</div>Kids</div>
+    </div>
+    <div class="cw" data-in="@twoam" data-fx="up">Continue watching for <b>Babe 💕</b>: Love Island, S7 E4 · <b>watched 2:03 AM</b></div>
+  </div>
+  <div class="actor" id="sam" style="left: 300px; top: 880px; width: 440px" data-in="@hook.end+0.4" data-fx="up"></div>
+</section>
+
+<section class="scene shared" data-in="@never-0.1" data-fx="fade" data-dur="0.2" data-out="@groan.end+0.4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="list">
+    <div class="card acct" data-in="@never" data-fx="right"><span class="emoji">📺</span><p>Netflix: "Babe 💕" profile</p></div>
+    <div class="card acct" data-in="@list" data-fx="right"><span class="emoji">🎵</span><p>Spotify: "our songs" (updated yesterday)</p></div>
+    <div class="card acct" data-in="@list+1.0" data-fx="right"><span class="emoji">📱</span><p>Phone: still on their family plan</p></div>
+    <div class="card acct" data-in="@list+2.2" data-fx="right"><span class="emoji">📦</span><p>Amazon: their address, saved</p></div>
+    <div class="card acct" data-in="@list+3.6" data-fx="right"><span class="emoji">🔑</span><p>Wi-Fi password: your anniversary</p></div>
+  </div>
+  <div class="actor" id="sam2" style="left: 300px; top: 1050px; width: 380px" data-in="@never" data-fx="up"></div>
+</section>
+
+<section class="scene fixed" data-in="@groan.end+0.4" data-fx="fade" data-dur="0.2" data-out="@pitch.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="list">
+    <p class="who" data-in="@coord" data-fx="fade">Your coordinator 💬</p>
+    <div class="card acct" data-in="@coord+0.2" data-fx="left"><span class="emoji">📺</span><p>Netflix</p><span class="cut">✂️ yours again</span></div>
+    <div class="card acct" data-in="@coord+0.7" data-fx="left"><span class="emoji">🎵</span><p>Spotify</p><span class="cut">✂️ separated</span></div>
+    <div class="card acct" data-in="@coord+1.2" data-fx="left"><span class="emoji">📱</span><p>Phone plan</p><span class="cut">📨 transfer requested</span></div>
+    <div class="card acct" data-in="@coord+1.7" data-fx="left"><span class="emoji">🔑</span><p>Your passwords</p><span class="cut">🔒 changed</span></div>
+    <p class="display sm" style="margin-top: 10px" data-in="@pitch" data-fx="up">Netflix, Spotify, the phone plan. <u>Untangled.</u></p>
+  </div>
+  <div class="actor" id="sam3" style="left: 50px; top: 1080px; width: 340px" data-in="@groan.end+0.5" data-fx="up"></div>
+  <div class="actor" id="tyler" style="left: 580px; top: 1080px; width: 340px" data-in="@show-0.4" data-fx="up"></div>
+</section>
+
+<script>
+  cast("sam", { who: "sam", faces: [[0, "neutral"], ["@babe", "shocked"], ["@twoam", "twitch"]] });
+  cast("sam2", { who: "sam", faces: [[0, "annoyed"], ["@list+3.6", "dead"], ["@groan", "worried"]] });
+  cast("sam3", { who: "sam", faces: [[0, "happy"]] });
+  cast("tyler", { who: "tyler", phone: true, faces: [[0, "shocked"]] });
+  endCard("@pitch.end+0.3");
+</script>
+</body>
+</html>

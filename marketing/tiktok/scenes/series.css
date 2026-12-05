@@ -1,0 +1,27 @@
+/* Shared look for the "Every Other Weekend" mini-series (use with style.css + cast.js). */
+.actor { position: absolute; }
+.actor-svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+.title-card { background: var(--sun); }
+.ep-tag { align-self: flex-start; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 14px 30px; font: 800 36px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+.ep-tag b { color: var(--sun); }
+
+/* Floor band so characters stand somewhere. */
+.floor { position: absolute; left: 0; right: 0; top: 1360px; bottom: 0; background: var(--sand); border-top: 6px solid var(--ink); }
+
+/* Chat */
+.chat { position: absolute; top: 250px; left: 84px; right: 150px; display: flex; flex-direction: column; gap: 18px; }
+.chat .bubble { font-size: 42px; padding: 22px 30px; }
+.who { font: 700 28px/1 var(--sans); color: var(--muted); margin-bottom: -8px; }
+.who.right { align-self: flex-end; }
+.bubble.coord { align-self: flex-start; background: var(--sun); border-bottom-left-radius: 10px; }
+.typingdots { font: 800 60px/0.6 var(--display); letter-spacing: 6px; padding: 18px 30px 30px; }
+
+/* Counter chip, top right of the safe area */
+.counter { position: absolute; top: 250px; right: 150px; background: var(--pink); color: #fff; border: 5px solid var(--ink); border-radius: 22px; padding: 14px 22px; font: 800 38px/1 var(--display); box-shadow: 6px 6px 0 0 var(--ink); text-align: center; }
+.counter small { display: block; font: 700 22px/1.2 var(--sans); opacity: 0.9; margin-bottom: 6px; }
+
+/* Caption strip for asides like "Meanwhile, Marcus:" */
+.aside { position: absolute; left: 84px; right: 150px; font: 800 64px/1.05 var(--display), var(--emoji); letter-spacing: -0.03em; }
+
+.pitch { position: absolute; left: 84px; right: 150px; top: 250px; display: flex; flex-direction: column; gap: 26px; }

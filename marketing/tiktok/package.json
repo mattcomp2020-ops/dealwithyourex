@@ -1,0 +1,14 @@
+{
+  "name": "dealwithyourex-tiktok",
+  "private": true,
+  "type": "module",
+  "description": "Renders the animated TikTok videos (HTML scenes -> Chrome frames -> ffmpeg MP4).",
+  "scripts": {
+    "render": "node render.mjs",
+    "assets": "node capture-assets.mjs",
+    "voices": "node voice.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "26.0.0"
+  }
+}

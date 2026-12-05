@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380">
+  <!-- Same original illustration as src/components/hero-box.tsx, with brand colors inlined. -->
+  <ellipse cx="210" cy="352" rx="175" ry="14" fill="#1d1022" opacity="0.14"/>
+  <path d="M62 152 L30 108 L188 98 L210 152 Z" fill="#d7955a" stroke="#1d1022" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M210 152 L232 98 L392 110 L358 152 Z" fill="#d7955a" stroke="#1d1022" stroke-width="4" stroke-linejoin="round"/>
+  <g>
+    <path d="M92 160 V108 c0-18 14-30 32-30 h44 c18 0 32 12 32 30 v52 Z" fill="#2cc5b4" stroke="#1d1022" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M120 80 c0 22 16 34 26 34 s26-12 26-34" fill="#0a7268" stroke="#1d1022" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M136 114 v22 M156 114 v22" stroke="#1d1022" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="136" cy="139" r="3.5" fill="#1d1022"/>
+    <circle cx="156" cy="139" r="3.5" fill="#1d1022"/>
+  </g>
+  <g transform="rotate(9 255 105)">
+    <rect x="215" y="52" width="82" height="104" rx="6" fill="#ffffff" stroke="#1d1022" stroke-width="4"/>
+    <rect x="227" y="64" width="58" height="66" rx="3" fill="#ffd6e5" stroke="#1d1022" stroke-width="3"/>
+    <path d="M256 116 s-15-9-15-19 a8 8 0 0 1 15-4 a8 8 0 0 1 15 4 c0 10 -15 19 -15 19z" fill="#ff5c93" stroke="#1d1022" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M236 72 L276 124 M276 72 L236 124" stroke="#1d1022" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-10 330 125)">
+    <path d="M352 112 c16 0 16 26 0 26" fill="none" stroke="#1d1022" stroke-width="4"/>
+    <rect x="304" y="100" width="50" height="58" rx="6" fill="#ffd34e" stroke="#1d1022" stroke-width="4"/>
+    <text x="329" y="135" text-anchor="middle" fill="#1d1022" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800">#1</text>
+  </g>
+  <rect x="62" y="150" width="296" height="192" rx="8" fill="#f2bc84" stroke="#1d1022" stroke-width="4"/>
+  <path d="M62 178 H358" stroke="#1d1022" stroke-width="3" opacity="0.2"/>
+  <text x="96" y="214" fill="#1d1022" font-family="Bricolage Grotesque, sans-serif" font-size="30" font-weight="800" transform="rotate(-3 96 214)">EX'S STUFF</text>
+  <path d="M96 224 q60 -8 128 -6" fill="none" stroke="#1d1022" stroke-width="3" stroke-linecap="round" transform="rotate(-3 96 214)"/>
+  <g transform="rotate(-9 255 285)" stroke="#c8185a">
+    <rect x="158" y="252" width="186" height="64" rx="8" fill="none" stroke-width="4"/>
+    <rect x="166" y="260" width="170" height="48" rx="5" fill="none" stroke-width="2"/>
+    <text x="251" y="292" text-anchor="middle" fill="#c8185a" stroke="none" font-family="Bricolage Grotesque, sans-serif" font-size="19" font-weight="800" textLength="150" lengthAdjust="spacingAndGlyphs">RETURN TO SENDER</text>
+  </g>
+  <g stroke="#1d1022" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M92 300 v-24 m-8 8 l8 -8 l8 8"/>
+    <path d="M116 300 v-24 m-8 8 l8 -8 l8 8"/>
+  </g>
+</svg>

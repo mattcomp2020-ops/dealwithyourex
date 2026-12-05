@@ -16,6 +16,7 @@
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@opennextjs/cloudflare": "^1.20.20",
     "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",

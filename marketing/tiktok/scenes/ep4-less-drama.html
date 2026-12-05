@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Every Other Weekend, Ep 4: co-parenting without the drama</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .before { background: var(--pink); }
+  .after { background: var(--teal-light); }
+  .big { background: var(--sun); }
+  .label { position: absolute; top: 250px; left: 84px; background: var(--ink); color: var(--cream); border-radius: 18px; padding: 12px 26px; font: 800 52px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+  .yell { position: absolute; background: #fff; border: 5px solid var(--ink); border-radius: 30px; padding: 16px 24px; font: 800 40px/1.1 var(--display), var(--emoji); box-shadow: 6px 6px 0 0 var(--ink); white-space: nowrap; }
+  .log { position: absolute; top: 380px; left: 84px; right: 150px; padding: 26px 34px; }
+  .log h3 { font: 800 44px/1 var(--display); }
+  .log .ev { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 4px dashed rgba(29, 16, 34, 0.12); margin-top: 16px; padding-top: 16px; font: 700 38px/1.15 var(--sans), var(--emoji); }
+  .log .ev span:first-child { color: var(--muted); width: 120px; flex: none; }
+  .log .ev span:nth-child(2) { flex: 1; }
+</style>
+</head>
+<body data-duration="22">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+
+<section class="scene title-card" data-in="0" data-fx="none" data-out="2.4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Every Other Weekend · <b>Ep 4</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">Co-parenting, minus the unnecessary drama</h1>
+  </div>
+</section>
+
+<!-- Before -->
+<section class="scene before" data-in="2.4" data-fx="fade" data-dur="0.15" data-out="8.6" data-outfx="left">
+  <div class="dots"></div>
+  <span class="label" data-in="2.5" data-fx="pop" data-rot="-3">Before</span>
+  <div class="yell" style="left: 90px; top: 400px" data-in="2.9" data-fx="pop" data-rot="-6">it's YOUR weekend</div>
+  <div class="yell" style="left: 420px; top: 500px" data-in="3.5" data-fx="pop" data-rot="5">the dentist was TUESDAY</div>
+  <div class="yell" style="left: 110px; top: 610px" data-in="4.1" data-fx="pop" data-rot="3">who packed ONE shoe??</div>
+  <div class="yell" style="left: 470px; top: 720px" data-in="4.7" data-fx="pop" data-rot="-4">picture day was TODAY</div>
+  <div class="yell" style="left: 160px; top: 820px" data-in="5.3" data-fx="pop" data-rot="-2">"per my last text"</div>
+  <div class="yell" style="left: 600px; top: 330px" data-in="5.8" data-fx="pop" data-rot="8">🙄🙄🙄</div>
+  <div class="yell" style="left: 520px; top: 900px" data-in="6.3" data-fx="pop" data-rot="-7">💀</div>
+  <div class="actor" id="jessB" style="left: 20px; top: 1000px; width: 340px" data-in="2.45" data-fx="up"></div>
+  <div class="actor" id="miloB" style="left: 380px; top: 1120px; width: 250px" data-in="2.55" data-fx="up"></div>
+  <div class="actor" id="marcusB" style="left: 630px; top: 1000px; width: 340px" data-in="2.5" data-fx="up"></div>
+</section>
+
+<!-- After -->
+<section class="scene after" data-in="8.6" data-fx="fade" data-dur="0.15" data-out="15" data-outfx="up">
+  <div class="dots"></div>
+  <span class="label" style="background: var(--teal-dark)" data-in="8.7" data-fx="pop" data-rot="-3">After</span>
+  <div class="card log" data-in="9.0" data-fx="up">
+    <h3>Your coordinator's log 💬</h3>
+    <div class="ev" data-in="9.6" data-fx="left"><span>Mon</span><span>Pickup 5:00 PM · Jess</span><span>✅</span></div>
+    <div class="ev" data-in="10.3" data-fx="left"><span>Wed</span><span>Dentist · Marcus</span><span>✅</span></div>
+    <div class="ev" data-in="11.0" data-fx="left"><span>Thu</span><span>Picture day 📸 · reminded both</span><span>✅</span></div>
+    <div class="ev" data-in="11.7" data-fx="left"><span>Fri</span><span>Cleats split 50/50</span><span>✅</span></div>
+    <div class="ev" data-in="12.4" data-fx="left"><span>Sat</span><span>Soccer 10:00 AM ⚽</span><span>✅</span></div>
+  </div>
+  <div class="actor" id="jessA" style="left: 20px; top: 1040px; width: 330px" data-in="8.8" data-fx="up"></div>
+  <div class="actor" id="miloA" style="left: 380px; top: 1130px; width: 250px" data-in="8.9" data-fx="up"></div>
+  <div class="actor" id="marcusA" style="left: 640px; top: 1040px; width: 330px" data-in="9.0" data-fx="up"></div>
+</section>
+
+<section class="scene big" data-in="15" data-fx="fade" data-dur="0.2" data-out="17.4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 24px">
+    <p class="display md" data-in="15.1" data-fx="up">Same kid.</p>
+    <p class="display md" data-in="15.5" data-fx="up">Same exes.</p>
+    <p class="display lg" data-in="16.0" data-fx="pop" data-rot="-2">Way less <u>drama.</u></p>
+  </div>
+</section>
+
+<script>
+  cast("jessB", { who: "jess", phone: true, faces: [[0, "annoyed"], [4.0, "twitch"]], talk: [[2.9, 3.4], [4.1, 4.6], [5.3, 5.8]] });
+  cast("marcusB", { who: "marcus", phone: true, faces: [[0, "annoyed"], [4.6, "twitch"]], talk: [[3.5, 4.0], [4.7, 5.2], [5.8, 6.3]] });
+  cast("miloB", { who: "milo", faces: [[0, "worried"], [6.0, "dead"]] });
+  cast("jessA", { who: "jess", faces: [[0, "happy"]] });
+  cast("miloA", { who: "milo", faces: [[0, "happy"]] });
+  cast("marcusA", { who: "marcus", faces: [[0, "happy"]] });
+  endCard(17.4, "var(--cream)", { line: "You broke up.<br/>The responsibilities <u>didn't.</u>", size: 118 });
+</script>
+</body>
+</html>

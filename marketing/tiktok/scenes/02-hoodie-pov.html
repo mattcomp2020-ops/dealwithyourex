@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>POV: you want your hoodie back</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .a { background: var(--teal-light); }
+  .b { background: var(--cream); }
+  .c { background: var(--sand); }
+  .boximg { width: 860px; align-self: center; margin-top: 10px; }
+  .chat { display: flex; flex-direction: column; gap: 26px; margin-top: 34px; }
+  .who { font: 700 30px/1 var(--sans); color: var(--muted); margin-bottom: -14px; }
+  .who.right { align-self: flex-end; }
+</style>
+</head>
+<body data-duration="17.5">
+<script src="engine.js"></script>
+
+<section class="scene a" data-in="0" data-fx="none" data-out="3.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 34px">
+    <span class="tag" data-in="0.05" data-fx="pop" style="background: var(--pink); color: #fff">POV</span>
+    <h1 class="display lg" data-in="0.25" data-fx="up">you want your hoodie back 🧥</h1>
+    <p class="display sm muted" data-in="1.4" data-fx="up">but you'd rather move countries than see them</p>
+  </div>
+</section>
+
+<section class="scene b" data-in="3.3" data-fx="fade" data-dur="0.25" data-out="7.7" data-outfx="left">
+  <div class="dots"></div>
+  <div class="safe" style="gap: 26px">
+    <span class="tag" data-in="4.3" data-fx="pop">📦 The Stuff Swap</span>
+    <h2 class="display md hl-sun" data-in="4.8" data-fx="up">Get your hoodie back. <u>Skip the eye contact.</u></h2>
+    <img class="boximg" src="../assets/box.svg" alt="" data-in="3.45" data-fx="drop" data-dur="0.7" data-float="6" />
+  </div>
+</section>
+
+<section class="scene c" data-in="7.7" data-fx="fade" data-dur="0.25" data-out="14" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe">
+    <div class="chat">
+      <p class="who right" data-in="7.9" data-fx="fade">You</p>
+      <div class="bubble me" data-in="7.9" data-fx="pop">can you get my hoodie back? 🥺</div>
+      <p class="who" data-in="9.0" data-fx="fade">Your coordinator</p>
+      <div class="bubble them" data-in="9.0" data-fx="pop">On it. Anything else at theirs?</div>
+      <div class="bubble me" data-in="10.2" data-fx="pop">the air fryer. and my dignity</div>
+      <div class="bubble them" data-in="11.4" data-fx="pop">Air fryer: done ✅ Pickup Saturday. You never have to see them.</div>
+    </div>
+    <div class="stamp" data-in="12.7" data-fx="stamp" data-rot="-8" style="margin-top: 46px; margin-left: 40px">Return to sender</div>
+  </div>
+</section>
+
+<script>endCard(14)</script>
+</body>
+</html>

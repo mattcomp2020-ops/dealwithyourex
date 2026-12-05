@@ -1,0 +1,29 @@
+{
+  "_comment": "Voice per speaker for voice.mjs. IDs are ElevenLabs voices (run `npm run voices -- --list` to see yours). Changing a voice or setting regenerates only the affected lines.",
+  "model": "eleven_v3",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.35,
+    "use_speaker_boost": true
+  },
+  "voices": {
+    "narrator": {
+      "id": "cgSgspJ2msm6clMCkdW9",
+      "name": "Jessica (playful, warm)"
+    },
+    "coordinator": {
+      "id": "EXAVITQu4vr4xnSDxMaL",
+      "name": "Sarah (calm, reassuring)"
+    },
+    "sam": {
+      "id": "FGY2WhTYpPnrIDTdsKH5",
+      "name": "Laura (expressive)"
+    },
+    "tyler": {
+      "id": "TX3LPaxmHKxFdv7VOQHJ",
+      "name": "Liam (young, casual)"
+    }
+  },
+  "tempo": 1.08
+}

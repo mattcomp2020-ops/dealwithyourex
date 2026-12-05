@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Exes, Handled: that ex who won't take the hint</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .night { background: #2a1238; }
+  .night .dots { background-image: radial-gradient(#fff7ee 3px, transparent 3.5px); opacity: 0.12; }
+  .night .floor { background: #3d1c50; border-top-color: #12061a; }
+  .clock { position: absolute; top: 760px; left: 620px; background: var(--ink); color: var(--sun); border: 5px solid #fff7ee; border-radius: 22px; padding: 14px 24px; font: 800 52px/1 var(--display), var(--emoji); }
+  .fixed { background: var(--sun-light); }
+  .memo { display: inline-flex; align-items: center; gap: 16px; }
+  .wave { display: inline-block; width: 220px; height: 40px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px); -webkit-mask-image: linear-gradient(transparent 30%, #000 30%, #000 70%, transparent 70%); }
+</style>
+</head>
+<body data-duration="@last.end+1.4">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script type="application/json" id="voice">
+[
+  {"id":"hook","who":"narrator","text":"[dramatic] We all have that one ex... who just... won't... take the hint."},
+  {"id":"uup","gap":0.7,"who":"tyler","text":"[whispers] u up?"},
+  {"id":"talk","gap":0.5,"who":"tyler","text":"I just think we should talk."},
+  {"id":"memo","gap":0.5,"who":"tyler","text":"[sighs] Okay so, I've been thinking about us, and—"},
+  {"id":"playlist","gap":0.4,"who":"tyler","text":"Also, I made you a playlist. Volume four."},
+  {"id":"unless","gap":0.4,"who":"tyler","text":"lol jk... [pause] unless?"},
+  {"id":"months","gap":0.5,"who":"sam","text":"[exhausted] It has been. Eight. Months."},
+  {"id":"coord","gap":0.8,"who":"coordinator","text":"Hi Tyler! Sam has asked that everything goes through us now. Your hoodie ships Saturday."},
+  {"id":"who","gap":0.4,"who":"tyler","text":"[confused] ...who is this?"},
+  {"id":"pitch","gap":0.5,"who":"narrator","text":"The Go-Between. We handle the texts. You get your sleep back."},
+  {"id":"out","gap":0.6,"who":"narrator","text":"Your ex. Our problem."}
+]
+</script>
+
+<section class="scene title-card" data-in="0" data-fx="none" data-out="@hook.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Exes, <b>handled</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">That one ex who won't take the hint</h1>
+    <p class="emoji" style="font-size: 150px" data-in="@hook+2.2" data-fx="pop" data-float="8">🙃</p>
+  </div>
+</section>
+
+<section class="scene night" data-in="@hook.end+0.3" data-fx="fade" data-dur="0.2" data-out="@months.end+0.4" data-outfx="left">
+  <div class="dots"></div>
+  <div class="floor"></div>
+  <div class="actor" id="sam" style="left: 70px; top: 840px; width: 440px" data-in="@hook.end+0.35" data-fx="up"></div>
+  <div class="clock" data-in="@hook.end+0.5" data-fx="pop" data-rot="4">🌙 <span id="clock">2:14</span> AM</div>
+  <div class="chat">
+    <p class="who" style="color: #fff7ee" data-in="@uup" data-fx="fade" data-out="@playlist">Tyler</p>
+    <div class="bubble them" data-in="@uup" data-fx="pop" data-out="@playlist">u up?</div>
+    <div class="bubble them" data-in="@talk" data-fx="pop" data-out="@unless">I just think we should talk</div>
+    <div class="bubble them memo" data-in="@memo" data-fx="pop">🎤 <span class="wave"></span> 12:47</div>
+    <div class="bubble them" data-in="@playlist" data-fx="pop">I made you a playlist 🎧 "songs that remind me of us (vol. 4)"</div>
+    <div class="bubble them" data-in="@unless" data-fx="pop">lol jk… unless? 👀</div>
+  </div>
+</section>
+
+<section class="scene fixed" data-in="@months.end+0.4" data-fx="fade" data-dur="0.2" data-out="@pitch.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="pitch">
+    <p class="who right" data-in="@coord" data-fx="fade">Your coordinator → Tyler</p>
+    <div class="bubble coord" style="align-self: flex-end; border-bottom-left-radius: 40px; border-bottom-right-radius: 10px" data-in="@coord" data-fx="pop">Hi Tyler! Sam has asked that everything goes through us now. Your hoodie ships Saturday 🙂</div>
+    <div class="bubble them" data-in="@who" data-fx="pop">…who is this?</div>
+    <p class="display sm" data-in="@pitch" data-fx="up">💬 We handle the texts. <u>You sleep.</u></p>
+  </div>
+  <div class="actor" id="sam2" style="left: 50px; top: 1010px; width: 360px" data-in="@months.end+0.45" data-fx="up"></div>
+  <div class="actor" id="tyler" style="left: 560px; top: 1010px; width: 360px" data-in="@months.end+0.55" data-fx="up"></div>
+</section>
+
+<script>
+  cast("sam", { who: "sam", phone: true, faces: [[0, "neutral"], ["@talk", "annoyed"], ["@memo+0.3", "twitch"], ["@playlist+0.6", "dead"], ["@months", "annoyed"]] });
+  cast("sam2", { who: "sam", faces: [[0, "sleep"]] });
+  cast("tyler", { who: "tyler", phone: true, faces: [[0, "smug"], ["@coord+2", "neutral"], ["@who-0.2", "shocked"]] });
+  steps("clock", [[0, "2:14"], ["@memo", "2:31"], ["@playlist", "2:58"], ["@unless", "3:12"]]);
+  endCard("@pitch.end+0.3");
+</script>
+</body>
+</html>

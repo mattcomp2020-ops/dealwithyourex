@@ -8,6 +8,20 @@
       "when": 1796412220750,
       "tag": "0000_late_dragon_lord",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796436028696,
+      "tag": "0001_clumsy_freak",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796481755731,
+      "tag": "0002_condemned_monster_badoon",
+      "breakpoints": true
     }
   ]
 }

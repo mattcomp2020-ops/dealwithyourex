@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Exes, Handled: your ex is holding your stuff hostage</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .main { background: var(--cream); }
+  .fixed { background: var(--teal-light); }
+  .photo { display: flex; flex-direction: column; gap: 10px; }
+  .photo .pic { width: 340px; height: 220px; border-radius: 20px; background: var(--plum); display: grid; place-items: center; font-size: 120px; font-family: var(--emoji); }
+  .boximg { position: absolute; left: 230px; top: 640px; width: 560px; }
+  .stamp-big { position: absolute; left: 300px; top: 560px; }
+</style>
+</head>
+<body data-duration="@last.end+1.4">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script type="application/json" id="voice">
+[
+  {"id":"hook","who":"narrator","text":"When your ex is holding your stuff... hostage."},
+  {"id":"ask","gap":0.8,"who":"sam","text":"Hey. Can I get my stuff back?"},
+  {"id":"come","gap":0.4,"who":"tyler","text":"[smug] Come get it yourself."},
+  {"id":"talk","gap":0.4,"who":"tyler","text":"We can talk while you're here."},
+  {"id":"no","gap":0.4,"who":"sam","text":"[firmly] Absolutely not."},
+  {"id":"wearing","gap":0.5,"who":"tyler","text":"[teasing] Wearing your hoodie right now, by the way."},
+  {"id":"scream","gap":0.3,"who":"sam","text":"[screams] NOT THE HOODIE."},
+  {"id":"coord","gap":0.8,"who":"coordinator","text":"Hi Tyler, this is Sam's Stuff Swap coordinator. Pickup is Saturday at ten. Please have the box ready. [beat] That includes the hoodie."},
+  {"id":"fine","gap":0.4,"who":"tyler","text":"[sighs] ...fine."},
+  {"id":"pitch","gap":0.5,"who":"narrator","text":"The Stuff Swap. Get your hoodie back. Skip the eye contact."},
+  {"id":"out","gap":0.6,"who":"narrator","text":"Your ex. Our problem."}
+]
+</script>
+
+<section class="scene title-card" data-in="0" data-fx="none" data-out="@hook.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Exes, <b>handled</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">When your ex is holding your stuff <u>hostage</u></h1>
+    <p class="emoji" style="font-size: 150px" data-in="@hook+1.6" data-fx="pop" data-float="8">🧥</p>
+  </div>
+</section>
+
+<section class="scene main" data-in="@hook.end+0.3" data-fx="fade" data-dur="0.2" data-out="@scream.end+0.4" data-outfx="left">
+  <div class="dots"></div>
+  <div class="floor"></div>
+  <div class="actor" id="sam" style="left: 40px; top: 900px; width: 410px" data-in="@hook.end+0.35" data-fx="up"></div>
+  <div class="actor" id="tyler" style="left: 580px; top: 900px; width: 410px" data-in="@hook.end+0.45" data-fx="up"></div>
+  <div class="chat">
+    <div class="bubble me" data-in="@ask" data-fx="pop" data-out="@no">can I get my stuff back?</div>
+    <div class="bubble them" data-in="@come" data-fx="pop" data-out="@wearing">come get it yourself 😏</div>
+    <div class="bubble them" data-in="@talk" data-fx="pop" data-out="@scream">we can talk while you're here</div>
+    <div class="bubble me" data-in="@no" data-fx="pop">absolutely not</div>
+    <div class="bubble them photo" data-in="@wearing" data-fx="pop"><span class="pic">🧥</span>wearing it rn 😌</div>
+  </div>
+</section>
+
+<section class="scene fixed" data-in="@scream.end+0.4" data-fx="fade" data-dur="0.2" data-out="@pitch.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="pitch">
+    <p class="who right" data-in="@coord" data-fx="fade">Your coordinator → Tyler</p>
+    <div class="bubble coord" style="align-self: flex-end; border-bottom-left-radius: 40px; border-bottom-right-radius: 10px" data-in="@coord" data-fx="pop">Pickup: Saturday, 10 AM. Please have the box ready. (That includes the hoodie.) 📦</div>
+    <div class="bubble them" data-in="@fine" data-fx="pop">…fine.</div>
+  </div>
+  <img class="boximg" src="../assets/box.svg" alt="" data-in="@coord+3.5" data-fx="drop" data-dur="0.7" data-float="5" />
+  <div class="actor" id="sam2" style="left: 40px; top: 1100px; width: 330px" data-in="@scream.end+0.45" data-fx="up"></div>
+  <div class="actor" id="tyler2" style="left: 610px; top: 1100px; width: 330px" data-in="@scream.end+0.55" data-fx="up"></div>
+</section>
+
+<script>
+  cast("sam", { who: "sam", phone: true, faces: [[0, "neutral"], ["@come", "annoyed"], ["@talk+0.3", "twitch"], ["@no", "annoyed"], ["@wearing+0.4", "shocked"]] });
+  cast("tyler", { who: "tyler", phone: true, faces: [[0, "smug"]] });
+  cast("sam2", { who: "sam", faces: [[0, "neutral"], ["@coord+3.8", "happy"]] });
+  cast("tyler2", { who: "tyler", phone: true, faces: [[0, "shocked"], ["@fine", "dead"]] });
+  endCard("@pitch.end+0.3");
+</script>
+</body>
+</html>

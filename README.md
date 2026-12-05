@@ -11,6 +11,8 @@ Website for a breakup-logistics service: public marketing site, client accounts,
 | Public site | Home, Services & pricing, How it works, FAQ, Contact (form saved to the database), Terms & Privacy placeholders |
 | Accounts | Sign up, Log in, Log out. `/dashboard` is protected |
 | Client dashboard | Order history with status, book any service |
+| Client case file | `/dashboard/case`: documents with AI scan, shared expense ledger, timeline with records export, parenting schedule |
+| Owner view | `/admin`: revenue, order pipeline, all orders, contact messages, clients and each client's case file (admin accounts only) |
 | Payments | Booking page → Stripe Checkout → order marked **paid** (on return and via webhook) → refunds marked **refunded** |
 
 Services and prices live in one file: [`src/lib/services.ts`](src/lib/services.ts). Edit there and the whole site plus Stripe Checkout update.
@@ -81,10 +83,53 @@ How it works: the booking page creates a Stripe customer and a Checkout Session,
 
 **Testing locally:** put test keys in `.dev.vars`, run `npm run dev`, and forward webhooks with the [Stripe CLI](https://docs.stripe.com/stripe-cli): `stripe listen --forward-to localhost:3000/api/stripe/webhook`. Use the `whsec_…` it prints as `STRIPE_WEBHOOK_SECRET`.
 
+## Owner view (/admin)
+
+`https://dealwithyourex.com/admin` is the owner's case board. It shows paid revenue and order counts, a pipeline of orders by status, every order with the client's notes and a Stripe link, contact-form messages (reply by email, mark handled), and the client list.
+
+Only accounts with the `admin` role can open it. Everyone else gets a 404, and signed-out visitors are sent to log in. Sign-up never grants the role. To make an existing account an owner, or remove one:
+
+```bash
+npx wrangler d1 execute DB --remote --command "update user set role='admin' where email='owner@example.com'"
+npx wrangler d1 execute DB --remote --command "update user set role='client' where email='owner@example.com'"
+```
+
+## Staff area (/staff/playbook)
+
+`https://dealwithyourex.com/staff/playbook` is where staff read the Operations Playbook (in the browser, or as a PDF download). The files live in a private Cloudflare KV store (`PLAYBOOK`), not in `public/`, and are only sent after an access check.
+
+- **Who can see it:** accounts with the `staff` or `admin` role. Grant or remove staff access with the **Make staff** button in `/admin/clients`. Staff can't open `/admin`.
+- **Public switch:** `PLAYBOOK_PUBLIC` in `wrangler.jsonc` (currently `"true"`, so anyone with the link can read it). Set it to `"false"` and redeploy to make it staff-only. Search engines are told not to index it either way.
+- **Updating it:** edit `docs/playbook/playbook.html`, then run `npm install` (once) and `npm run publish` in `docs/playbook`. That rebuilds the PDF and uploads both files; no redeploy needed.
+
+Dates there are shown in US Eastern time (`ADMIN_TIME_ZONE` in [`src/lib/admin-data.ts`](src/lib/admin-data.ts)).
+
+## Client case file (/dashboard/case)
+
+Every signed-in client gets four private tools. Coordinators see the same records in the owner view (**Clients** → click a name), where they can record the other side's answers and add third-party confirmations.
+
+| Tool | What it does |
+| --- | --- |
+| Documents | Upload PDFs and photos (up to 10 MB) to a private Cloudflare KV store (`CASE_FILES`). Files are only served to their owner or an admin. **Scan with AI** reads one with Claude and lists the details for the client to confirm, fix or remove. |
+| Shared expenses | Who paid, the split, a receipt, and status: claimed, agreed, paid or disputed. Changes are new events or adjustment entries, never edits. |
+| Timeline | Dated entries tagged client statement, document, platform event or third-party confirmation. No edits or future dates; corrections are new entries. **Export records** downloads one HTML file with a SHA-256 manifest of the documents. |
+| Parenting schedule | Proposed swaps and exchanges; each stays "proposed" until the other parent's answer is recorded. |
+
+The guardrails behind these (masking policy numbers and VINs, never storing SSNs or card numbers, "confirmed" never meaning "verified", no back-dating) are in chapter 6 of the Operations Playbook. The masking rules live in [`src/lib/redact.ts`](src/lib/redact.ts); check them with `node scripts/test-redact.mts` (synthetic values only).
+
+**Turn on the AI scan:** create an API key at [platform.claude.com](https://platform.claude.com), then add it as a Worker secret (no redeploy needed):
+
+```bash
+npx wrangler secret put ANTHROPIC_API_KEY
+```
+
+Until it exists, the scan button is hidden and documents are simply stored. The scan uses Claude Opus 5.5 (`SCAN_MODEL` in [`src/lib/doc-scan.ts`](src/lib/doc-scan.ts)), roughly a few cents per document, with server-side fallback switched on so a declined request is retried on Anthropic's default fallback model. Locally, put the key in `.dev.vars`.
+
 ## Before launch
 
 - Have a lawyer write the **Terms of Service** and **Privacy Policy** (`src/app/terms`, `src/app/privacy` are placeholders).
 - Replace placeholder prices in `src/lib/services.ts`.
+- Review the AI document scan with counsel (client documents are sent to Anthropic's API) before adding `ANTHROPIC_API_KEY`.
 - Contact-form messages are stored in the `contact_message` table (view them with `npx wrangler d1 execute DB --remote --command "select * from contact_message"`, or in the dashboard under **Storage & Databases → D1**); email notifications aren't wired up yet.
 
 ## Useful scripts

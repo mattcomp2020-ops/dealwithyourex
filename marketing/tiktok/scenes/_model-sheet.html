@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Model sheet (not a video)</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  body { background: #fff; }
+  .grid { position: absolute; inset: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cell { position: relative; text-align: center; font: 700 26px var(--sans); }
+  .actor { width: 300px; margin: 0 auto; }
+</style>
+</head>
+<body data-duration="1">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<div class="grid" id="grid"></div>
+<script>
+  const looks = [
+    ["jess", "neutral"], ["marcus", "neutral"], ["milo", "neutral"],
+    ["jess", "annoyed"], ["marcus", "worried"], ["milo", "happy"],
+    ["jess", "twitch"], ["marcus", "shocked"], ["milo", "sleep"],
+    ["jess", "dead"], ["marcus", "smug"], ["jess", "happy"],
+    ["sam", "neutral"], ["tyler", "smug"], ["sam", "annoyed"],
+  ];
+  const grid = document.getElementById("grid");
+  looks.forEach(([who, face], i) => {
+    grid.insertAdjacentHTML("beforeend", `<div class="cell"><div class="actor" id="a${i}"></div>${who} · ${face}</div>`);
+    cast(`a${i}`, { who, faces: [[0, face]], phone: who !== "milo" && i % 2 === 0 });
+  });
+</script>
+</body>
+</html>

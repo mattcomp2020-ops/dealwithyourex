@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Exes, Handled: 3 a.m. googling</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .night { background: #2a1238; color: #fff7ee; }
+  .night .dots { background-image: radial-gradient(#fff7ee 3px, transparent 3.5px); opacity: 0.12; }
+  .night .floor { background: #3d1c50; border-top-color: #12061a; }
+  .browser { position: absolute; top: 250px; left: 84px; right: 150px; background: #fff; color: var(--ink); border: 6px solid #000; border-radius: 26px; overflow: hidden; box-shadow: 0 0 60px rgba(204, 243, 237, 0.25); }
+  .tabs { display: flex; gap: 6px; padding: 12px 14px 0; background: #e9dff0; }
+  .tabs span { flex: 1; height: 34px; background: #d7c8e2; border-radius: 10px 10px 0 0; }
+  .tabcount { position: absolute; top: 8px; right: 14px; background: var(--pink); color: #fff; border-radius: 999px; padding: 4px 14px; font: 800 26px/1.2 var(--display); }
+  .search { margin: 20px; border: 4px solid var(--ink); border-radius: 999px; padding: 16px 26px; font: 600 36px/1.2 var(--sans), var(--emoji); min-height: 74px; }
+  .res { margin: 0 24px 18px; font: 600 32px/1.25 var(--sans), var(--emoji); }
+  .res b { color: #1a0dab; font-weight: 700; display: block; }
+  .rick { position: absolute; top: 790px; left: 520px; width: 410px; }
+  .fixed { background: var(--sun-light); }
+  .plan { position: absolute; top: 380px; left: 84px; right: 150px; padding: 28px 34px; }
+  .plan h3 { font: 800 46px/1.05 var(--display), var(--emoji); }
+  .plan .ev { display: flex; gap: 18px; align-items: center; border-top: 4px dashed rgba(29, 16, 34, 0.12); margin-top: 16px; padding-top: 16px; font: 700 38px/1.2 var(--sans), var(--emoji); }
+  .fine { position: absolute; left: 84px; right: 480px; top: 1180px; font: 600 24px/1.3 var(--sans); color: var(--muted); }
+</style>
+</head>
+<body data-duration="@last.end+1.4">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script type="application/json" id="voice">
+[
+  {"id":"hook","who":"narrator","text":"It's three A.M. [beat] You're googling. Again."},
+  {"id":"search","gap":0.8,"who":"sam","text":"[whispers] How to separate... fast... cheap... no drama."},
+  {"id":"dog","gap":0.5,"who":"sam","text":"[whispers, panicking] Do I need a lawyer? Do I need a lawyer for the DOG?"},
+  {"id":"tabs","gap":0.5,"who":"narrator","text":"Forty-seven tabs. Zero answers."},
+  {"id":"rick","gap":0.4,"who":"narrator","text":"[deadpan] And please don't take legal advice from Uncle Rick."},
+  {"id":"coord","gap":0.8,"who":"coordinator","text":"We'll match you with a vetted, independent attorney for your situation, and get your documents and timeline organized before your first meeting."},
+  {"id":"sleep","gap":0.5,"who":"sam","text":"[relieved sigh] Okay. I can sleep now."},
+  {"id":"pitch","gap":0.5,"who":"narrator","text":"Lawyer Up. The right attorney, minus the drama."},
+  {"id":"out","gap":0.6,"who":"narrator","text":"Your ex. Our problem."}
+]
+</script>
+
+<section class="scene title-card" data-in="0" data-fx="none" data-out="@hook.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Exes, <b>handled</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">3 a.m. Googling <u>"do I need a lawyer"</u></h1>
+    <p class="emoji" style="font-size: 150px" data-in="@hook+1.4" data-fx="pop" data-float="8">🌙</p>
+  </div>
+</section>
+
+<section class="scene night" data-in="@hook.end+0.3" data-fx="fade" data-dur="0.2" data-out="@rick.end+0.5" data-outfx="left">
+  <div class="dots"></div>
+  <div class="floor"></div>
+  <div class="browser" data-in="@hook.end+0.35" data-fx="pop">
+    <div class="tabs"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="tabcount" data-in="@tabs" data-fx="stamp">47 tabs</span>
+    <div class="search" data-type="@search" data-cps="12">how to separate fast cheap no drama</div>
+    <div class="res" data-in="@dog" data-fx="up"><b>Do I need a lawyer for my dog??</b>reddit · 312 comments</div>
+    <div class="res" data-in="@dog+1.6" data-fx="up"><b>"my cousin's lawyer said…"</b>forum · 2014</div>
+    <div class="res" data-in="@dog+3.0" data-fx="up"><b>Lawyers near me open now</b>0 results</div>
+  </div>
+  <div class="actor" id="sam" style="left: 40px; top: 900px; width: 430px" data-in="@hook.end+0.4" data-fx="up"></div>
+  <div class="rick" data-in="@rick" data-fx="pop" data-rot="3">
+    <p class="who" style="color: #fff7ee">Uncle Rick</p>
+    <div class="bubble them" style="margin-top: 14px; color: var(--ink)">just represent yourself!! 💪 I watched a documentary</div>
+  </div>
+</section>
+
+<section class="scene fixed" data-in="@rick.end+0.5" data-fx="fade" data-dur="0.2" data-out="@pitch.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <span class="tag" style="position: absolute; top: 250px; left: 84px" data-in="@rick.end+0.55" data-fx="pop">⚖️ Lawyer Up</span>
+  <div class="card plan" data-in="@rick.end+0.7" data-fx="up">
+    <h3>Your coordinator 💬</h3>
+    <div class="ev" data-in="@coord+0.4" data-fx="left">⚖️ Matched: a vetted, independent attorney</div>
+    <div class="ev" data-in="@coord+4.0" data-fx="left">📂 Your documents, organized</div>
+    <div class="ev" data-in="@coord+5.6" data-fx="left">🗓️ Your timeline, ready for meeting one</div>
+  </div>
+  <p class="display sm" style="position: absolute; left: 84px; right: 150px; top: 1000px" data-in="@pitch" data-fx="up">The right attorney, <u>minus the drama.</u></p>
+  <div class="actor" id="sam2" style="left: 600px; top: 1120px; width: 320px" data-in="@rick.end+0.6" data-fx="up"></div>
+  <p class="fine" data-in="@rick.end+0.6" data-fx="fade">Deal With Your Ex is not a law firm and does not give legal advice. Attorneys are independent.</p>
+</section>
+
+<script>
+  cast("sam", { who: "sam", phone: true, faces: [[0, "dead"], ["@dog", "worried"], ["@tabs+0.3", "dead"], ["@rick+0.5", "shocked"]] });
+  cast("sam2", { who: "sam", faces: [[0, "neutral"], ["@sleep-0.2", "happy"]] });
+  endCard("@pitch.end+0.3");
+</script>
+</body>
+</html>

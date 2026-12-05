@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Every Other Weekend, Ep 3: splitting the kids' expenses</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .main { background: var(--cream); }
+  .fixed { background: var(--sun-light); }
+  .receipt { position: absolute; top: 250px; left: 150px; width: 700px; background: #fff; border: 6px solid var(--ink); padding: 28px 34px 34px; box-shadow: 12px 12px 0 0 var(--ink); }
+  .receipt h3 { font: 800 40px/1 var(--display); letter-spacing: 0.05em; text-align: center; text-transform: uppercase; }
+  .receipt .ln { display: flex; justify-content: space-between; gap: 20px; font: 600 36px/1.25 var(--sans), var(--emoji); margin-top: 14px; }
+  .receipt .ln b { font-weight: 800; white-space: nowrap; }
+  .receipt .total { border-top: 5px dashed var(--ink); margin-top: 20px; padding-top: 16px; font: 800 42px/1.2 var(--display); }
+  .pay { position: absolute; top: 880px; background: var(--teal); border: 5px solid var(--ink); border-radius: 26px; padding: 16px 26px; font: 800 40px/1.1 var(--display), var(--emoji); box-shadow: 6px 6px 0 0 var(--ink); max-width: 560px; }
+  .pay.from-j { left: 84px; background: var(--pink-light); }
+  .pay.from-m { right: 150px; background: var(--teal-light); text-align: right; }
+</style>
+</head>
+<body data-duration="21">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+
+<section class="scene title-card" data-in="0" data-fx="none" data-out="2.4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Every Other Weekend · <b>Ep 3</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">Trying to split the kid's expenses 🧾</h1>
+  </div>
+</section>
+
+<section class="scene main" data-in="2.4" data-fx="fade" data-dur="0.2" data-out="12.6" data-outfx="left">
+  <div class="dots"></div>
+  <div class="floor"></div>
+  <div class="actor" id="jess" style="left: 30px; top: 960px; width: 380px" data-in="2.45" data-fx="up"></div>
+  <div class="actor" id="milo" style="left: 390px; top: 1110px; width: 260px" data-in="2.6" data-fx="up"></div>
+  <div class="actor" id="marcus" style="left: 600px; top: 960px; width: 380px" data-in="2.5" data-fx="up"></div>
+
+  <div class="receipt" data-in="2.7" data-fx="down" data-out="7.3" data-outfx="up">
+    <h3>Milo · this month</h3>
+    <div class="ln" data-in="3.0" data-fx="fade"><span>Soccer cleats</span><b>$64.00</b></div>
+    <div class="ln" data-in="3.6" data-fx="fade"><span>Field trip</span><b>$12.00</b></div>
+    <div class="ln" data-in="4.2" data-fx="fade"><span>Gift for a kid nobody's met</span><b>$25.00</b></div>
+    <div class="ln" data-in="4.8" data-fx="fade"><span>"Quick" Target run</span><b>$87.43</b></div>
+    <div class="ln" data-in="5.4" data-fx="fade"><span>Glue sticks ×4 (why??)</span><b>$6.79</b></div>
+    <div class="ln total" data-in="6.1" data-fx="pop"><span>Each owes</span><b>$97.61</b></div>
+  </div>
+
+  <div class="pay from-j" data-in="7.5" data-fx="left" data-out="8.4">💸 Request: $97.61</div>
+  <div class="pay from-m" data-in="8.4" data-fx="right" data-out="9.3">✅ Paid: $97.60</div>
+  <div class="pay from-j" data-in="9.3" data-fx="left" data-out="10.2">you still owe me $0.01</div>
+  <div class="pay from-m" data-in="10.2" data-fx="right" data-out="11.2">for the GLUE STICKS??</div>
+  <div class="pay from-j" data-in="11.2" data-fx="left" data-out="12.4">it's the principle. 🙂</div>
+</section>
+
+<section class="scene fixed" data-in="12.6" data-fx="fade" data-dur="0.2" data-out="16.4" data-outfx="up">
+  <div class="dots"></div>
+  <div class="pitch">
+    <p class="who" data-in="12.75" data-fx="fade">Your coordinator 💬</p>
+    <div class="bubble coord" data-in="12.75" data-fx="pop">This month's expenses: split 50/50, both confirmed ✅ (Glue sticks included.)</div>
+    <p class="display sm" data-in="13.8" data-fx="up">The Go-Between keeps the money talk <u>civil &amp; logged.</u></p>
+  </div>
+  <div class="actor" id="jess2" style="left: 40px; top: 1000px; width: 330px" data-in="12.9" data-fx="up"></div>
+  <div class="actor" id="milo2" style="left: 360px; top: 1110px; width: 250px" data-in="13.0" data-fx="up"></div>
+  <div class="actor" id="marcus2" style="left: 600px; top: 1000px; width: 330px" data-in="13.1" data-fx="up"></div>
+</section>
+
+<script>
+  cast("jess", { who: "jess", phone: true, faces: [[0, "neutral"], [4.3, "shocked"], [5.0, "neutral"], [7.5, "smug"], [10.3, "annoyed"], [11.2, "smug"]], talk: [[9.3, 10.0], [11.2, 12.0]] });
+  cast("marcus", { who: "marcus", phone: true, faces: [[0, "neutral"], [4.9, "shocked"], [5.5, "worried"], [8.4, "smug"], [9.4, "annoyed"], [11.3, "twitch"]], talk: [[10.2, 11.0]] });
+  cast("milo", { who: "milo", faces: [[0, "happy"]] });
+  cast("jess2", { who: "jess", faces: [[0, "happy"]] });
+  cast("milo2", { who: "milo", faces: [[0, "happy"]] });
+  cast("marcus2", { who: "marcus", faces: [[0, "happy"]] });
+  endCard(16.4, "var(--cream)", { line: "You broke up.<br/>The responsibilities <u>didn't.</u>", size: 118 });
+</script>
+</body>
+</html>

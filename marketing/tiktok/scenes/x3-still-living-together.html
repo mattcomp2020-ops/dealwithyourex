@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Exes, Handled: broken up, still living together</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="series.css" />
+<style>
+  .apt { background: var(--cream); }
+  .tape { position: absolute; left: 520px; top: 600px; width: 26px; height: 1320px; background: repeating-linear-gradient(0deg, var(--sun) 0 60px, #f4b400 60px 66px); border-left: 3px solid rgba(29, 16, 34, 0.25); border-right: 3px solid rgba(29, 16, 34, 0.25); }
+  .note { position: absolute; width: 330px; padding: 22px 24px; font: 800 38px/1.1 var(--display), var(--emoji); box-shadow: 6px 8px 0 rgba(29, 16, 34, 0.25); }
+  .note.y { background: #fff1a8; }
+  .note.p { background: #ffc8dc; }
+  .note small { display: block; font: 600 24px/1.2 var(--sans); margin-top: 8px; opacity: 0.7; }
+  .plan { position: absolute; top: 380px; left: 84px; right: 150px; padding: 28px 34px; }
+  .plan h3 { font: 800 46px/1.05 var(--display), var(--emoji); }
+  .plan .ev { display: flex; gap: 18px; align-items: center; border-top: 4px dashed rgba(29, 16, 34, 0.12); margin-top: 16px; padding-top: 16px; font: 700 38px/1.2 var(--sans), var(--emoji); }
+  .fixed { background: var(--sun-light); }
+  .truck { position: absolute; top: 250px; left: 84px; font-size: 120px; line-height: 1; font-family: var(--emoji); }
+</style>
+</head>
+<body data-duration="@last.end+1.4">
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script type="application/json" id="voice">
+[
+  {"id":"hook","who":"narrator","text":"When you've broken up... [beat] but you still live together."},
+  {"id":"couch","gap":0.8,"who":"tyler","text":"That's my side of the couch."},
+  {"id":"half","gap":0.4,"who":"sam","text":"[annoyed] I paid for half that couch."},
+  {"id":"milk","gap":0.4,"who":"tyler","text":"[smug] And I labeled the oat milk."},
+  {"id":"tape","gap":0.4,"who":"sam","text":"[deadpan] You put tape down the middle of the bathroom, Tyler."},
+  {"id":"go","gap":0.6,"who":"narrator","text":"One of you has to go."},
+  {"id":"coord","gap":0.8,"who":"coordinator","text":"Movers are booked for Saturday at nine, the time you both agreed. Everything's photographed and logged, and the lease handoff is sorted."},
+  {"id":"left","gap":0.5,"who":"tyler","text":"[surprised] Huh. Sam even left me the oat milk."},
+  {"id":"pitch","gap":0.5,"who":"narrator","text":"The Clean Getaway. We make it graceful."},
+  {"id":"out","gap":0.6,"who":"narrator","text":"Your ex. Our problem."}
+]
+</script>
+
+<section class="scene title-card" data-in="0" data-fx="none" data-out="@hook.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <div class="safe center" style="gap: 36px">
+    <span class="ep-tag" data-in="0.05" data-fx="pop">Exes, <b>handled</b></span>
+    <h1 class="display lg" data-in="0.3" data-fx="up">Broken up. <u>Still living together.</u></h1>
+    <p class="emoji" style="font-size: 150px" data-in="@hook+1.8" data-fx="pop" data-float="8">🛋️</p>
+  </div>
+</section>
+
+<section class="scene apt" data-in="@hook.end+0.3" data-fx="fade" data-dur="0.2" data-out="@go.end+0.4" data-outfx="left">
+  <div class="dots"></div>
+  <div class="floor"></div>
+  <div class="tape" data-in="@hook.end+0.35" data-fx="down"></div>
+  <div class="note y" style="left: 84px; top: 280px" data-in="@couch" data-fx="stamp" data-rot="-5">MY side of the couch<small>— T.</small></div>
+  <div class="note p" style="left: 580px; top: 300px" data-in="@half" data-fx="stamp" data-rot="4">I paid for HALF that couch<small>— S.</small></div>
+  <div class="note y" style="left: 120px; top: 560px" data-in="@milk" data-fx="stamp" data-rot="3">Tyler's oat milk. DO NOT. 🥛<small>— T.</small></div>
+  <div class="note p" style="left: 600px; top: 600px" data-in="@tape" data-fx="stamp" data-rot="-4">You put tape down the middle of the bathroom<small>— S.</small></div>
+  <div class="actor" id="sam" style="left: 40px; top: 940px; width: 400px" data-in="@hook.end+0.35" data-fx="up"></div>
+  <div class="actor" id="tyler" style="left: 600px; top: 940px; width: 400px" data-in="@hook.end+0.45" data-fx="up"></div>
+</section>
+
+<section class="scene fixed" data-in="@go.end+0.4" data-fx="fade" data-dur="0.2" data-out="@pitch.end+0.3" data-outfx="up">
+  <div class="dots"></div>
+  <p class="truck" data-in="@go.end+0.45" data-fx="right" data-float="5">🚚💨</p>
+  <div class="card plan" data-in="@go.end+0.6" data-fx="up">
+    <h3>Your coordinator's plan 💬</h3>
+    <div class="ev" data-in="@coord+0.2" data-fx="left">🗓️ Movers: Saturday, 9:00 AM</div>
+    <div class="ev" data-in="@coord+2.2" data-fx="left">🤝 Time agreed by both of you</div>
+    <div class="ev" data-in="@coord+4.2" data-fx="left">📸 Everything photographed &amp; logged</div>
+    <div class="ev" data-in="@coord+6.4" data-fx="left">🔑 Lease &amp; keys handoff sorted</div>
+  </div>
+  <p class="display sm" style="position: absolute; left: 84px; right: 150px; top: 960px" data-in="@pitch" data-fx="up">One of you has to go. <u>We make it graceful.</u></p>
+  <div class="actor" id="sam2" style="left: 40px; top: 1100px; width: 330px" data-in="@go.end+0.5" data-fx="up"></div>
+  <div class="actor" id="tyler2" style="left: 600px; top: 1100px; width: 330px" data-in="@left-0.4" data-fx="up"></div>
+</section>
+
+<script>
+  cast("sam", { who: "sam", faces: [[0, "neutral"], ["@couch", "annoyed"], ["@milk+0.3", "twitch"], ["@tape", "smug"]] });
+  cast("tyler", { who: "tyler", faces: [[0, "smug"], ["@half", "annoyed"], ["@milk", "smug"], ["@tape+0.4", "shocked"], ["@go", "annoyed"]] });
+  cast("sam2", { who: "sam", faces: [[0, "happy"]] });
+  cast("tyler2", { who: "tyler", faces: [[0, "shocked"], ["@left+1.0", "happy"]] });
+  endCard("@pitch.end+0.3");
+</script>
+</body>
+</html>

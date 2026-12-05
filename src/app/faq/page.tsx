@@ -15,11 +15,11 @@ const faqs = [
   },
   {
     q: "Can you make my ex move out?",
-    a: "We coordinate move-outs both people have agreed to. If your ex won't leave, removing them requires a legal process that depends on where you live and whose name is on the lease or deed. We'll connect you with a local attorney through Legal Connect who can explain your options.",
+    a: "We coordinate move-outs both people have agreed to. If your ex won't leave, removing them requires a legal process that depends on where you live and whose name is on the lease or deed. We'll connect you with a local attorney through Lawyer Up who can explain your options.",
   },
   {
     q: "Are you lawyers?",
-    a: "No. Deal With Your Ex is not a law firm and doesn't give legal advice. Our Legal Connect service matches you with vetted, independent licensed attorneys and gets you organized before you meet them. Attorney fees are separate.",
+    a: "No. Deal With Your Ex is not a law firm and doesn't give legal advice. Our Lawyer Up service matches you with vetted, independent licensed attorneys and gets you organized before you meet them. Attorney fees are separate.",
   },
   {
     q: "How do payments work?",
