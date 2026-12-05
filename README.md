@@ -24,7 +24,7 @@ git clone https://github.com/mattcomp2020-ops/dealwithyourex.git
 cd dealwithyourex
 npm install
 cp .dev.vars.example .dev.vars   # then fill in BETTER_AUTH_SECRET (and Stripe keys if you have them)
-npm run db:migrate               # creates the local D1 database in .wrangler/
+npm run db:migrate               # creates/updates the local D1 database in .wrangler/ (re-run after changing database_id)
 npm run dev                      # http://localhost:3000
 ```
 
@@ -62,17 +62,24 @@ Logs: Worker → **Observability** in the dashboard, or `npx wrangler tail`.
 
 ## Turn on Stripe payments
 
-Without Stripe keys the site works, and the booking page says payments aren't switched on yet.
+Payments switch on by themselves once the two Stripe secrets exist. No code change or redeploy is needed. Until then, each booking page shows "Online booking opens soon" with a link to the contact form.
 
-1. In the [Stripe dashboard](https://dashboard.stripe.com/test/apikeys) (test mode first) copy the **Secret key** → `STRIPE_SECRET_KEY`.
-2. **Developers → Webhooks → Add endpoint**
-   - URL: `https://YOUR-SITE/api/stripe/webhook`
+1. **Secret key:** in the [Stripe dashboard](https://dashboard.stripe.com/test/apikeys), test mode first, copy the **Secret key** (`sk_test_…`).
+2. **Webhook:** **Developers → Webhooks → Add destination**
+   - Endpoint URL: `https://dealwithyourex.com/api/stripe/webhook`
    - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, `charge.refunded`
-   - Copy the **Signing secret** → `STRIPE_WEBHOOK_SECRET`
-3. Redeploy. Test with card `4242 4242 4242 4242`, any future date, any CVC.
-4. When ready to take real money, switch Stripe to live mode and replace both keys with the live ones.
+   - After saving, reveal and copy the **Signing secret** (`whsec_…`).
+3. **Add both to Cloudflare:** Workers & Pages → **dealwithyourex** → **Settings → Variables and Secrets → Add**, type *Secret*:
+   - `STRIPE_SECRET_KEY` = the `sk_…` key
+   - `STRIPE_WEBHOOK_SECRET` = the `whsec_…` secret
 
-Locally you can forward webhooks with the Stripe CLI: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+   Or from this folder: `npx wrangler secret put STRIPE_SECRET_KEY` and `npx wrangler secret put STRIPE_WEBHOOK_SECRET`, pasting each value when asked.
+4. **Test:** log in, book a service, pay with card `4242 4242 4242 4242` (any future date, any CVC). You should land on the dashboard with "Payment received" and the order marked **Paid**. In Stripe, the webhook's event log should show `200` responses.
+5. **Go live:** switch Stripe to live mode, create the same webhook there, and replace both secrets with the live `sk_live_…` / `whsec_…` values.
+
+How it works: the booking page creates a Stripe customer and a Checkout Session, saves the order as **pending**, and sends the client to Stripe. On return the dashboard confirms the payment right away, and the webhook confirms it again. Expired checkouts become **cancelled** and full refunds become **refunded**. Prices come from [`src/lib/services.ts`](src/lib/services.ts), so no Stripe products need setting up.
+
+**Testing locally:** put test keys in `.dev.vars`, run `npm run dev`, and forward webhooks with the [Stripe CLI](https://docs.stripe.com/stripe-cli): `stripe listen --forward-to localhost:3000/api/stripe/webhook`. Use the `whsec_…` it prints as `STRIPE_WEBHOOK_SECRET`.
 
 ## Before launch
 

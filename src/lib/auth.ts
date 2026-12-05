@@ -14,7 +14,10 @@ import { siteUrl } from "./site-url";
 export const getAuth = cache(() =>
   betterAuth({
     baseURL: siteUrl(),
-    secret: getEnv("BETTER_AUTH_SECRET"),
+    secret: getEnv("BETTER_AUTH_SECRET"),    // Local development only (NEXTJS_ENV=development in .dev.vars): `npm run preview` rewrites requests to the
+    // production host from wrangler.jsonc's routes, so trust the request's own origin there.
+    trustedOrigins:
+      getEnv("NEXTJS_ENV") === "development" ? (req) => (req ? [new URL(req.url).origin] : []) : undefined,
     database: drizzleAdapter(getDb(), {
       provider: "sqlite",
       schema: {

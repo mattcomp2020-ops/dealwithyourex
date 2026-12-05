@@ -1,10 +1,34 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { startCheckout, type CheckoutState } from "../../actions";
 
-export function CheckoutForm({ slug, priceLabel }: { slug: string; priceLabel: string }) {
+export function CheckoutForm({
+  slug,
+  priceLabel,
+  paymentsEnabled,
+}: {
+  slug: string;
+  priceLabel: string;
+  paymentsEnabled: boolean;
+}) {
   const [state, action, pending] = useActionState<CheckoutState, FormData>(startCheckout, {});
+
+  // Until STRIPE_SECRET_KEY is set, point people to the contact form instead of a checkout that can't start.
+  if (!paymentsEnabled) {
+    return (
+      <div className="space-y-4">
+        <p className="rounded-xl bg-sand px-4 py-3 text-sm leading-relaxed text-muted">
+          Online booking opens soon. In the meantime, tell us what you need and a coordinator will get back to you
+          within one business day.
+        </p>
+        <Link href="/contact" className="btn-primary block w-full py-3 text-center text-base">
+          Contact us to book
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <form action={action} className="space-y-5">

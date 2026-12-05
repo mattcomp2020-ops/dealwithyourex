@@ -1,7 +1,12 @@
 import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-type StringVar = "BETTER_AUTH_URL" | "BETTER_AUTH_SECRET" | "STRIPE_SECRET_KEY" | "STRIPE_WEBHOOK_SECRET";
+type StringVar =
+  | "NEXTJS_ENV"
+  | "BETTER_AUTH_URL"
+  | "BETTER_AUTH_SECRET"
+  | "STRIPE_SECRET_KEY"
+  | "STRIPE_WEBHOOK_SECRET";
 
 /**
  * Reads a setting from the Worker's vars/secrets (wrangler.jsonc, `wrangler secret put`, or `.dev.vars`

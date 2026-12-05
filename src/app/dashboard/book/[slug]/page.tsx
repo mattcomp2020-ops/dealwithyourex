@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireSession } from "@/lib/auth";
 import { formatPrice, getService, services } from "@/lib/services";
+import { stripeConfigured } from "@/lib/stripe";
 import { CheckoutForm } from "./checkout-form";
 
 export const metadata: Metadata = { title: "Book a service" };
@@ -50,7 +51,11 @@ export default async function BookPage({
             <span className="font-display text-3xl font-extrabold">{formatPrice(service.price)}</span>
           </div>
           <div className="mt-6">
-            <CheckoutForm slug={service.slug} priceLabel={formatPrice(service.price)} />
+            <CheckoutForm
+              slug={service.slug}
+              priceLabel={formatPrice(service.price)}
+              paymentsEnabled={stripeConfigured()}
+            />
           </div>
         </section>
       </div>
