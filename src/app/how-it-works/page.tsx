@@ -19,7 +19,7 @@ const steps = [
   },
   {
     title: "We handle the logistics",
-    body: "Your coordinator does the scheduling, the messaging, the pickups and the paperwork. You get updates, photos and a written record of everything.",
+    body: "Your coordinator does the scheduling, the messaging, the bookings and the paperwork, and when something physical has to move, books and manages the courier or movers. You get updates and a written record of everything.",
   },
   {
     title: "Clean break, documented",
@@ -53,6 +53,7 @@ export default function HowItWorksPage() {
           <h2 className="font-semibold text-teal-dark">What we don&apos;t do</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
             <li>We don&apos;t give legal advice. We connect you with independent licensed attorneys who do.</li>
+            <li>We don&apos;t send anyone to your home or your ex&apos;s, except a move-day coordinator for The Clean Getaway. Everything else is coordinated remotely, with independent couriers and movers when needed.</li>
             <li>We don&apos;t remove anyone from a home. Contested move-outs go through the proper legal process.</li>
             <li>We don&apos;t send threats, harass, track or monitor anyone. Every interaction is civil and lawful.</li>
           </ul>

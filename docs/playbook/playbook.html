@@ -167,7 +167,7 @@
       <li><b>Grounded in what we actually sell.</b> v0.1 couldn't see the live site and proposed seven speculative modules. v0.2 has one procedure for each of the <b>six live services</b> at dealwithyourex.com, with their real prices and inclusions (chapter 5).</li>
       <li><b>Promises → rules.</b> A new table ties every public promise ("reply within one business day", "we never contact your ex without your go-ahead", the refund policy) to the rule that keeps it (chapter 1).</li>
       <li><b>New in v0.3: the client case file</b> (documents with AI scan, shared expenses, timeline export, parenting schedule), with the v0.2 guardrails built in (chapter 6).</li>
-      <li><b>New safety rules specific to our services:</b> in-person field safety, protective-order direction checks, and safe handling of suspected stalkerware.</li>
+      <li><b>New safety rules specific to our services:</b> courier, mover and move-day safety (our only on-site work is the Clean Getaway move day), protective-order direction checks, and safe handling of suspected stalkerware.</li>
       <li><b>Name and brand:</b> the company is <b>Deal With Your Ex</b> (dealwithyourex.com), not "Deal With My Ex".</li>
       <li><b>Launch gaps called out:</b> things the website or marketing say that operations can't back yet (Appendix A).</li>
     </ul>
@@ -242,7 +242,7 @@
       <tr><td>"You pay through Stripe. We never see or store your card details."</td><td>FAQ, How it works</td><td>Never take card numbers by phone, chat or email. Payments only through Checkout.</td></tr>
       <tr><td>"Not started: full refund. Underway: we refund any portion we can't deliver."</td><td>FAQ</td><td>Refund rules in SOP-006 follow this exactly.</td></tr>
       <tr><td>"Call 911… National DV Hotline 1-800-799-7233 or text START to 88788."</td><td>Contact, FAQ</td><td>Same resources in every safety script (SOP-002).</td></tr>
-      <tr><td>"You get updates, photos and a written record… and a final summary."</td><td>How it works</td><td>Case log for every action; neutral closure summary for every case (SOP-001 step 10).</td></tr>
+      <tr><td>"You get updates and a written record of everything… and a final summary."</td><td>How it works</td><td>Case log for every action; neutral closure summary for every case (SOP-001 step 10).</td></tr>
     </tbody>
   </table>
 
@@ -272,7 +272,8 @@
     <tbody>
       <tr><td>Operations lead</td><td>Service catalog, SOPs, staffing, vendors (movers, attorney network), quality, policy questions.</td><td>Cannot waive safety, privacy or licensing boundaries.</td></tr>
       <tr><td>Intake specialist</td><td>Identity and authority checks (proportionate to risk), the client's goal, safe-contact preferences, safety flags, missing information.</td><td>Doesn't promise outcomes or take outside action.</td></tr>
-      <tr><td>Coordinator (case owner)</td><td>One case record, the plan, approved outreach, follow-ups, on-site work, the client log and the closure summary.</td><td>Can't widen what the client approved, change disputed obligations or send unapproved sensitive information.</td></tr>
+      <tr><td>Coordinator (case owner)</td><td>One case record, the plan, approved outreach, follow-ups, booking and managing couriers and movers, the client log and the closure summary.</td><td>Can't widen what the client approved, change disputed obligations or send unapproved sensitive information.</td></tr>
+      <tr><td>Move-day coordinator (local hire)</td><td>On site for Clean Getaway move days only: arrives first, briefs the movers, keeps to the agreed list, stays neutral, does the final walkthrough, reports to the case owner.</td><td>Never enters without the occupant's consent, negotiates, moves disputed items, or stays if anyone becomes hostile. Background-checked and trained on SOP-002 before the first move.</td></tr>
       <tr><td>Safety &amp; privacy lead</td><td>High-risk flags, suspicious requests, data access, incidents. May pause any service.</td><td>Makes no clinical or legal findings.</td></tr>
       <tr><td>Quality reviewer</td><td>Accuracy, recipients, permissions, scope and closure. Second approval for sensitive or irreversible steps.</td><td>Independent of the case owner on the same case.</td></tr>
       <tr><td>Engineering owner</td><td>The website, accounts, the owner view (/admin), payments, access control, audit trail, notifications, incident response.</td><td>Never uses real client records for testing.</td></tr>
@@ -287,7 +288,7 @@
       <tr><td>Any message to the ex or a third party</td><td>Client approves the exact version, recipient and channel.</td></tr>
       <tr><td>A first-ever contact with the ex on a case</td><td>Client approval + safety screen complete (no restrictions, safe channel confirmed).</td></tr>
       <tr><td>Sharing a document, address, photo or account detail</td><td>Client approval for that item and that recipient.</td></tr>
-      <tr><td>Booking movers, a pickup or an on-site visit</td><td>Client approval + the other person's written agreement to time and place.</td></tr>
+      <tr><td>Booking a courier or movers</td><td>Client approval + the other person's written agreement to time and place.</td></tr>
       <tr><td>Resuming work after a safety hold</td><td>Safety &amp; privacy lead (or the named backup). Never the case owner alone.</td></tr>
       <tr><td>Refund outside the standard policy</td><td>Operations lead, with the reason recorded.</td></tr>
       <tr><td>Anything irreversible (disposal of items, closing an account)</td><td>Client approval + second reviewer.</td></tr>
@@ -315,7 +316,7 @@
 
   <h2>The ten steps</h2>
   <ol>
-    <li><b>Confirm the fit.</b> Is this one of our six services, is the request inside it, and does the client qualify (for example, in the local service area for in-person work)? If not, say so plainly. Don't improvise a custom promise.</li>
+    <li><b>Confirm the fit.</b> Is this one of our six services, is the request inside it, and does the client qualify (we serve the US only; is there a vetted courier, mover or move-day coordinator where they need one)? If not, say so plainly. Don't improvise a custom promise.</li>
     <li><b>Collect only what's needed.</b> Use the intake checklist for that service. Confirm the client's authority. Holding a document or account number is not proof of authority to act.</li>
     <li><b>Screen for safety, privately.</b> Ask about safe contact methods, protective or no-contact orders, fear of retaliation and immediate danger. Explain we're not an emergency service (SOP-002).</li>
     <li><b>Set the priority</b> (P0–P3, below). Don't send standard notifications on P0/P1 cases until the safe channel is confirmed.</li>
@@ -387,9 +388,10 @@
       <p>If the <b>client</b> is protected, no contact with the other person through us unless the order and an advocate or attorney clearly allow it.</p>
       <p>If the <b>client</b> is the <b>restrained</b> party, we <b>must not</b> carry messages or arrange exchanges with the protected person. Using us could violate the order. Decline the contact work and suggest an attorney through Lawyer Up.</p>
     </div>
-    <div class="box plain"><span class="tag">In-person field safety</span>
-      <p>Stuff Swap pickups and Clean Getaway move days put staff on site. <b>Never</b> enter a home without the occupant's consent. Prefer neutral or curbside handoffs. Share the visit plan and expected finish time with a backup.</p>
-      <p>If anyone becomes hostile, <b>leave</b>; don't argue, and don't stay to finish. Call 911 if anyone is in danger. No welfare checks or "drop-bys", ever.</p>
+    <div class="box plain"><span class="tag">On-site work: move days only</span>
+      <p>We coordinate remotely. The <b>only</b> time anyone from us is on site is a Clean Getaway move day, when our local move-day coordinator is there. Stuff Swap pickups and the moving itself are done by independent couriers and movers we book: vetted, insured, under written terms.</p>
+      <p><b>Move-day coordinator:</b> share the visit plan and expected finish time with the case owner, prefer to wait outside until the occupant invites you in, and <b>leave</b> if anyone becomes hostile; don't argue, and don't stay to finish. Check in with the case owner at arrival and departure.</p>
+      <p>Brief vendors with only what they need: time window, addresses, the agreed item list and "do not move" items. Tell them: never enter a home without the occupant's consent, prefer curbside, and <b>leave</b> if anyone becomes hostile; call 911 if anyone is in danger. The coordinator stays reachable by phone for the whole window. No welfare checks or "drop-bys", ever.</p>
     </div>
   </div>
   <p class="small">Never require both people to take part in anything. We don't mediate unsafe relationships, and we never ask a child to carry a message.</p>
@@ -458,23 +460,23 @@
 
   <!-- 2. The Stuff Swap -->
   <div class="svc">
-    <div class="svc-top c-teal"><span class="e">📦</span><div><h2>The Stuff Swap</h2><div class="tl">"Get your hoodie back. Skip the eye contact."</div></div><div class="price">$349<small>typical car-load</small></div></div>
+    <div class="svc-top c-teal"><span class="e">📦</span><div><h2>The Stuff Swap</h2><div class="tl">"Get your hoodie back. Skip the eye contact."</div></div><div class="price">$349<small>+ courier, quoted</small></div></div>
     <div class="svc-body">
-      <p><b>Promise:</b> we collect the client's belongings from their ex (or deliver theirs) so they never meet: scheduling with the ex handled, pickup and drop-off within the local service area, a photo inventory of every item, and a signed handoff confirmation. Furniture, large loads or longer distances are quoted first.</p>
+      <p><b>Promise:</b> we arrange the handoff so they never meet: scheduling with the ex handled, an agreed item list, a local courier or mover booked and briefed, and a written record of what was handed over. We coordinate remotely; the courier's fee is separate and quoted before booking.</p>
       <div class="svc-grid">
         <div>
           <h3>Intake</h3>
-          <ul><li>Item list with descriptions and photos where possible; which items are disputed</li><li>Both pickup and drop-off locations (kept private; shared only as needed)</li><li>Availability windows; access notes</li><li>Size check: does it fit "a typical car-load"? If not, quote first</li><li>Safety screen and the protective-order direction check</li></ul>
+          <ul><li>Item list with descriptions and photos where possible; which items are disputed</li><li>Both pickup and drop-off locations (kept private; shared only as needed)</li><li>Availability windows; access notes</li><li>Size check: courier or mover? Get the vendor quote and client approval first</li><li>Safety screen and the protective-order direction check</li></ul>
           <h3>Workflow</h3>
-          <ol><li>Client approves the first message to the ex (Go-Between tone).</li><li>Agree a time and place with the ex in writing; offer curbside or neutral handoff.</li><li>Track each item: listed → agreed → collected → delivered (or disputed / missing).</li><li>On site: photograph each item, note condition, get a signature (name, date, time) from whoever hands over and whoever receives.</li><li>Deliver; send the photo inventory and signed confirmation; close any open items in the summary.</li></ol>
+          <ol><li>Client approves the first message to the ex (Go-Between tone).</li><li>Agree a time and place with the ex in writing; offer curbside or neutral handoff.</li><li>Track each item: listed → agreed → collected → delivered (or disputed / missing).</li><li>Book a vetted courier or mover; brief them with the window, addresses and the agreed list only.</li><li>During the window, stay reachable by phone; ask the vendor for handoff photos and their delivery confirmation.</li><li>Confirm receipt with the client; send the written handoff record; close any open items in the summary.</li></ol>
         </div>
         <div>
           <h3>Stop &amp; refer</h3>
-          <ul><li>Ex declines or doesn't reply after the cadence → close as unresolved; no pressure.</li><li>Ownership disputed → leave the item, record both positions, suggest an attorney.</li><li>Hostility on site → leave (field safety rule).</li><li>Hazardous or illegal items → don't transport.</li><li>Missing item → "reported missing", never "stolen".</li></ul>
+          <ul><li>Ex declines or doesn't reply after the cadence → close as unresolved; no pressure.</li><li>Ownership disputed → leave the item, record both positions, suggest an attorney.</li><li>Hostility at pickup → the courier leaves (vendor safety rule); don't reschedule until safety is reviewed.</li><li>Hazardous or illegal items → don't transport.</li><li>Missing item → "reported missing", never "stolen".</li></ul>
           <h3>Done when</h3>
-          <p>Every item has a signed handoff or an explicit unresolved status, and the client has the inventory.</p>
+          <p>Every item is confirmed received or has an explicit unresolved status, and the client has the written record.</p>
           <h3>Quality check</h3>
-          <p>Photo for every item · both signatures · no addresses leaked to the wrong person · disputed items untouched.</p>
+          <p>Agreed list on file · vendor confirmation saved · no addresses leaked to the wrong person · disputed items untouched.</p>
         </div>
       </div>
       <div class="script"><b>Script · first message to the ex (after client approval)</b>"Hi [name], this is [coordinator] from Deal With Your Ex. [Client] has asked us to help return belongings so neither of you has to coordinate directly. Would [option A] or [option B] work for a short, curbside pickup? If you'd rather not use us, just say so and we won't follow up."</div>
@@ -483,19 +485,19 @@
 
   <!-- 3. The Clean Getaway -->
   <div class="svc">
-    <div class="svc-top c-pink"><span class="e">🚚</span><div><h2>The Clean Getaway</h2><div class="tl">"One of you has to go. We make it graceful."</div></div><div class="price">$999<small>+ movers, quoted</small></div></div>
+    <div class="svc-top c-pink"><span class="e">🚚</span><div><h2>The Clean Getaway</h2><div class="tl">"One of you has to go. We make it graceful."</div></div><div class="price">$1,500<small>+ movers, quoted</small></div></div>
     <div class="svc-body">
-      <p><b>Promise:</b> end-to-end planning for an <b>agreed</b> move-out: a moving plan and timeline, mover booking and scheduling, a neutral coordinator on site on move day, and a room-by-room inventory and walkthrough. Moving-company fees are separate and quoted up front. <b>We never remove anyone ourselves.</b></p>
+      <p><b>Promise:</b> end-to-end planning for an <b>agreed</b> move-out: a moving plan and timeline, mover booking and scheduling, a neutral move-day coordinator on site, and an agreed room-by-room list with a final walkthrough. Moving-company fees are separate and quoted up front. <b>We never remove anyone ourselves.</b></p>
       <div class="svc-grid">
         <div>
           <h3>Intake</h3>
           <ul><li>Written confirmation that both people agree to the move-out (required before booking)</li><li>Lease or ownership situation (for timing only; no legal interpretation)</li><li>What's going, what's staying, what's disputed</li><li>Building rules: elevator, parking, move windows</li><li>Utilities and change-of-address needs; safety screen</li></ul>
           <h3>Workflow</h3>
-          <ol><li>Get the other person's agreement to the date and window in writing, via approved messages.</li><li>Get mover quotes from vetted, insured vendors; client approves the price before booking.</li><li>Do the room-by-room inventory with photos; tag disputed items "do not move".</li><li>Move day: arrive first, brief the movers, keep to the agreed list, stay neutral, and do the final walkthrough with photos.</li><li>Send the summary: what moved, what stayed, what's disputed, utilities and address checklist.</li></ol>
+          <ol><li>Get the other person's agreement to the date and window in writing, via approved messages.</li><li>Get mover quotes from vetted, insured vendors; client approves the price before booking.</li><li>Agree the room-by-room list with both people in writing (photos from the client help); tag disputed items "do not move".</li><li>Book the local move-day coordinator; send them the agreed list, "do not move" items, building rules and the safety plan.</li><li>Move day: the move-day coordinator arrives first, briefs the movers, keeps to the agreed list, stays neutral, and does the final walkthrough with photos; the case owner stays reachable by phone.</li><li>Send the summary: what moved, what stayed, what's disputed, utilities and address checklist.</li></ol>
         </div>
         <div>
           <h3>Stop &amp; refer</h3>
-          <ul><li>No written agreement → no move day. If someone won't leave, refer to an attorney (Lawyer Up). We never pressure, lock out or remove.</li><li>Argument or hostility on move day → pause; leave if it continues; 911 if anyone's in danger.</li><li>Disputed items → stay put, both positions recorded.</li></ul>
+          <ul><li>No written agreement → no move day. If someone won't leave, refer to an attorney (Lawyer Up). We never pressure, lock out or remove.</li><li>Argument or hostility on move day → pause the move; the move-day coordinator and movers leave if it continues; 911 if anyone's in danger.</li><li>Disputed items → stay put, both positions recorded.</li></ul>
           <h3>Done when</h3>
           <p>The move is completed per the agreed list, the walkthrough photos are taken, and the summary is delivered, with anything unresolved listed.</p>
           <h3>Quality check</h3>
@@ -655,7 +657,7 @@
       <tr><td>Reply-time promise</td><td>New requests acknowledged within 1 business day ÷ all new requests</td><td class="n">≥ 95%</td></tr>
       <tr><td>Intake completeness</td><td>Cases with every required field ÷ reviewed cases</td><td class="n">≥ 95%</td></tr>
       <tr><td>Overdue cases</td><td>Active cases past their next-action date ÷ active cases</td><td class="n">&lt; 10%</td></tr>
-      <tr><td>Field-visit incidents</td><td>Stuff Swap / Clean Getaway visits with a safety incident or complaint</td><td class="n">Track; review each</td></tr>
+      <tr><td>On-site incidents</td><td>Move days and courier or mover jobs with a safety incident or complaint</td><td class="n">Track; review each</td></tr>
       <tr><td>Resolution rate</td><td>Cases resolved ÷ eligible closed cases, by service</td><td class="n">Measure; no universal promise</td></tr>
       <tr><td>Reopened cases</td><td>Reopened for incomplete or incorrect handling ÷ closed cases</td><td class="n">Investigate trends</td></tr>
       <tr><td>Refunds &amp; complaints</td><td>By service and root cause</td><td class="n">Monitor monthly</td></tr>
@@ -686,9 +688,10 @@
         <li>Lawyer-drafted Terms of Service and Privacy Policy (site pages are placeholders)</li>
         <li>Counsel review: scope, referral model, licensing, retention, insurance</li>
         <li>Business hours and time zone published (backs "1 business day")</li>
-        <li>Define the local service area for in-person services</li>
+        <li>Vet couriers and movers where clients are (insured, written terms, briefing sheet)</li>
+        <li>Hire move-day coordinators where Clean Getaway clients are: background check, SOP-002 training, check-in routine</li>
         <li>Vet movers and attorneys; general liability (and bonding) insurance</li>
-        <li>Case log set up; signed-handoff form; secure upload method</li>
+        <li>Case log set up; handoff record template; secure upload method</li>
         <li>Name the safety lead and a second reviewer; train on SOP-002</li>
         <li>Pilot with limited capacity: review daily for 2 weeks, then weekly</li>
       </ul>
@@ -737,8 +740,8 @@
       <tr><td>FAQ referred to "Legal Connect"</td><td><span class="pill done">Fixed</span></td><td>Renamed to <b>Lawyer Up</b> in both FAQ answers.</td></tr>
       <tr><td>"100% discreet" (home page)</td><td><span class="pill done">Fixed</span></td><td>Now reads "Confidential", backed by SOP-003.</td></tr>
       <tr><td>"Reply within 1 business day"</td><td><span class="pill todo">Define</span></td><td>Publish business days, hours and time zone; staff to meet them.</td></tr>
-      <tr><td>"Within the local service area" (Stuff Swap)</td><td><span class="pill todo">Define</span></td><td>List the cities or ZIP codes covered; FAQ says in-person "depends on your location".</td></tr>
-      <tr><td>"Signed handoff confirmation"</td><td><span class="pill todo">Build</span></td><td>Create the form (paper or e-sign) and store it with the case.</td></tr>
+      <tr><td>"Within the local service area" (Stuff Swap)</td><td><span class="pill done">Fixed</span></td><td>No longer promised: we coordinate remotely and book local couriers and movers (Dec 5, 2026).</td></tr>
+      <tr><td>"Signed handoff confirmation"</td><td><span class="pill done">Fixed</span></td><td>Replaced with "written record of what was handed over", built from the courier's confirmation.</td></tr>
       <tr><td>Terms &amp; Privacy pages</td><td><span class="pill gap">Required</span></td><td>Placeholders today. Counsel drafts before taking real payments.</td></tr>
       <tr><td>TikTok X3: movers booked "while Tyler's at the gym (confirmed)"</td><td><span class="pill done">Fixed</span></td><td>Now "the time you both agreed" (voice line and on-screen checklist).</td></tr>
       <tr><td>TikTok X1 / X4: coordinator messages the ex directly</td><td><span class="pill live">OK</span></td><td>Matches The Go-Between and the Stuff Swap. Real first messages must introduce us and offer an opt-out (chapter 5 scripts).</td></tr>
@@ -756,8 +759,8 @@
     <tbody>
       <tr><td>v0.1</td><td>Dec 4, 2026</td><td>Company-wide foundation and seven candidate modules, prepared without access to the live site. Safety, privacy and authorization rules established.</td></tr>
       <tr><td>v0.2</td><td>Dec 4, 2026</td><td>Rebranded to Deal With Your Ex. Rebuilt around the six live services with real prices and inclusions. Added the promises-to-rules table, the one-page summary, protective-order direction checks, field safety and stalkerware caution. Moved non-offered modules to a roadmap. Updated billing to the published refund policy and Stripe/owner-view workflow. Added the marketing alignment appendix and brand-voice scripts. All v0.1 safety and privacy rules kept. Fixed four alignment items (FAQ name, "100% discreet", TikTok X2 and X3) and published the playbook in the staff area.</td></tr>
-      <tr><td>v0.3</td><td>Dec 5, 2026</td><td>The four roadmap modules were built as the client case file: documents with AI scan, shared expenses, timeline and records export, parenting schedule. Chapter 6 rewritten from &quot;not offered yet&quot; to how each tool enforces its guardrails, plus a coordinator procedure.</td></tr>
-      <tr><td>Next</td><td>—</td><td>Founder review; counsel review; fill in business hours, service area, named roles and vendor list; then approve as v1.0.</td></tr>
+      <tr><td>v0.3</td><td>Dec 5, 2026</td><td>The four roadmap modules were built as the client case file: documents with AI scan, shared expenses, timeline and records export, parenting schedule. Chapter 6 rewritten from &quot;not offered yet&quot; to how each tool enforces its guardrails, plus a coordinator procedure. US only, coordinated remotely: Stuff Swap uses booked couriers; the only on-site work is a local move-day coordinator for The Clean Getaway (roles, safety rules, procedures, launch checklist and Appendix A updated). The Clean Getaway price raised to <tr><td>v0.3</td><td>Dec 5, 2026</td><td>The four roadmap modules were built as the client case file: documents with AI scan, shared expenses, timeline and records export, parenting schedule. Chapter 6 rewritten from &quot;not offered yet&quot; to how each tool enforces its guardrails, plus a coordinator procedure. US only, coordinated remotely: Stuff Swap uses booked couriers; the only on-site work is a local move-day coordinator for The Clean Getaway (roles, safety rules, procedures, launch checklist and Appendix A updated).,500.</td></tr>
+      <tr><td>Next</td><td>—</td><td>Founder review; counsel review; fill in business hours, named roles and vendor list; then approve as v1.0.</td></tr>
     </tbody>
   </table>
   <div class="box plain"><span class="tag">Status</span><p>Draft for founder review. Targets, staffing and roadmap items are plans, not customer commitments. Nothing here is legal advice; have counsel review before launch.</p></div>

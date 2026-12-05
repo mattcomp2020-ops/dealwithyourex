@@ -8,7 +8,7 @@ import { formatPrice, getService, services } from "@/lib/services";
 const steps = [
   { emoji: "☕️", title: "Spill the tea", body: "Make a free account and tell us what's going on. It takes about two minutes, and it's completely confidential." },
   { emoji: "📞", title: "We make the calls", body: "Your coordinator handles the scheduling, the movers, the messages and the paperwork. You never have to text them again." },
-  { emoji: "✨", title: "Glow up in peace", body: "Get updates, photos and a written record of everything. Meanwhile you're out living your best life." },
+  { emoji: "✨", title: "Glow up in peace", body: "Get updates and a written record of everything. Meanwhile you're out living your best life." },
 ];
 
 const situations = [
@@ -21,7 +21,7 @@ const situations = [
 const promises = [
   { emoji: "🤐", title: "Discreet", body: "What you tell us stays with your coordinator. No judgment, ever." },
   { emoji: "🧊", title: "Drama-free", body: "We keep every interaction calm, civil and factual, even if they don't." },
-  { emoji: "📸", title: "Documented", body: "Inventories, photos and written logs. Receipts, literally." },
+  { emoji: "📸", title: "Documented", body: "Item lists, booking confirmations and written logs. Receipts, literally." },
   { emoji: "⚖️", title: "By the book", body: "We work within the law and bring in licensed attorneys when you need one." },
 ];
 

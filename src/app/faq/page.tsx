@@ -27,7 +27,11 @@ const faqs = [
   },
   {
     q: "What areas do you serve?",
-    a: "Planning, admin, legal matching and the communication buffer are available anywhere. In-person services like belongings exchanges and move-out coordination depend on your location. Contact us and we'll confirm.",
+    a: "Anywhere in the US. We work remotely, by phone, text and email. For belongings and move-outs we book independent local couriers and movers near you, and confirm availability before you pay.",
+  },
+  {
+    q: "Will someone from your team come to my home?",
+    a: "Only on move day for The Clean Getaway, when a neutral move-day coordinator is there to brief the movers and keep things calm. Everything else we handle remotely: for belongings, we book a vetted courier and manage it for you. Courier and mover fees are separate and quoted up front.",
   },
   {
     q: "What if I'm not safe?",
