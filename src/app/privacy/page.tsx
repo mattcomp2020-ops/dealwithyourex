@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalDocument } from "@/components/legal-document";
 import { PageHeader } from "@/components/page-header";
+import { privacy } from "@/content/privacy";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "What personal information Deal With Your Ex collects, why, who receives it, and your choices.",
+};
 
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader eyebrow="📜 Legal" title="Privacy Policy" />
-      <section className="container-x max-w-3xl space-y-4 leading-relaxed text-muted">
-        <p className="rounded-xl bg-sand p-4 text-sm">
-          Placeholder. Have a lawyer draft your Privacy Policy before launch. It should describe what
-          personal data you collect (account details, contact form messages, order history), that
-          payments are processed by Stripe, how long data is kept and how clients can request deletion.
-        </p>
-      </section>
+      <PageHeader eyebrow="🔒 Legal" title="Privacy Policy" />
+      <LegalDocument
+        doc={privacy}
+        intro={
+          <>
+            We don&apos;t sell personal information, and we don&apos;t use private messages or documents to train AI
+            models. The rules for using our services are in our <Link href="/terms" className="font-semibold text-ink underline">Terms of Service</Link>.
+          </>
+        }
+      />
     </>
   );
 }

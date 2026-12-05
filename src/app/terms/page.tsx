@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalDocument } from "@/components/legal-document";
 import { PageHeader } from "@/components/page-header";
+import { terms } from "@/content/terms";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "The terms that govern your use of Deal With Your Ex and its services.",
+};
 
 export default function TermsPage() {
   return (
     <>
       <PageHeader eyebrow="📜 Legal" title="Terms of Service" />
-      <section className="container-x max-w-3xl space-y-4 leading-relaxed text-muted">
-        <p className="rounded-xl bg-sand p-4 text-sm">
-          Placeholder. Have a lawyer draft your Terms of Service before launch. They should cover
-          service scope, the fact that you are not a law firm, refunds and cancellations, limitation of
-          liability and acceptable use.
-        </p>
-      </section>
+      <LegalDocument
+        doc={terms}
+        intro={
+          <>
+            How we handle personal information is in our <Link href="/privacy" className="font-semibold text-ink underline">Privacy Policy</Link>.
+          </>
+        }
+      />
     </>
   );
 }
