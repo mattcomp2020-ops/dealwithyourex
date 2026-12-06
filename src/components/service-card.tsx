@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { formatPrice, type Service } from "@/lib/services";
+import { ServiceIcon } from "./service-icon";
 
 export function ServiceCard({ service, detailed = false }: { service: Service; detailed?: boolean }) {
   return (
     <article id={service.slug} className="card relative flex scroll-mt-32 flex-col overflow-hidden">
-      {service.popular && (
-        <span className="absolute right-4 top-4 rotate-3 rounded-full border-2 border-ink bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-wide">
-          Most booked
+      {service.badge && (
+        <span className="absolute right-4 top-4 rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-extrabold">
+          {service.badge}
         </span>
       )}
       <div className={`${service.tone.bg} border-b-2 border-ink px-6 pb-5 pt-6`}>
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink bg-white text-3xl shadow-[3px_3px_0_0_var(--color-ink)]" aria-hidden="true">
-          {service.emoji}
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink bg-white shadow-[3px_3px_0_0_var(--color-ink)]">
+          <ServiceIcon slug={service.slug} />
         </span>
         <h3 className="mt-4 font-display text-2xl font-extrabold leading-tight tracking-tight">{service.name}</h3>
         <p className="mt-1 font-semibold">{service.tagline}</p>

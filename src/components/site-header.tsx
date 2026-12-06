@@ -15,7 +15,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40">
       <div className="bg-ink px-4 py-2 text-center text-xs font-semibold text-sun sm:text-sm">
-        💌 Discreet, judgment-free help with every messy part of a breakup.{" "}
+        Serving clients anywhere in the US. Replies within one business day.{" "}
         <Link href="/services" className="underline decoration-2 underline-offset-2 hover:text-cream">
           See services
         </Link>

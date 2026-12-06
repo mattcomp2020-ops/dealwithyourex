@@ -19,17 +19,13 @@
 
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
 
   --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-    50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
   }
 }
 
@@ -68,4 +64,12 @@ body {
 }
 @utility container-x {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
+}
+/* Lined notepaper: one rule every 32px, matching leading-8 text. */
+@utility ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--color-line) 31px 32px);
+}
+/* Strip of packing tape across the top of a record. */
+@utility tape {
+  background: repeating-linear-gradient(135deg, var(--color-sun) 0 14px, #f5c63a 14px 28px);
 }

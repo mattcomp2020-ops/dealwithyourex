@@ -8,8 +8,8 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <Logo inverted />
           <p className="mt-4 text-sm leading-relaxed text-cream/75">
-            Your ex. Our problem. Discreet, judgment-free help with the practical side of breaking up, so you
-            can get back to being fabulous.
+            Breakup logistics for people anywhere in the US: belongings, move-outs, shared accounts and the
+            messages in between, all handled and written down.
           </p>
         </div>
         <FooterCol

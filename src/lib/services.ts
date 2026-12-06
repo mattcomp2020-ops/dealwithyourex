@@ -8,7 +8,8 @@ export type Service = {
   price: number;
   note?: string;
   popular?: boolean;
-  emoji: string;
+  /** Short label shown in the corner of the service card. */
+  badge?: string;
   /** Tailwind classes for the card's accent color (kept as literals so Tailwind sees them). */
   tone: { bg: string; soft: string };
 };
@@ -17,7 +18,6 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "breakup-game-plan",
-    emoji: "🗺️",
     tone: { bg: "bg-sun", soft: "bg-sun-light" },
     name: "Breakup Game Plan",
     tagline: "Cry first. Then plan. We help with the plan part.",
@@ -33,7 +33,6 @@ export const services: Service[] = [
   },
   {
     slug: "belongings-exchange",
-    emoji: "📦",
     tone: { bg: "bg-teal", soft: "bg-teal-light" },
     name: "The Stuff Swap",
     tagline: "Get your hoodie back. Skip the eye contact.",
@@ -46,11 +45,10 @@ export const services: Service[] = [
       "Written record of what was handed over",
     ],
     price: 34900,
-    note: "We coordinate everything remotely and don't send our own staff. The courier or mover's fee is separate and quoted before you book.",
+    note: "We coordinate everything remotely and don't send our own staff. The courier or mover's fee is separate and quoted before you book. If we can't reach your ex after an email, a text and a call, we'll tell you and refund everything except $150 (1.5 hours of our time at $100/hr).",
   },
   {
     slug: "move-out-coordination",
-    emoji: "🚚",
     tone: { bg: "bg-pink", soft: "bg-pink-light" },
     name: "The Clean Getaway",
     tagline: "One of you has to go. We make it graceful.",
@@ -64,11 +62,11 @@ export const services: Service[] = [
     ],
     price: 150000,
     popular: true,
+    badge: "Coordinator on site",
     note: "Moving-company fees are separate and quoted up front. For move-outs both people have agreed to. If someone won't leave, we'll connect you with an attorney about the lawful options where you live. We never remove anyone ourselves.",
   },
   {
     slug: "legal-connect",
-    emoji: "⚖️",
     tone: { bg: "bg-plum-light", soft: "bg-plum-light" },
     name: "Lawyer Up",
     tagline: "The right attorney, minus the drama.",
@@ -85,7 +83,6 @@ export const services: Service[] = [
   },
   {
     slug: "clean-break-admin",
-    emoji: "✂️",
     tone: { bg: "bg-teal", soft: "bg-teal-light" },
     name: "Unsubscribe From Your Ex",
     tagline: "Netflix, Spotify, the phone plan. Untangled.",
@@ -101,19 +98,19 @@ export const services: Service[] = [
   },
   {
     slug: "communication-buffer",
-    emoji: "💬",
     tone: { bg: "bg-sun", soft: "bg-sun-light" },
     name: "The Go-Between",
     tagline: "New phone, who dis? (It's us. We'll handle it.)",
     description:
-      "For 30 days we handle logistics messages with your ex (scheduling, belongings, bills) on your behalf. Every exchange stays civil, factual and documented.",
+      "We handle up to 40 logistics messages with your ex (scheduling, belongings, bills) on your behalf. Every exchange stays civil, factual and documented.",
     includes: [
-      "30 days of logistics messaging on your behalf",
+      "Up to 40 logistics messages on your behalf",
       "Civil, factual tone, always",
       "Full written log of every exchange",
       "Weekly summary for you",
     ],
     price: 39900,
+    note: "Need more than 40 messages? We'll quote extra messages and get your OK before sending any.",
   },
 ];
 

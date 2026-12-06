@@ -5,101 +5,177 @@ import { Marquee } from "@/components/marquee";
 import { ServiceCard } from "@/components/service-card";
 import { formatPrice, getService, services } from "@/lib/services";
 
-const steps = [
-  { emoji: "☕️", title: "Spill the tea", body: "Make a free account and tell us what's going on. It takes about two minutes, and it's completely confidential." },
-  { emoji: "📞", title: "We make the calls", body: "Your coordinator handles the scheduling, the movers, the messages and the paperwork. You never have to text them again." },
-  { emoji: "✨", title: "Glow up in peace", body: "Get updates and a written record of everything. Meanwhile you're out living your best life." },
-];
-
+// Each situation points at the service that handles it.
 const situations = [
-  { quote: "My ex still has my PlayStation and my grandma's quilt.", tone: "bg-teal-light", tilt: "-rotate-2" },
-  { quote: "We're stuck on the same lease until August.", tone: "bg-sun-light", tilt: "rotate-1" },
-  { quote: "I physically cannot see them again. I just can't.", tone: "bg-pink-light", tilt: "-rotate-1" },
-  { quote: "We share a phone plan, three streaming accounts and a cat.", tone: "bg-plum-light", tilt: "rotate-2" },
+  {
+    quote: "My ex still has my PlayStation and my grandma's quilt.",
+    slug: "belongings-exchange",
+    answer: "We agree the item list with them and send a courier.",
+    tone: "bg-teal-light",
+  },
+  {
+    quote: "We're stuck on the same lease until August.",
+    slug: "move-out-coordination",
+    answer: "Movers, timing, utilities, and a coordinator there on move day.",
+    tone: "bg-sun-light",
+  },
+  {
+    quote: "I physically cannot see them again. I just can't.",
+    slug: "communication-buffer",
+    answer: "They message us. You read a weekly summary, if you want to.",
+    tone: "bg-pink-light",
+  },
+  {
+    quote: "We share a phone plan, three streaming accounts and a cat.",
+    slug: "clean-break-admin",
+    answer: "Every shared account found, split or closed. The cat is a conversation.",
+    tone: "bg-plum-light",
+  },
 ];
 
-const promises = [
-  { emoji: "🤐", title: "Discreet", body: "What you tell us stays with your coordinator. No judgment, ever." },
-  { emoji: "🧊", title: "Drama-free", body: "We keep every interaction calm, civil and factual, even if they don't." },
-  { emoji: "📸", title: "Documented", body: "Item lists, booking confirmations and written logs. Receipts, literally." },
-  { emoji: "⚖️", title: "By the book", body: "We work within the law and bring in licensed attorneys when you need one." },
+// A made-up sample case, labeled as such on the page.
+const sampleItems = [
+  { text: "PlayStation 5 + 2 controllers", kept: true },
+  { text: "Grandma's quilt (blue & white)", kept: true },
+  { text: "Grey hoodie (the good one)", kept: true },
+  { text: "Cast iron pan", kept: true },
+  { text: "Air fryer", kept: false },
 ];
 
-const stickers = [
-  { text: "🙈 Zero awkward run-ins", className: "left-0 top-6 bg-white [--r:-6deg]" },
-  { text: "🔒 Confidential", className: "right-0 top-24 bg-sun [--r:5deg]" },
-  { text: "✅ Hoodie: recovered", className: "bottom-4 left-6 bg-teal [--r:4deg]" },
+const sampleLog = [
+  { at: "Mar 12 · 10:04 AM", text: "Coordinator emailed Sam with the proposed item list." },
+  { at: "Mar 13 · 2:31 PM", text: "Sam agreed to the list. Air fryer stays with Sam." },
+  { at: "Mar 14 · 9:15 AM", text: "Courier booked for Saturday, 10–12. Quote $85, approved by you." },
+  { at: "Mar 16 · 10:42 AM", text: "Courier collected 3 boxes and the quilt. Count confirmed with Sam." },
 ];
+
+const recordPoints = [
+  { dot: "bg-teal", lead: "Time-stamped.", body: "Entries can't be back-dated or quietly edited. Corrections are added as new entries." },
+  { dot: "bg-sun", lead: "Yours.", body: "Download it anytime as a single file." },
+  { dot: "bg-pink", lead: "Private.", body: "Only you and your coordinator can see it." },
+];
+
+const process = [
+  { lead: "You tell us what's going on.", body: "A free account and a short form. It takes about two minutes and nobody else sees it." },
+  {
+    lead: "A coordinator takes it from there.",
+    body: "Within one business day they call you, agree the plan, then contact your ex, book the courier or movers and handle the back-and-forth.",
+  },
+  { lead: "You get the record.", body: "Updates as things happen, and the full written log when it's done." },
+];
+
+const thread = [
+  { from: "us", text: "Hi Sam, this is Dana from Deal With Your Ex, coordinating for Alex. Could a courier collect the agreed items Saturday between 10 and 12?" },
+  { from: "ex", text: "fine. quilt's in the hall closet. tell alex the pan is NOT theirs" },
+  { from: "us", text: "Thanks. The pan is on the list you both agreed on 3/13, so it's included. Saturday 10–12 is confirmed. I'll send the courier's name an hour before." },
+  { from: "ex", text: "ok" },
+];
+
+const limits = [
+  { lead: "Give legal advice.", body: "We're not lawyers. Lawyer Up matches you with an independent one who is." },
+  { lead: "Show up at anyone's door.", body: "The one exception: a coordinator on move day for The Clean Getaway. Everything else is done remotely." },
+  { lead: "Make anyone move out.", body: "We plan move-outs both people agreed to. Contested ones go through the legal process." },
+  { lead: "Threaten, track or snoop.", body: "Every message is civil and factual, and everything we do is legal." },
+];
+
+const handoff = [
+  ["From", "Sam's place"],
+  ["To", "You. Not Sam."],
+  ["Items", "3 boxes, 1 quilt"],
+  ["Courier", "Booked, briefed"],
+  ["You", "Don't have to be there"],
+];
+
+const sectionTitle = "font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl";
 
 export default function Home() {
-  const featured = getService("move-out-coordination")!;
+  const lowest = Math.min(...services.map((s) => s.price));
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-pink-light blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-teal-light blur-3xl" aria-hidden="true" />
-        <div className="container-x relative grid items-center gap-10 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pb-24">
-          <div>
-            <p className="eyebrow">💅 Breakup logistics, handled</p>
-            <h1 className="mt-6 font-display text-6xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-              Your ex.
-              <br />
-              Our{" "}
-              <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10">problem.</span>
-                <svg className="absolute -bottom-2 left-0 z-0 w-full" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M4 16 C 60 4, 120 22, 180 10 S 270 6, 296 14" className="stroke-pink" strokeWidth="10" fill="none" strokeLinecap="round" />
-                </svg>
-              </span>
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              Breakups are messy. We clean up the logistics (moving out, getting your stuff back, splitting the
-              bills, finding a lawyer) so you can get back to being fabulous.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/signup" className="btn-primary px-7 py-4 text-base">
-                Make it our problem →
-              </Link>
-              <Link href="/services" className="btn-outline px-7 py-4 text-base">
-                See services &amp; prices
-              </Link>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-              <li>🔐 Secure payments by Stripe</li>
-              <li>🤫 Totally confidential</li>
-              <li>⚡ Reply within 1 business day</li>
-            </ul>
+      <section className="container-x grid items-center gap-10 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pb-24">
+        <div>
+          <h1 className="font-display text-6xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+            Your ex.
+            <br />
+            Our{" "}
+            <span className="relative inline-block whitespace-nowrap">
+              <span className="relative z-10">problem.</span>
+              <svg className="absolute -bottom-2 left-0 z-0 w-full" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 16 C 60 4, 120 22, 180 10 S 270 6, 296 14" className="stroke-pink" strokeWidth="10" fill="none" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+            We get your stuff back, plan the move-out, split the shared accounts and do the talking with your ex. Then
+            we hand you a written record of every step.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/signup" className="btn-primary px-7 py-4 text-base">
+              Make it our problem →
+            </Link>
+            <Link href="/services" className="btn-outline px-7 py-4 text-base">
+              See services &amp; prices
+            </Link>
           </div>
+          <p className="mt-8 text-sm font-semibold text-muted">
+            Services from {formatPrice(lowest)} · Payments by Stripe · Not a law firm
+          </p>
+        </div>
 
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="relative px-4 py-10 sm:px-10">
-              <HeroBox />
-            </div>
-            {stickers.map((s) => (
-              <span
-                key={s.text}
-                className={`absolute rotate-[var(--r)] rounded-full border-2 border-ink px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_var(--color-ink)] motion-safe:animate-float ${s.className}`}
-              >
-                {s.text}
-              </span>
-            ))}
+        <div className="mx-auto w-full max-w-md lg:max-w-none">
+          <HeroBox />
+          <div className="relative -mt-10 ml-auto mr-2 w-64 rounded-lg border-2 border-ink bg-white p-4 font-mono text-xs leading-relaxed shadow-[4px_4px_0_0_var(--color-ink)]">
+            <p className="mb-2 flex items-center justify-between border-b-2 border-dashed border-ink/30 pb-2 font-display text-sm font-extrabold tracking-wide">
+              <span>HANDOFF</span>
+              <span className="text-pink-dark">SAT 10–12</span>
+            </p>
+            <dl className="grid grid-cols-[4.5rem_1fr]">
+              {handoff.map(([k, v]) => (
+                <div key={k} className="contents">
+                  <dt className="uppercase text-muted">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
       <Marquee />
 
+      {/* Which one is you */}
+      <section className="border-b-2 border-ink bg-white py-16 sm:py-20">
+        <div className="container-x">
+          <h2 className={sectionTitle}>Which one is you?</h2>
+          <p className="mt-3 max-w-xl text-muted">Pick the one that sounds like your week. Here&apos;s what we&apos;d do about it.</p>
+          <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            {situations.map((s) => {
+              const service = getService(s.slug)!;
+              return (
+                <Link key={s.slug} href={`/services#${s.slug}`} className="group block rounded-3xl focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-pink">
+                  <figure className={`relative rounded-3xl border-2 border-ink p-6 shadow-[5px_5px_0_0_var(--color-ink)] transition-transform motion-safe:group-hover:-translate-y-1 ${s.tone}`}>
+                    <blockquote className="font-display text-xl font-bold leading-snug">&ldquo;{s.quote}&rdquo;</blockquote>
+                    <span className={`absolute -bottom-3 left-8 h-6 w-6 rotate-45 border-b-2 border-r-2 border-ink ${s.tone}`} aria-hidden="true" />
+                  </figure>
+                  <p className="mt-6 pl-2 text-sm font-bold">
+                    {service.name} · {formatPrice(service.price)} <span className="text-pink-dark" aria-hidden="true">→</span>
+                  </p>
+                  <p className="pl-2 text-sm text-muted">{s.answer}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Services */}
       <section className="container-x pt-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">🧰 Pick your problem</p>
-            <h2 className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-              Whatever the mess, we&apos;ve got a service for it.
-            </h2>
-          </div>
+          <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+            Six services. Flat prices.
+          </h2>
           <Link href="/services" className="btn-outline">
             Compare all services
           </Link>
@@ -111,95 +187,142 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured */}
+      {/* The written record */}
       <section className="container-x mt-24">
-        <div className="card grid overflow-hidden lg:grid-cols-2">
-          <div className="relative flex min-h-72 items-center justify-center border-b-2 border-ink bg-pink p-10 lg:border-b-0 lg:border-r-2">
-            <span className="absolute left-5 top-5 -rotate-3 rounded-full border-2 border-ink bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-wide">
-              ⭐ Most booked
-            </span>
-            <span className="text-[9rem] leading-none drop-shadow-[6px_6px_0_var(--color-ink)]" aria-hidden="true">
-              {featured.emoji}
-            </span>
-          </div>
-          <div className="p-7 sm:p-10">
-            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{featured.name}</h2>
-            <p className="mt-2 text-lg font-semibold text-pink-dark">{featured.tagline}</p>
-            <p className="mt-5 leading-relaxed text-muted">{featured.description}</p>
-            <ul className="mt-6 grid gap-2.5 text-sm font-medium sm:grid-cols-2">
-              {featured.includes.map((i) => (
-                <li key={i} className="flex gap-2">
-                  <span aria-hidden="true">✅</span>
-                  {i}
+        <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="lg:sticky lg:top-36">
+            <h2 className={sectionTitle}>Everything gets written down.</h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted">
+              Every service ends with a record like this one: what was agreed, who said what, when things moved. It lives in
+              your case file, and you can export it if a landlord, a lawyer or a court ever asks.
+            </p>
+            <ul className="mt-6 space-y-3 text-[15px]">
+              {recordPoints.map((p) => (
+                <li key={p.lead} className="flex gap-3">
+                  <span className={`mt-1.5 h-3 w-3 shrink-0 rounded-full border-2 border-ink ${p.dot}`} aria-hidden="true" />
+                  <span>
+                    <b>{p.lead}</b> {p.body}
+                  </span>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <p className="font-display text-5xl font-extrabold">{formatPrice(featured.price)}</p>
-              <Link href={`/dashboard/book/${featured.slug}`} className="btn-primary px-7 py-4 text-base">
-                Book the getaway
-              </Link>
-            </div>
           </div>
-        </div>
-      </section>
 
-      {/* Sound familiar */}
-      <section className="container-x mt-24 text-center">
-        <p className="eyebrow">👀 Sound familiar?</p>
-        <h2 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-          We&apos;ve heard it all. We handle it all.
-        </h2>
-        <div className="mt-12 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
-          {situations.map((s) => (
-            <figure key={s.quote} className={`relative rounded-3xl border-2 border-ink p-6 shadow-[5px_5px_0_0_var(--color-ink)] ${s.tone} ${s.tilt}`}>
-              <blockquote className="font-display text-xl font-bold leading-snug">&ldquo;{s.quote}&rdquo;</blockquote>
-              <span className={`absolute -bottom-3 left-8 h-6 w-6 rotate-45 border-b-2 border-r-2 border-ink ${s.tone}`} aria-hidden="true" />
-            </figure>
-          ))}
+          <article className="card overflow-hidden" aria-label="Sample handoff record">
+            <div className="tape h-4 border-b-2 border-ink" aria-hidden="true" />
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink px-6 py-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">Handoff record</p>
+                <p className="font-display text-2xl font-extrabold">The Stuff Swap</p>
+              </div>
+              <p className="font-mono text-xs text-muted">Case DWYE-0142 · sample, names changed</p>
+            </div>
+            <div className="grid sm:grid-cols-[1.25fr_1fr]">
+              <div className="border-b-2 border-ink px-6 pb-6 pt-4 sm:border-b-0 sm:border-r-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">Agreed item list</p>
+                <ul className="ruled mt-2 font-hand text-2xl leading-8">
+                  {sampleItems.map((i) => (
+                    <li key={i.text} className={i.kept ? "" : "text-muted line-through decoration-pink decoration-2"}>
+                      <span aria-hidden="true">{i.kept ? "☑" : "☐"}</span> {i.text}
+                    </li>
+                  ))}
+                  <li className="text-xl text-pink-dark">stays w/ Sam, agreed 3/13</li>
+                </ul>
+              </div>
+              <ol className="space-y-4 px-6 py-5 text-sm">
+                {sampleLog.map((e) => (
+                  <li key={e.at}>
+                    <p className="font-mono text-xs text-muted">{e.at}</p>
+                    <p>{e.text}</p>
+                  </li>
+                ))}
+                <li>
+                  <p className="font-mono text-xs text-muted">Mar 16 · 1:20 PM</p>
+                  <p>
+                    <b>Delivered to you.</b> Nothing missing.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </article>
         </div>
-        <p className="mt-12 text-muted">
-          Yep. All of that. <Link href="/contact" className="font-bold text-ink underline decoration-pink decoration-[3px] underline-offset-4">Tell us yours →</Link>
-        </p>
       </section>
 
       {/* How it works */}
       <section className="mt-24 border-y-2 border-ink bg-plum py-20 text-cream">
-        <div className="container-x">
-          <p className="eyebrow">🪄 How it works</p>
-          <h2 className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-            Three steps to a clean break.
-          </h2>
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
-            {steps.map((step, i) => (
-              <li key={step.title} className="rounded-3xl border-2 border-ink bg-cream p-7 text-ink shadow-[6px_6px_0_0_var(--color-pink)]">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-6xl font-extrabold text-pink-dark">0{i + 1}</span>
-                  <span className="text-4xl" aria-hidden="true">{step.emoji}</span>
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">Your ex texts us now.</h2>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-cream/85">
+              {process.map((p) => (
+                <p key={p.lead}>
+                  <b className="text-sun">{p.lead}</b> {p.body}
+                </p>
+              ))}
+            </div>
+            <Link href="/how-it-works" className="mt-8 inline-block font-bold text-cream underline decoration-pink decoration-[3px] underline-offset-4">
+              More on how it works →
+            </Link>
+          </div>
+          <div className="mx-auto w-full max-w-sm rounded-[2.5rem] border-2 border-ink bg-cream p-3 text-ink shadow-[8px_8px_0_0_var(--color-pink)]">
+            <div className="rounded-[2rem] border-2 border-ink bg-white">
+              <div className="flex items-center gap-3 border-b-2 border-ink px-5 py-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-teal-light font-display text-sm font-extrabold" aria-hidden="true">
+                  S
+                </span>
+                <div>
+                  <p className="text-sm font-bold">Sam</p>
+                  <p className="text-xs text-muted">Messages handled by your coordinator, Dana</p>
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-extrabold">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+              </div>
+              <div className="space-y-3 px-4 py-5 text-sm leading-snug">
+                {thread.map((m, i) => (
+                  <p
+                    key={i}
+                    className={
+                      m.from === "us"
+                        ? "ml-8 rounded-2xl rounded-br-md border-2 border-ink bg-teal-light px-4 py-3"
+                        : "mr-12 rounded-2xl rounded-bl-md border-2 border-ink bg-cream px-4 py-3"
+                    }
+                  >
+                    {m.text}
+                  </p>
+                ))}
+                <p className="pt-1 text-center text-xs text-muted">Alex didn&apos;t have to read any of this.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Promises */}
+      {/* Limits */}
       <section className="container-x mt-24">
-        <p className="eyebrow">🤝 The fine print (the nice kind)</p>
-        <h2 className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-          Cheeky on the outside. Seriously professional on the inside.
-        </h2>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {promises.map((p) => (
-            <div key={p.title} className="card p-6">
-              <span className="text-4xl" aria-hidden="true">{p.emoji}</span>
-              <h3 className="mt-4 font-display text-xl font-extrabold">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
-            </div>
-          ))}
+        <div className="card grid overflow-hidden lg:grid-cols-[1fr_1.4fr]">
+          <div className="border-b-2 border-ink bg-sun p-8 sm:p-10 lg:border-b-0 lg:border-r-2">
+            <h2 className={sectionTitle}>Things we won&apos;t do, even if you ask nicely.</h2>
+            <p className="mt-5 leading-relaxed">Knowing where the line is matters more than anything else on this page.</p>
+          </div>
+          <ul className="divide-y-2 divide-ink/10 p-4 sm:p-6">
+            {limits.map((l) => (
+              <li key={l.lead} className="flex gap-4 p-4">
+                <span className="font-display text-2xl font-extrabold text-pink-dark" aria-hidden="true">
+                  ✕
+                </span>
+                <div>
+                  <p className="font-bold">{l.lead}</p>
+                  <p className="text-sm text-muted">{l.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p className="mt-6 text-sm text-muted">
+          If you&apos;re in danger, call 911. The National Domestic Violence Hotline is free and confidential, 24/7:{" "}
+          <a href="tel:18007997233" className="font-semibold text-ink underline">
+            1-800-799-7233
+          </a>
+          .
+        </p>
       </section>
 
       <CtaBand />

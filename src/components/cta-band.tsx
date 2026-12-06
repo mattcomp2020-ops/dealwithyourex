@@ -11,14 +11,14 @@ export function CtaBand() {
             Ready to make it our problem?
           </h2>
           <p className="mt-5 max-w-lg text-lg font-medium">
-            Free account. Two minutes. Zero awkward phone calls with your ex.
+            Free account. About two minutes. No awkward phone calls with your ex.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/signup" className="btn-dark px-7 py-3.5 text-base">
               Get started
             </Link>
             <Link href="/contact" className="btn-outline px-7 py-3.5 text-base">
-              Talk to a human first
+              Talk to a person first
             </Link>
           </div>
         </div>
