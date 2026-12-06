@@ -26,6 +26,7 @@ export function SiteFooter() {
           links={[
             { href: "/how-it-works", label: "How it works" },
             { href: "/faq", label: "FAQ" },
+            { href: "/about", label: "About us" },
             { href: "/contact", label: "Contact" },
           ]}
         />
