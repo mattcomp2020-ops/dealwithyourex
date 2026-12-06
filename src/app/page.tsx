@@ -301,6 +301,14 @@ export default function Home() {
           <div className="border-b-2 border-ink bg-sun p-8 sm:p-10 lg:border-b-0 lg:border-r-2">
             <h2 className={sectionTitle}>Things we won&apos;t do, even if you ask nicely.</h2>
             <p className="mt-5 leading-relaxed">Knowing where the line is matters more than anything else on this page.</p>
+            {/* Safety note lives inside the card so it isn't the last thing before the sign-up pitch. */}
+            <p className="mt-6 border-t-2 border-ink/15 pt-5 text-sm leading-relaxed">
+              If you&apos;re in danger, call 911. The National Domestic Violence Hotline is free and confidential, 24/7:{" "}
+              <a href="tel:18007997233" className="whitespace-nowrap font-bold underline">
+                1-800-799-7233
+              </a>
+              .
+            </p>
           </div>
           <ul className="divide-y-2 divide-ink/10 p-4 sm:p-6">
             {limits.map((l) => (
@@ -316,13 +324,6 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <p className="mt-6 text-sm text-muted">
-          If you&apos;re in danger, call 911. The National Domestic Violence Hotline is free and confidential, 24/7:{" "}
-          <a href="tel:18007997233" className="font-semibold text-ink underline">
-            1-800-799-7233
-          </a>
-          .
-        </p>
       </section>
 
       <CtaBand />

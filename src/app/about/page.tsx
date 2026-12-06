@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/cta-band";
+import { formatPrice, getService } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -8,19 +8,12 @@ export const metadata: Metadata = {
     "Why we started Deal With Your Ex, and why 5% of our profits goes to a fund that helps people in domestic violence situations use our service.",
 };
 
-const fundPoints = [
-  {
-    lead: "It covers our services.",
-    body: "Getting belongings back, moving out, separating shared accounts or having someone else handle the messages, at no cost to the person we're helping.",
-  },
-  {
-    lead: "We follow their safety plan.",
-    body: "We're a logistics service, not a crisis service. When someone is leaving an abusive relationship, we work alongside their advocate, not around them.",
-  },
-  {
-    lead: "Nothing is shared without their OK.",
-    body: "We never tell an ex anything beyond what's needed for logistics the person has approved.",
-  },
+// What the fund can pay for, in the words of the job rather than the product name.
+const fundHelps = [
+  { slug: "belongings-exchange", job: "Getting their belongings back without going near their ex" },
+  { slug: "move-out-coordination", job: "Planning and coordinating a move-out" },
+  { slug: "clean-break-admin", job: "Separating phone plans, bills, accounts and passwords" },
+  { slug: "communication-buffer", job: "Handling messages with their ex so they don't have to" },
 ];
 
 export default function AboutPage() {
@@ -31,34 +24,30 @@ export default function AboutPage() {
           Why we started Deal With Your Ex.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-          Ending a relationship comes with a pile of logistics. For most people, sorting them out with their ex is
-          awkward. For some, it isn&apos;t safe.
+          We wanted a way to handle the practical side of a breakup without having to face your ex, including for
+          people who can&apos;t safely face theirs.
         </p>
       </section>
 
-      {/* The letter */}
+      {/* Our story */}
       <section className="container-x">
         <article className="card mx-auto max-w-3xl overflow-hidden">
           <div className="tape h-4 border-b-2 border-ink" aria-hidden="true" />
           <div className="space-y-5 px-6 py-8 text-lg leading-relaxed sm:px-12 sm:py-12">
             <p>
-              Most breakups end with a to-do list nobody wants. Someone has to get the PlayStation back. Someone has to
-              figure out the lease, cancel the shared streaming accounts and agree on a day to move out. Usually that
-              means more texts, more calls and more time in the same room as the person you&apos;re trying to move on
-              from.
+              A breakup leaves behind a list of practical jobs, and nearly all of them mean talking to your ex: getting
+              your things back, sorting out the lease, splitting the phone plan, agreeing on a day to move out.
             </p>
             <p>
-              We wanted a place where you could deal with all of that without dealing with your ex directly. You tell
-              us what needs to happen. A neutral coordinator handles the back-and-forth, the bookings and the
-              paperwork, and writes every step down.
+              We built a service that does those jobs for you. You tell us what needs to happen. A neutral coordinator
+              deals with your ex, books the courier or movers, and keeps a written record of every step.
             </p>
             <p>
-              There&apos;s a more personal reason too. Some of us have been with partners who had been in abusive
-              relationships. We saw how something as ordinary as getting your things back can feel impossible when the
-              other person makes you feel unsafe. Having someone calm and neutral in the middle would have helped them,
-              and it would have helped us. We think it can help a lot of other people.
+              We also had a more personal reason. Some of us have been with partners who had been in abusive
+              relationships, and we saw how hard it was for them to go back for their belongings, or even answer a text
+              from that person. A calm, neutral person in the middle would have helped them. It would have helped us
+              too.
             </p>
-            <p className="pt-2 font-hand text-3xl text-pink-dark">The people behind Deal With Your Ex</p>
           </div>
         </article>
       </section>
@@ -74,22 +63,31 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="text-lg leading-relaxed text-cream/85">
-              Leaving an abusive relationship shouldn&apos;t depend on whether you can afford help getting your things
-              back. The fund pays for people in domestic violence situations to use our service.
+              The fund helps pay for our services for people leaving abusive relationships. It can go toward any of
+              them, including:
             </p>
-            <ul className="mt-8 space-y-4">
-              {fundPoints.map((p) => (
-                <li key={p.lead} className="rounded-2xl border-2 border-ink bg-cream p-5 text-ink shadow-[4px_4px_0_0_var(--color-pink)]">
-                  <p className="font-bold">{p.lead}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{p.body}</p>
-                </li>
-              ))}
+            <ul className="mt-6 divide-y-2 divide-ink/10 rounded-2xl border-2 border-ink bg-cream text-ink shadow-[5px_5px_0_0_var(--color-pink)]">
+              {fundHelps.map((f) => {
+                const s = getService(f.slug)!;
+                return (
+                  <li key={f.slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-4">
+                    <span className="font-semibold">{f.job}</span>
+                    <span className="text-sm text-muted">
+                      {s.name}, normally {formatPrice(s.price)}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
             <p className="mt-8 leading-relaxed text-cream/85">
-              We&apos;re still setting up how people apply. If you need help, or you&apos;re an advocate working with
+              We&apos;re a logistics service, not a crisis service. In these cases we work with the person&apos;s
+              advocate and follow their safety plan, and we never tell their ex anything they haven&apos;t approved.
+            </p>
+            <p className="mt-4 leading-relaxed text-cream/85">
+              We&apos;re still setting up how people apply. If you need help now, or you&apos;re an advocate working with
               someone who does,{" "}
               <Link href="/contact" className="font-bold text-cream underline decoration-pink decoration-[3px] underline-offset-4">
-                get in touch
+                contact us
               </Link>
               .
             </p>
@@ -110,12 +108,28 @@ export default function AboutPage() {
             <a href="sms:88788" className="font-bold underline">
               88788
             </a>
-            .
+            . If you think someone may be watching your phone or computer, use a device they can&apos;t access.
           </p>
         </div>
       </section>
 
-      <CtaBand />
+      {/* Calm close: no sales pitch after the safety content */}
+      <section className="container-x mt-16">
+        <div className="mx-auto flex max-w-3xl flex-col gap-6 border-t-2 border-ink/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold">Questions about us or the fund?</h2>
+            <p className="mt-1 text-muted">We reply within one business day, and nothing you send is shared with your ex.</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/contact" className="btn-dark">
+              Contact us
+            </Link>
+            <Link href="/how-it-works" className="btn-outline">
+              How it works
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
